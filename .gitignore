@@ -29,9 +29,6 @@ bin/
 ### Mac OS ###
 .DS_Store
 
-# Personal DB config
-config/db.properties
-
 # IntelliJ files (each person's IDE settings stay local)
 .idea/
 *.iml
