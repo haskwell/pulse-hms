@@ -1,0 +1,25 @@
+package com.pulsehms.util;
+
+import com.pulsehms.model.User;
+
+public class Session {
+
+    private static Session instance;
+    private static User currentUser;
+
+    private Session() {}
+
+    public static Session getInstance() {
+        if (instance == null) {
+            instance = new Session();
+        }
+        return instance;
+    }
+
+    public User getCurrentUser()            { return currentUser; }
+    public void setCurrentUser(User user)   { this.currentUser = user; }
+    public void clear()                     { this.currentUser = null; }
+    public boolean isLoggedIn()             { return currentUser != null; }
+    public String getCurrentUserRole()      { return currentUser.getRole(); }
+
+}

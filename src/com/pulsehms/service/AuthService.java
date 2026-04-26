@@ -9,13 +9,10 @@ public class AuthService {
 
     public User authenticate(String username, String password) {
         User user = authRepository.findByUsername(username);
-
         if (user == null) return null;
-
         if (checkPassword(password, user.getPassword_hash())) {
             return user;
         }
-
         return null;
     }
 

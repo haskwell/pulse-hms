@@ -1,11 +1,11 @@
 package com.pulsehms.controller;
 import com.pulsehms.model.User;
 import com.pulsehms.service.AuthService;
+import com.pulsehms.util.Session;
 
 public class AuthController {
 
     AuthService authService = new AuthService();
-    private User currentUser;
     private boolean isLoggedIn = false;
 
     public boolean login(String username, String password) {
@@ -15,9 +15,8 @@ public class AuthController {
         }
 
         User user = authService.authenticate(username, password);
-
+        Session.getInstance().setCurrentUser(user);
         if(user != null){
-            currentUser = user;
             isLoggedIn = true;
             return true;
         }
@@ -31,10 +30,6 @@ public class AuthController {
 
     public boolean isLoggedIn() {
         return isLoggedIn;
-    }
-
-    public User getCurrentUser() {
-        return currentUser;
     }
 
 }
