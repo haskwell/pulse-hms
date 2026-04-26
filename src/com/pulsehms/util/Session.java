@@ -18,7 +18,7 @@ public class Session {
 
     public User getCurrentUser()            { return currentUser; }
     public void setCurrentUser(User user)   { this.currentUser = user; }
-    public void clear()                     { this.currentUser = null; }
+    public void logout()                     { this.currentUser = null; }
     public boolean isLoggedIn()             { return currentUser != null; }
     public String getCurrentUserRole()      { return currentUser.getRole(); }
 

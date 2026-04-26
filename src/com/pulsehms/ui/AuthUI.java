@@ -1,17 +1,14 @@
 package com.pulsehms.ui;
 
 import com.pulsehms.model.User;
+import com.pulsehms.util.SceneNavigator;
 import com.pulsehms.util.Session;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 
 import com.pulsehms.controller.AuthController;
-import javafx.stage.Stage;
 
 public class AuthUI {
 
@@ -31,26 +28,10 @@ public class AuthUI {
             User user = Session.getInstance().getCurrentUser();
             String name = user.getUsername();
             messageLabel.setText("Login Successful. Welcome " + name);
-            navigateToDashboard();
+            SceneNavigator.switchTo("dashboard.fxml", "Dashboard", loginButton);
         }
         else{
             messageLabel.setText("Login Failed");
-        }
-    }
-
-    void navigateToDashboard() {
-        try{
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/pulsehms/ui/dashboard.fxml")
-            );
-            Parent root = loader.load();
-            Scene scene = new Scene(root, 640, 400);
-            Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(scene);
-            stage.setTitle("Pulse HMS - Dashboard");
-        }
-        catch(Exception e){
-            e.printStackTrace();
         }
     }
 }
