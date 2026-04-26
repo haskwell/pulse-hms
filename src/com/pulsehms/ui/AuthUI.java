@@ -41,7 +41,7 @@ public class AuthUI {
     void navigateToDashboard() {
         try{
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("dashboard.fxml")
+                    getClass().getResource("/com/pulsehms/ui/dashboard.fxml")
             );
             Parent root = loader.load();
             Scene scene = new Scene(root, 640, 400);
@@ -50,9 +50,7 @@ public class AuthUI {
             stage.setTitle("Pulse HMS - Dashboard");
         }
         catch(Exception e){
-            System.out.println("Switch failed: " + e.getMessage());
+            e.printStackTrace();
         }
-
-
     }
 }
