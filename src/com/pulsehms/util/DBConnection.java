@@ -11,7 +11,7 @@ public class DBConnection {
     public static Connection getConnection() throws Exception {
         if (connection == null || connection.isClosed()) {
             Properties props = new Properties();
-            // Loads from config/db.properties (each dev has their own copy, NOT in Git)
+
             InputStream input = DBConnection.class
                     .getClassLoader()
                     .getResourceAsStream("db.properties");
