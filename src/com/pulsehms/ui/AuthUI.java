@@ -3,7 +3,6 @@ package com.pulsehms.ui;
 import com.pulsehms.model.User;
 import com.pulsehms.util.Response;
 import com.pulsehms.util.SceneNavigator;
-import com.pulsehms.util.Session;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
