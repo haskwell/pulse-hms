@@ -1,25 +1,25 @@
 package com.pulsehms.controller;
 import com.pulsehms.model.User;
 import com.pulsehms.service.AuthService;
+import com.pulsehms.util.Response;
 import com.pulsehms.util.Session;
 
 public class AuthController {
 
     AuthService authService = new AuthService();
 
-    public boolean login(String username, String password) {
+    public Response<User> login(String username, String password) {
 
         if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
-            return false;
+            return new Response<>(false, "Fields cannot be empty", null);
         }
 
-        User user = authService.authenticate(username, password);
-        if(user != null){
-            Session.setCurrentUser(user);
-            return true;
-        }
+        Response<User> response = authService.authenticate(username, password);
 
-        return false;
+        if(response.success()){
+            Session.setCurrentUser(response.data());
+        }
+        return response;
     }
 
 }

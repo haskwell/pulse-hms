@@ -1,6 +1,7 @@
 package com.pulsehms.ui;
 
 import com.pulsehms.model.User;
+import com.pulsehms.util.Response;
 import com.pulsehms.util.SceneNavigator;
 import com.pulsehms.util.Session;
 import javafx.fxml.FXML;
@@ -21,17 +22,14 @@ public class AuthUI {
 
     @FXML
     void onLoginButtonClick() {
-        String userID = usernameInput.getText();
+        String username = usernameInput.getText();
         String password = passwordInput.getText();
-        boolean success = authController.login(userID, password);
-        if (success) {
-            User user = Session.getCurrentUser();
-            String name = user.getUsername();
-            messageLabel.setText("Login Successful. Welcome " + name);
+        Response<User> response = authController.login(username, password);
+        if (response.success()) {
             SceneNavigator.switchTo("dashboard.fxml", "Dashboard", loginButton);
         }
         else{
-            messageLabel.setText("Login Failed");
+            messageLabel.setText(response.message());
         }
     }
 }
