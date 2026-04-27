@@ -38,4 +38,4 @@ bin/
 
 # OS junk
 Thumbs.db
-/src/config/db.properties
+/resources/config/db.properties
