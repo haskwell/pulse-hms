@@ -12,14 +12,14 @@ public class DashboardUI {
 
     @FXML
     void initialize() {
-        String username = Session.getInstance().getCurrentUser().getUsername();
-        String role =  Session.getInstance().getCurrentUser().getRole();
+        String username = Session.getCurrentUser().getUsername();
+        String role =  Session.getCurrentUser().getRole();
         welcomeLabel.setText("Welcome " + username + " | Role: " + role);
     }
 
     @FXML
     void onLogoutButtonClick(){
-        Session.getInstance().logout();
+        Session.logout();
         SceneNavigator.switchTo("login.fxml", "Login", logoutButton);
     }
 }

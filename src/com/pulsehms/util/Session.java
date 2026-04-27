@@ -3,23 +3,15 @@ package com.pulsehms.util;
 import com.pulsehms.model.User;
 
 public class Session {
-
-    private static Session instance;
     private static User currentUser;
 
     private Session() {}
 
-    public static Session getInstance() {
-        if (instance == null) {
-            instance = new Session();
-        }
-        return instance;
+    public static User getCurrentUser()          { return currentUser; }
+    public static void setCurrentUser(User user) { currentUser = user; }
+    public static void logout()                  { currentUser = null; }
+    public static boolean isLoggedIn()           { return currentUser != null; }
+    public static String getCurrentUserRole() {
+        return currentUser != null ? currentUser.getRole() : null;
     }
-
-    public User getCurrentUser()            { return currentUser; }
-    public void setCurrentUser(User user)   { this.currentUser = user; }
-    public void logout()                     { this.currentUser = null; }
-    public boolean isLoggedIn()             { return currentUser != null; }
-    public String getCurrentUserRole()      { return currentUser.getRole(); }
-
 }

@@ -6,7 +6,6 @@ import com.pulsehms.util.Session;
 public class AuthController {
 
     AuthService authService = new AuthService();
-    private boolean isLoggedIn = false;
 
     public boolean login(String username, String password) {
 
@@ -15,21 +14,12 @@ public class AuthController {
         }
 
         User user = authService.authenticate(username, password);
-        Session.getInstance().setCurrentUser(user);
         if(user != null){
-            isLoggedIn = true;
+            Session.setCurrentUser(user);
             return true;
         }
 
         return false;
-    }
-
-    public void logout() {
-        isLoggedIn = false;
-    }
-
-    public boolean isLoggedIn() {
-        return isLoggedIn;
     }
 
 }

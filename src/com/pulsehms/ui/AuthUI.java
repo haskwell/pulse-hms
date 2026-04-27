@@ -25,7 +25,7 @@ public class AuthUI {
         String password = passwordInput.getText();
         boolean success = authController.login(userID, password);
         if (success) {
-            User user = Session.getInstance().getCurrentUser();
+            User user = Session.getCurrentUser();
             String name = user.getUsername();
             messageLabel.setText("Login Successful. Welcome " + name);
             SceneNavigator.switchTo("dashboard.fxml", "Dashboard", loginButton);
