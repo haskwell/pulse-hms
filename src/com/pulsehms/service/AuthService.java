@@ -13,7 +13,7 @@ public class AuthService {
         if (user == null) {
             return new Response<>(false, "User does not exist", null);
         }
-        if (checkPassword(password, user.getPassword_hash())) {
+        if (checkPassword(password, user.getPasswordHash())) {
             return new Response<>(true, "Login successful", user);
         }
         else{

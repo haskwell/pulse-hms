@@ -8,7 +8,7 @@ public class User {
     private String cnic;
     private String email;
     private String phoneNumber;
-    private String password_hash;
+    private String passwordHash;
     private String gender;
     private String role;
     private boolean isActive;
@@ -24,7 +24,7 @@ public class User {
         this.cnic = cnic;
         this.email = email;
         this.phoneNumber = phoneNumber;
-        this.password_hash = password_hash;
+        this.passwordHash = password_hash;
         this.gender = gender;
         this.role = role;
         this.isActive = isActive;
@@ -92,12 +92,12 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getPassword_hash() {
-        return password_hash;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword_hash(String password_hash) {
-        this.password_hash = password_hash;
+    public void setPasswordHash(String password_hash) {
+        this.passwordHash = password_hash;
     }
 
     public String getGender() {

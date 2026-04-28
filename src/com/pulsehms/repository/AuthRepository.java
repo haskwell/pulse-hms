@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 
 public class AuthRepository {
 
-    private Connection conn;
+    private final Connection conn;
 
     public AuthRepository() {
         try {
@@ -31,17 +31,17 @@ public class AuthRepository {
             if (rs.next()) {
                 User user = new User();
 
-                user.setUserID(rs.getInt("user_id"));
-                user.setUsername(rs.getString("username"));
-                user.setFirstName(rs.getString("first_name"));
-                user.setLastName(rs.getString("last_name"));
-                user.setCnic(rs.getString("cnic"));
-                user.setEmail(rs.getString("email_address"));
-                user.setPhoneNumber(rs.getString("phone_number"));
-                user.setPassword_hash(rs.getString("password_hash"));
-                user.setGender(rs.getString("gender"));
-                user.setRole(rs.getString("role"));
-                user.setActive(rs.getBoolean("is_active"));
+                user.setUserID(rs.getInt("USER_ID"));
+                user.setUsername(rs.getString("USERNAME"));
+                user.setFirstName(rs.getString("FIRST_NAME"));
+                user.setLastName(rs.getString("LAST_NAME"));
+                user.setCnic(rs.getString("CNIC"));
+                user.setEmail(rs.getString("EMAIL_ADDRESS"));
+                user.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+                user.setPasswordHash(rs.getString("PASSWORD_HASH"));
+                user.setGender(rs.getString("GENDER"));
+                user.setRole(rs.getString("ROLE"));
+                user.setActive(rs.getBoolean("IS_ACTIVE"));
 
                 // Not in DB → default or handle manually
                 user.setLoggedIn(false);
