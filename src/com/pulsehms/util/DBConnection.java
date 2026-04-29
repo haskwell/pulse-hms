@@ -15,6 +15,7 @@ public class DBConnection {
             InputStream input = DBConnection.class
                     .getClassLoader()
                     .getResourceAsStream("config/db.properties");
+
             props.load(input);
 
             String url = props.getProperty("db.url");
