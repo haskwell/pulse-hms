@@ -1,0 +1,44 @@
+11:07 AM 5/1/202611:07 AM 5/1/2026<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.scene.control.Button?>
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.layout.AnchorPane?>
+        <?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulsehms.ui.AdminDashboardUI">
+    <children>
+        <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+            <children>
+                <Label fx:id="welcomeLabel" layoutX="20.0" layoutY="20.0" text="Admin Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Label fx:id="adminNameLabel" layoutX="20.0" layoutY="55.0" text="Logged in as: " />
+
+                <Label layoutX="20.0" layoutY="100.0" text="Quick Actions" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+
+                <Button fx:id="verifyRequestsButton" layoutX="20.0" layoutY="135.0" mnemonicParsing="false" onAction="#onVerifyRequestsClick" prefHeight="60.0" prefWidth="200.0" text="Verify Requests" />
+                <Button fx:id="manageUsersButton" layoutX="240.0" layoutY="135.0" mnemonicParsing="false" onAction="#onManageUsersClick" prefHeight="60.0" prefWidth="200.0" text="Manage Users" />
+
+                <Label layoutX="20.0" layoutY="230.0" text="System Summary" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+
+                <Label layoutX="20.0" layoutY="265.0" text="Total Users:" />
+                <Label fx:id="totalUsersLabel" layoutX="180.0" layoutY="265.0" text="0" />
+
+                <Label layoutX="20.0" layoutY="295.0" text="Total Doctors:" />
+                <Label fx:id="totalDoctorsLabel" layoutX="180.0" layoutY="295.0" text="0" />
+
+                <Label layoutX="20.0" layoutY="325.0" text="Total Patients:" />
+                <Label fx:id="totalPatientsLabel" layoutX="180.0" layoutY="325.0" text="0" />
+
+                <Label layoutX="20.0" layoutY="355.0" text="Total Nurses:" />
+                <Label fx:id="totalNursesLabel" layoutX="180.0" layoutY="355.0" text="0" />
+
+                <Label layoutX="20.0" layoutY="385.0" text="Pending Verify Requests:" />
+                <Label fx:id="pendingRequestsLabel" layoutX="200.0" layoutY="385.0" text="0" />
+
+                <Button fx:id="refreshButton" layoutX="20.0" layoutY="430.0" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh" />
+
+                <Button fx:id="logoutButton" layoutX="800.0" layoutY="555.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout" />
+                <Label fx:id="statusLabel" layoutX="20.0" layoutY="555.0" />
+            </children>
+        </AnchorPane>
+    </children>
+</VBox>
