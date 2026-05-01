@@ -11,73 +11,84 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="750.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulsehms.doctor.ui.DoctorAdmissionDischargeUI">
-    <children>
-        <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="750.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
-            <children>
+<VBox prefHeight="750.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pulsehms.doctor.ui.DoctorAdmissionDischargeUI">
+    <AnchorPane prefHeight="750.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
+        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
+                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
+        <Label layoutX="120.0" layoutY="20.0" text="Admission / Discharge Request"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Label layoutX="20.0" layoutY="52.0"
+               text="Submit an admit or discharge request for a patient. Staff will process the order."/>
 
-                <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back" />
-                <Label layoutX="120.0" layoutY="20.0" text="Admission / Discharge Request" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-                <Label layoutX="20.0" layoutY="52.0" text="Submit an admit or discharge request for a patient. Staff will process the order." />
+        <!-- Patient Selection -->
+        <Label layoutX="20.0" layoutY="90.0" text="Select Patient"
+               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                <!-- Patient Selection -->
-                <Label layoutX="20.0" layoutY="90.0" text="Select Patient" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+        <Label layoutX="20.0" layoutY="122.0" text="Search Patient:"/>
+        <TextField fx:id="searchPatientField" layoutX="130.0" layoutY="118.0" prefWidth="220.0"
+                   promptText="Patient Name or ID"/>
+        <Button fx:id="searchPatientButton" layoutX="360.0" layoutY="118.0" mnemonicParsing="false"
+                onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
 
-                <Label layoutX="20.0" layoutY="122.0" text="Search Patient:" />
-                <TextField fx:id="searchPatientField" layoutX="130.0" layoutY="118.0" prefWidth="220.0" promptText="Patient Name or ID" />
-                <Button fx:id="searchPatientButton" layoutX="360.0" layoutY="118.0" mnemonicParsing="false" onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search" />
+        <TableView fx:id="patientSelectTable" layoutX="20.0" layoutY="157.0" prefHeight="140.0" prefWidth="910.0">
+            <columns>
+                <TableColumn fx:id="pIdColumn" text="Patient ID"/>
+                <TableColumn fx:id="pNameColumn" prefWidth="200.0" text="Patient Name"/>
+                <TableColumn fx:id="pCnicColumn" prefWidth="150.0" text="CNIC"/>
+                <TableColumn fx:id="pAgeColumn" prefWidth="60.0" text="Age"/>
+                <TableColumn fx:id="pStatusColumn" prefWidth="120.0" text="Current Status"/>
+                <TableColumn fx:id="pBedColumn" prefWidth="120.0" text="Bed No."/>
+            </columns>
+        </TableView>
 
-                <TableView fx:id="patientSelectTable" layoutX="20.0" layoutY="157.0" prefHeight="140.0" prefWidth="910.0">
-                    <columns>
-                        <TableColumn fx:id="pIdColumn" prefWidth="80.0" text="Patient ID" />
-                        <TableColumn fx:id="pNameColumn" prefWidth="200.0" text="Patient Name" />
-                        <TableColumn fx:id="pCnicColumn" prefWidth="150.0" text="CNIC" />
-                        <TableColumn fx:id="pAgeColumn" prefWidth="60.0" text="Age" />
-                        <TableColumn fx:id="pStatusColumn" prefWidth="120.0" text="Current Status" />
-                        <TableColumn fx:id="pBedColumn" prefWidth="120.0" text="Bed No." />
-                    </columns>
-                </TableView>
+        <Label layoutX="20.0" layoutY="310.0" text="Selected Patient:"/>
+        <Label fx:id="selectedPatientLabel" layoutX="150.0" layoutY="310.0" text="-"
+               style="-fx-font-weight: bold;"/>
 
-                <Label layoutX="20.0" layoutY="310.0" text="Selected Patient:" />
-                <Label fx:id="selectedPatientLabel" layoutX="150.0" layoutY="310.0" text="-" style="-fx-font-weight: bold;" />
+        <!-- Request Type -->
+        <Label layoutX="20.0" layoutY="348.0" text="Request Type"
+               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                <!-- Request Type -->
-                <Label layoutX="20.0" layoutY="348.0" text="Request Type" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+        <RadioButton fx:id="admitRadio" layoutX="20.0" layoutY="380.0" text="Admit Patient" mnemonicParsing="false">
+            <toggleGroup>
+                <ToggleGroup fx:id="requestTypeGroup"/>
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="dischargeRadio" layoutX="160.0" layoutY="380.0" text="Discharge Patient"
+                     mnemonicParsing="false" toggleGroup="$requestTypeGroup"/>
 
-                <RadioButton fx:id="admitRadio" layoutX="20.0" layoutY="380.0" text="Admit Patient" mnemonicParsing="false">
-                    <toggleGroup>
-                        <ToggleGroup fx:id="requestTypeGroup" />
-                    </toggleGroup>
-                </RadioButton>
-                <RadioButton fx:id="dischargeRadio" layoutX="160.0" layoutY="380.0" text="Discharge Patient" mnemonicParsing="false" toggleGroup="$requestTypeGroup" />
+        <!-- Reason / Notes -->
+        <Label layoutX="20.0" layoutY="420.0" text="Reason / Notes"
+               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                <!-- Reason / Notes -->
-                <Label layoutX="20.0" layoutY="420.0" text="Reason / Notes" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+        <TextArea fx:id="reasonArea" layoutX="20.0" layoutY="445.0" prefWidth="600.0" prefHeight="80.0"
+                  promptText="Reason for admission or discharge, clinical justification..." wrapText="true"/>
 
-                <TextArea fx:id="reasonArea" layoutX="20.0" layoutY="445.0" prefWidth="600.0" prefHeight="80.0" promptText="Reason for admission or discharge, clinical justification..." wrapText="true" />
+        <!-- Existing Requests Table -->
+        <Label layoutX="20.0" layoutY="545.0" text="My Submitted Requests"
+               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                <!-- Existing Requests Table -->
-                <Label layoutX="20.0" layoutY="545.0" text="My Submitted Requests" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+        <TableView fx:id="myRequestsTable" layoutX="20.0" layoutY="568.0" prefHeight="120.0" prefWidth="910.0">
+            <columns>
+                <TableColumn fx:id="reqIdColumn" prefWidth="90.0" text="Request ID"/>
+                <TableColumn fx:id="reqTypeColumn" prefWidth="100.0" text="Type"/>
+                <TableColumn fx:id="reqPatientColumn" prefWidth="180.0" text="Patient"/>
+                <TableColumn fx:id="reqDateColumn" prefWidth="150.0" text="Submitted On"/>
+                <TableColumn fx:id="reqStatusColumn" prefWidth="120.0" text="Status"/>
+            </columns>
+        </TableView>
 
-                <TableView fx:id="myRequestsTable" layoutX="20.0" layoutY="568.0" prefHeight="120.0" prefWidth="910.0">
-                    <columns>
-                        <TableColumn fx:id="reqIdColumn" prefWidth="90.0" text="Request ID" />
-                        <TableColumn fx:id="reqTypeColumn" prefWidth="100.0" text="Type" />
-                        <TableColumn fx:id="reqPatientColumn" prefWidth="180.0" text="Patient" />
-                        <TableColumn fx:id="reqDateColumn" prefWidth="150.0" text="Submitted On" />
-                        <TableColumn fx:id="reqStatusColumn" prefWidth="120.0" text="Status" />
-                    </columns>
-                </TableView>
+        <!-- Action Buttons -->
+        <Button fx:id="submitRequestButton" layoutX="20.0" layoutY="706.0" mnemonicParsing="false"
+                onAction="#onSubmitRequestClick" prefHeight="30.0" prefWidth="160.0" text="Submit Request"/>
+        <Button fx:id="refreshButton" layoutX="190.0" layoutY="706.0" mnemonicParsing="false"
+                onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
 
-                <!-- Action Buttons -->
-                <Button fx:id="submitRequestButton" layoutX="20.0" layoutY="706.0" mnemonicParsing="false" onAction="#onSubmitRequestClick" prefHeight="30.0" prefWidth="160.0" text="Submit Request" />
-                <Button fx:id="refreshButton" layoutX="190.0" layoutY="706.0" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh" />
+        <Label fx:id="statusLabel" layoutX="305.0" layoutY="713.0"/>
 
-                <Label fx:id="statusLabel" layoutX="305.0" layoutY="713.0" />
+        <Button fx:id="logoutButton" layoutX="855.0" layoutY="706.0" mnemonicParsing="false"
+                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
 
-                <Button fx:id="logoutButton" layoutX="855.0" layoutY="706.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout" />
-
-            </children>
-        </AnchorPane>
-    </children>
+    </AnchorPane>
 </VBox>
