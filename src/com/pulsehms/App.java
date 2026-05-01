@@ -17,5 +17,6 @@ public class App extends Application {
         Parent root = loader.load();
         stage.setScene(new Scene(root, 640, 400));
         stage.show();
+        SceneNavigator.setInitialScene(SceneNavigator.TESTING);
     }
 }

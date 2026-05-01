@@ -4,9 +4,11 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import com.pulsehms.util.SceneNavigator;
 
 public class StaffDashboardUI {
 
+    @FXML private Button backButton;
     @FXML private Button admissionDischargeButton;
     @FXML private Button assignNurseButton;
     @FXML private Button walkInAppointmentButton;
@@ -43,5 +45,10 @@ public class StaffDashboardUI {
     @FXML
     void onLogoutClick(ActionEvent event) {
         System.out.println("logoutButton has been pressed");
+    }
+
+    @FXML
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 }

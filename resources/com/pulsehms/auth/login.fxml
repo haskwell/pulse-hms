@@ -11,6 +11,7 @@
   <children>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="599.0" prefWidth="842.0" VBox.vgrow="ALWAYS">
       <children>
+            <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back" />
             <TextField fx:id="passwordInput" layoutX="245.0" layoutY="193.0" promptText="Password" />
             <ButtonBar layoutX="14.0" layoutY="320.0" prefHeight="40.0" prefWidth="200.0" />
             <TextField fx:id="usernameInput" layoutX="245.0" layoutY="154.0" promptText="Username" />

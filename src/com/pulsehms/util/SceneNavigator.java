@@ -7,6 +7,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.Stack;
+
 public class SceneNavigator {
 
     public static final String LOGIN               = "/com/pulsehms/auth/login.fxml";
@@ -34,17 +36,42 @@ public class SceneNavigator {
 
     public static final String TESTING           = "/com/pulsehms/testing/testing.fxml";
 
+    private static final Stack<String> history = new Stack<>();
+
+    private static String currentScene = null;
 
     public static void switchTo(String fxmlPath, ActionEvent event) {
+        if (currentScene != null) {
+            history.push(currentScene);
+        }
+        currentScene = fxmlPath;
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        load(fxmlPath, stage);
+    }
+
+    public static void setInitialScene(String fxmlPath) {
+        currentScene = fxmlPath;
+    }
+
+    public static void goBack(ActionEvent event) {
+        if (history.isEmpty()) {
+            return;
+        }
+        currentScene = history.pop();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        load(currentScene, stage);
+    }
+
+    private static void load(String fxmlPath, Stage stage){
         try {
             FXMLLoader loader = new FXMLLoader(SceneNavigator.class.getResource(fxmlPath));
             Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             String windowTitle = getTitleFromPath(fxmlPath);
-            stage.setScene(new Scene(root, 640, 400));
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
             stage.setTitle(windowTitle);
+            stage.sizeToScene();
         } catch (Exception e) {
-            System.err.println("Failed to switch to scene: " + fxmlPath);
             e.printStackTrace();
         }
     }

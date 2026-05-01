@@ -15,6 +15,7 @@ public class AuthUI {
 
     AuthController authController = new AuthController();
 
+    @FXML private Button backButton;
     @FXML private TextField usernameInput;
     @FXML private TextField passwordInput;
     @FXML private Button loginButton;
@@ -31,5 +32,10 @@ public class AuthUI {
         else{
             messageLabel.setText(response.message());
         }
+    }
+
+    @FXML
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 }

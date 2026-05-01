@@ -3,6 +3,7 @@ package com.pulsehms.doctor.ui;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import com.pulsehms.util.SceneNavigator;
 
 public class DoctorAdmissionDischargeUI {
 
@@ -48,8 +49,8 @@ public class DoctorAdmissionDischargeUI {
     }
 
     @FXML
-    void onBackClick(ActionEvent event) {
-        System.out.println("backButton has been pressed");
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 
     @FXML

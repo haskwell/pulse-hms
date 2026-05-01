@@ -16,6 +16,8 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
 
+    <Button fx:id="backButton" VBox.vgrow="NEVER" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back" />
+
     <Text text="PULSE HMS NAVIGATION TEST"
           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: #2c3e50;" />
 

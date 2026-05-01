@@ -14,7 +14,8 @@
         <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="750.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
             <children>
 
-                <Label layoutX="20.0" layoutY="20.0" text="Prescription Generator" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back" />
+                <Label layoutX="120.0" layoutY="20.0" text="Prescription Generator" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
 
                 <!-- Patient Selection -->
                 <Label layoutX="20.0" layoutY="65.0" text="Patient Selection" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
@@ -72,7 +73,6 @@
 
                 <Label fx:id="statusLabel" layoutX="325.0" layoutY="715.0" />
 
-                <Button fx:id="backButton" layoutX="20.0" layoutY="708.0" mnemonicParsing="false" onAction="#onBackClick" prefHeight="30.0" prefWidth="80.0" text="Back" />
                 <Button fx:id="logoutButton" layoutX="855.0" layoutY="708.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout" />
 
             </children>

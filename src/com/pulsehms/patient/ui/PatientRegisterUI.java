@@ -8,12 +8,13 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import com.pulsehms.util.SceneNavigator;
 
 public class PatientRegisterUI {
 
     @FXML private Button registerButton;
     @FXML private Button clearButton;
-    @FXML private Button backToLoginButton;
+    @FXML private Button backButton;
     @FXML private TextField fullNameField;
     @FXML private TextField cnicField;
     @FXML private TextField emailField;
@@ -36,7 +37,7 @@ public class PatientRegisterUI {
     }
 
     @FXML
-    void onBackToLoginClick(ActionEvent event) {
-        System.out.println("backToLoginButton has been pressed");
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 }

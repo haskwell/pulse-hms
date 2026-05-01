@@ -10,7 +10,8 @@
         <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
             <children>
 
-                <Label layoutX="20.0" layoutY="20.0" text="Doctor Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back" />
+                <Label layoutX="120.0" layoutY="20.0" text="Doctor Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
                 <Label fx:id="doctorNameLabel" layoutX="20.0" layoutY="55.0" text="Logged in as: " />
 
                 <Label layoutX="20.0" layoutY="100.0" text="Quick Actions" style="-fx-font-size: 14px; -fx-font-weight: bold;" />

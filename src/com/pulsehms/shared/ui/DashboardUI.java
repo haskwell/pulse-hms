@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 
 public class DashboardUI {
+    @FXML private Button backButton;
     @FXML private Label welcomeLabel;
     @FXML private Button logoutButton;
 
@@ -22,6 +23,11 @@ public class DashboardUI {
     void onLogoutButtonClick(ActionEvent event) {
         Session.logout();
         SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
+    }
+
+    @FXML
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 }
 

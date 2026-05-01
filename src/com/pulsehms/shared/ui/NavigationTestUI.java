@@ -13,6 +13,9 @@ import java.util.TreeMap;
 public class NavigationTestUI {
 
     @FXML
+    private Button backButton;
+
+    @FXML
     private ComboBox<String> pageSelector;
 
     @FXML
@@ -66,5 +69,10 @@ public class NavigationTestUI {
             System.out.println("Navigating to: " + fxmlPath);
             SceneNavigator.switchTo(fxmlPath, event);
         }
+    }
+
+    @FXML
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 }

@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import com.pulsehms.util.SceneNavigator;
 
 public class AssignNurseUI {
 
@@ -53,8 +54,8 @@ public class AssignNurseUI {
     }
 
     @FXML
-    void onBackClick(ActionEvent event) {
-        System.out.println("backButton has been pressed");
+    void onClickBackButton(ActionEvent event) {
+        SceneNavigator.goBack(event);
     }
 
     @FXML
