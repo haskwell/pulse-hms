@@ -1,4 +1,4 @@
-package com.pulsehms.model;
+package com.pulsehms.shared.model;
 
 public class User {
     private int userID;
@@ -12,13 +12,13 @@ public class User {
     private String gender;
     private String role;
     private boolean isActive;
-    private boolean isLoggedIn;
 
     // Full Constructor
-    public User(int userID, String firstName, String lastName, String cnic,
+    public User(int userID, String username, String firstName, String lastName, String cnic,
                 String email, String phoneNumber, String password_hash,
-                String gender, String role, boolean isActive, boolean isLoggedIn) {
+                String gender, String role, boolean isActive) {
         this.userID = userID;
+        this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.cnic = cnic;
@@ -28,7 +28,6 @@ public class User {
         this.gender = gender;
         this.role = role;
         this.isActive = isActive;
-        this.isLoggedIn = isLoggedIn;
     }
 
     public User(){
@@ -122,13 +121,5 @@ public class User {
 
     public void setActive(boolean active) {
         isActive = active;
-    }
-
-    public boolean isLoggedIn() {
-        return isLoggedIn;
-    }
-
-    public void setLoggedIn(boolean loggedIn) {
-        isLoggedIn = loggedIn;
     }
 }

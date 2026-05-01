@@ -1,4 +1,4 @@
-package com.pulsehms.model;
+package com.pulsehms.shared.model;
 public class Doctor extends User {
     private int doctorID;
     private int departmentID;
@@ -9,13 +9,13 @@ public class Doctor extends User {
     private double consultationFee;
 
     // Full Constructor
-    public Doctor(int userID, String firstName, String lastName, String cnic,
+    public Doctor(int userID, String username, String firstName, String lastName, String cnic,
                   String email, String phoneNumber, String password_hash,
                   String gender, String role, boolean isActive, boolean isLoggedIn,
                   int doctorID, int departmentID, String specialization,
                   String aboutMe, String qualification, double rating, double consultationFee) {
-        super(userID, firstName, lastName, cnic, email, phoneNumber,
-                password_hash, gender, role, isActive, isLoggedIn);
+        super(userID, username, firstName, lastName, cnic, email, phoneNumber,
+                password_hash, gender, role, isActive);
         this.doctorID = doctorID;
         this.departmentID = departmentID;
         this.specialization = specialization;

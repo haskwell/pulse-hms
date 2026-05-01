@@ -1,6 +1,6 @@
 package com.pulsehms.auth.repository;
 
-import com.pulsehms.model.User;
+import com.pulsehms.shared.model.User;
 import com.pulsehms.util.DBConnection;
 
 import java.sql.Connection;
@@ -30,7 +30,6 @@ public class AuthRepository {
 
             if (rs.next()) {
                 User user = new User();
-
                 user.setUserID(rs.getInt("USER_ID"));
                 user.setUsername(rs.getString("USERNAME"));
                 user.setFirstName(rs.getString("FIRST_NAME"));
@@ -42,9 +41,6 @@ public class AuthRepository {
                 user.setGender(rs.getString("GENDER"));
                 user.setRole(rs.getString("ROLE"));
                 user.setActive(rs.getBoolean("IS_ACTIVE"));
-
-                // Not in DB → default or handle manually
-                user.setLoggedIn(false);
                 return user;
             }
 

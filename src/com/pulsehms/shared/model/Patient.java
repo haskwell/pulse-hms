@@ -1,4 +1,4 @@
-package com.pulsehms.model;
+package com.pulsehms.shared.model;
 
 import java.time.LocalDate;
 
@@ -17,15 +17,15 @@ public class Patient extends User {
     private String medications;
 
     // Full Constructor
-    public Patient(int userID, String firstName, String lastName, String cnic,
+    public Patient(int userID, String username, String firstName, String lastName, String cnic,
                    String email, String phoneNumber, String password_hash,
                    String gender, String role, boolean isActive, boolean isLoggedIn,
                    int patientID, LocalDate dob, String bloodGroup, String address,
                    String city, String emergencyName, String emergencyPhone,
                    double heightCm, double weightKg, String allergies,
                    String diseases, String medications) {
-        super(userID, firstName, lastName, cnic, email, phoneNumber,
-                password_hash, gender, role, isActive, isLoggedIn);
+        super(userID, username, firstName, lastName, cnic, email, phoneNumber,
+                password_hash, gender, role, isActive);
         this.patientID = patientID;
         this.dob = dob;
         this.bloodGroup = bloodGroup;

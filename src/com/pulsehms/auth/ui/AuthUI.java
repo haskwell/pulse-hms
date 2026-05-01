@@ -1,6 +1,6 @@
 package com.pulsehms.auth.ui;
 
-import com.pulsehms.model.User;
+import com.pulsehms.shared.model.User;
 import com.pulsehms.util.Response;
 import com.pulsehms.util.SceneNavigator;
 import javafx.event.ActionEvent;

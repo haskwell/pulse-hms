@@ -1,33 +1,34 @@
-package com.pulsehms.model;
-public class Nurse extends User {
-    private int nurseID;
+package com.pulsehms.shared.model;
+
+public class Staff extends User {
+    private int staffID;
     private int departmentID;
     private String shift;
 
     // Full Constructor
-    public Nurse(int userID, String firstName, String lastName, String cnic,
+    public Staff(int userID, String username, String firstName, String lastName, String cnic,
                  String email, String phoneNumber, String password_hash,
                  String gender, String role, boolean isActive, boolean isLoggedIn,
-                 int nurseID, int departmentID, String shift) {
-        super(userID, firstName, lastName, cnic, email, phoneNumber,
-                password_hash, gender, role, isActive, isLoggedIn);
-        this.nurseID = nurseID;
+                 int staffID, int departmentID, String shift) {
+        super(userID, username, firstName, lastName, cnic, email, phoneNumber,
+                password_hash, gender, role, isActive);
+        this.staffID = staffID;
         this.departmentID = departmentID;
         this.shift = shift;
     }
 
-    public Nurse() {
+    public Staff() {
         super();
     }
 
     // Getters and Setters
 
-    public int getNurseID() {
-        return nurseID;
+    public int getStaffID() {
+        return staffID;
     }
 
-    public void setNurseID(int nurseID) {
-        this.nurseID = nurseID;
+    public void setStaffID(int staffID) {
+        this.staffID = staffID;
     }
 
     public int getDepartmentID() {

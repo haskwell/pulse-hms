@@ -1,6 +1,6 @@
 package com.pulsehms.util;
 
-import com.pulsehms.model.User;
+import com.pulsehms.shared.model.User;
 
 public class Session {
     private static User currentUser;

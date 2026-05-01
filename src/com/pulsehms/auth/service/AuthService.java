@@ -1,6 +1,6 @@
 package com.pulsehms.auth.service;
 
-import com.pulsehms.model.User;
+import com.pulsehms.shared.model.User;
 import com.pulsehms.auth.repository.AuthRepository;
 import com.pulsehms.util.Response;
 
