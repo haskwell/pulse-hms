@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulsehms.auth.ui.AuthUI">
+  <children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="599.0" prefWidth="842.0" VBox.vgrow="ALWAYS">
+      <children>
+            <TextField fx:id="passwordInput" layoutX="245.0" layoutY="193.0" promptText="Password" />
+            <ButtonBar layoutX="14.0" layoutY="320.0" prefHeight="40.0" prefWidth="200.0" />
+            <TextField fx:id="usernameInput" layoutX="245.0" layoutY="154.0" promptText="Username" />
+            <Button fx:id="loginButton" layoutX="246.0" layoutY="236.0" mnemonicParsing="false" onAction="#onLoginButtonClick" prefHeight="26.0" prefWidth="150.0" text="Login " />
+            <Label fx:id="messageLabel" layoutX="306.0" layoutY="312.0" />
+      </children>
+    </AnchorPane>
+  </children>
+</VBox>

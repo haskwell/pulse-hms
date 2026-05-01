@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulsehms.staff.ui.AdmissionDischargeUI">
+    <children>
+        <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="650.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
+            <children>
+                <Label fx:id="titleLabel" layoutX="20.0" layoutY="20.0" text="Admission / Discharge" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+                <!-- Filter Row -->
+                <Label layoutX="20.0" layoutY="65.0" text="Filter by:" />
+                <ComboBox fx:id="filterTypeCombo" layoutX="80.0" layoutY="61.0" prefWidth="160.0" promptText="Request Type" />
+                <TextField fx:id="searchPatientField" layoutX="255.0" layoutY="61.0" prefWidth="200.0" promptText="Search Patient Name / ID" />
+                <Button fx:id="searchButton" layoutX="465.0" layoutY="61.0" mnemonicParsing="false" onAction="#onSearchClick" prefHeight="26.0" prefWidth="80.0" text="Search" />
+                <Button fx:id="clearSearchButton" layoutX="555.0" layoutY="61.0" mnemonicParsing="false" onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear" />
+
+                <!-- Pending Requests Table -->
+                <Label layoutX="20.0" layoutY="105.0" text="Pending Admission / Discharge Requests" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+
+                <TableView fx:id="requestsTable" layoutX="20.0" layoutY="128.0" prefHeight="280.0" prefWidth="910.0">
+                    <columns>
+                        <TableColumn fx:id="requestIdColumn" prefWidth="90.0" text="Request ID" />
+                        <TableColumn fx:id="requestTypeColumn" prefWidth="100.0" text="Type" />
+                        <TableColumn fx:id="patientIdColumn" prefWidth="100.0" text="Patient ID" />
+                        <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name" />
+                        <TableColumn fx:id="doctorNameColumn" prefWidth="160.0" text="Requested By (Doctor)" />
+                        <TableColumn fx:id="requestDateColumn" prefWidth="130.0" text="Request Date" />
+                        <TableColumn fx:id="requestStatusColumn" prefWidth="100.0" text="Status" />
+                    </columns>
+                </TableView>
+
+                <!-- Bed Assignment (shown for admissions) -->
+                <Label fx:id="bedAssignLabel" layoutX="20.0" layoutY="425.0" text="Bed Assignment (for Admission):" />
+                <ComboBox fx:id="bedCombo" layoutX="230.0" layoutY="421.0" prefWidth="200.0" promptText="Select Available Bed" />
+
+                <!-- Action Buttons -->
+                <Button fx:id="confirmAdmissionButton" layoutX="20.0" layoutY="465.0" mnemonicParsing="false" onAction="#onConfirmAdmissionClick" prefHeight="30.0" prefWidth="160.0" text="Confirm Admission" />
+                <Button fx:id="confirmDischargeButton" layoutX="195.0" layoutY="465.0" mnemonicParsing="false" onAction="#onConfirmDischargeClick" prefHeight="30.0" prefWidth="160.0" text="Confirm Discharge" />
+                <Button fx:id="refreshButton" layoutX="370.0" layoutY="465.0" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh" />
+
+                <Label fx:id="statusLabel" layoutX="20.0" layoutY="515.0" />
+
+                <Button fx:id="backButton" layoutX="20.0" layoutY="600.0" mnemonicParsing="false" onAction="#onBackClick" prefHeight="30.0" prefWidth="80.0" text="Back" />
+                <Button fx:id="logoutButton" layoutX="850.0" layoutY="600.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout" />
+            </children>
+        </AnchorPane>
+    </children>
+</VBox>
