@@ -1,5 +1,6 @@
 package com.pulsehms.doctor.ui;
 
+import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,6 +13,12 @@ public class DoctorDashboardUI {
     @FXML private Button profileSettingsButton;
     @FXML private Button refreshButton;
     @FXML private Button logoutButton;
+    @FXML private Label doctorNameLabel;
+    @FXML private Label todayAppointmentsLabel;
+    @FXML private Label assignedPatientsLabel;
+    @FXML private Label pendingVerifyLabel;
+    @FXML private Label pendingAdmitLabel;
+    @FXML private Label statusLabel;
 
     @FXML
     void onViewPatientsClick(ActionEvent event) {

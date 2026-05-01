@@ -32,6 +32,9 @@ public class SceneNavigator {
 
     public static final String DASHBOARD           = "/com/pulsehms/shared/dashboard.fxml";
 
+    public static final String TESTING           = "/com/pulsehms/testing/testing.fxml";
+
+
     public static void switchTo(String fxmlPath, ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(SceneNavigator.class.getResource(fxmlPath));
@@ -64,6 +67,7 @@ public class SceneNavigator {
             case STAFF_ASSIGN_NURSE  -> "Staff Portal - Assign Nurse";
             case STAFF_WALKIN        -> "Staff Portal - Walk-in Appointment";
             case DASHBOARD           -> "Pulse HMS - Dashboard";
+            case TESTING             -> "Pulse HMS - Testing";
             default                  -> "Pulse HMS";
         };
     }

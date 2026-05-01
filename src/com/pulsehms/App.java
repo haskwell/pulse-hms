@@ -12,7 +12,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource(SceneNavigator.LOGIN)
+                getClass().getResource(SceneNavigator.TESTING)
         );
         Parent root = loader.load();
         stage.setScene(new Scene(root, 640, 400));

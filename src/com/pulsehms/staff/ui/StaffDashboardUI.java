@@ -1,5 +1,6 @@
 package com.pulsehms.staff.ui;
 
+import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -11,6 +12,13 @@ public class StaffDashboardUI {
     @FXML private Button walkInAppointmentButton;
     @FXML private Button refreshButton;
     @FXML private Button logoutButton;
+    @FXML private Label welcomeLabel;
+    @FXML private Label staffNameLabel;
+    @FXML private Label totalAdmittedLabel;
+    @FXML private Label pendingAdmissionsLabel;
+    @FXML private Label pendingDischargesLabel;
+    @FXML private Label availableBedsLabel;
+    @FXML private Label statusLabel;
 
     @FXML
     void onAdmissionDischargeClick(ActionEvent event) {

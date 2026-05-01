@@ -1,5 +1,10 @@
 package com.pulsehms.admin.ui;
 
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -15,6 +20,22 @@ public class AdminManageUsersUI {
     @FXML private Button refreshButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
+    @FXML private Label titleLabel;
+    @FXML private ComboBox filterRoleCombo;
+    @FXML private TextField searchUserField;
+    @FXML private TableView usersTable;
+    @FXML private TableColumn userIdColumn;
+    @FXML private TableColumn userNameColumn;
+    @FXML private TableColumn cnicColumn;
+    @FXML private TableColumn roleColumn;
+    @FXML private TableColumn contactColumn;
+    @FXML private TableColumn accountStatusColumn;
+    @FXML private TextField userNameField;
+    @FXML private TextField userCnicField;
+    @FXML private ComboBox userRoleCombo;
+    @FXML private TextField userContactField;
+    @FXML private TextField userPasswordField;
+    @FXML private Label statusLabel;
 
     @FXML
     void onSearchClick(ActionEvent event) {

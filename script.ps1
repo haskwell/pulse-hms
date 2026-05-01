@@ -1,66 +1,174 @@
-$resourceBase = "resources\com\pulsehms"   # adjust if needed
+$resourceBase = "resources\com\pulsehms"
+$srcBase      = "src"
 
-# Mapping: fxml filename => [destination folder, fully qualified controller class]
-$mapping = @{
-    "adminDashboard.fxml"              = @("admin",   "com.pulsehms.admin.ui.AdminDashboardUI")
-    "adminManageUsers.fxml"            = @("admin",   "com.pulsehms.admin.ui.AdminManageUsersUI")
-    "adminVerifyRequest.fxml"          = @("admin",   "com.pulsehms.admin.ui.AdminVerifyRequestUI")
-    "dashboard.fxml"                   = @("shared",  "com.pulsehms.shared.ui.DashboardUI")
-    "doctorAdmissionDischarge.fxml"    = @("doctor",  "com.pulsehms.doctor.ui.DoctorAdmissionDischargeUI")
-    "doctorDashboard.fxml"             = @("doctor",  "com.pulsehms.doctor.ui.DoctorDashboardUI")
-    "doctorPatientRecords.fxml"        = @("doctor",  "com.pulsehms.doctor.ui.DoctorPatientRecordsUI")
-    "doctorPrescriptionGenerator.fxml" = @("doctor",  "com.pulsehms.doctor.ui.DoctorPrescriptionGeneratorUI")
-    "doctorProfileSettings.fxml"       = @("doctor",  "com.pulsehms.doctor.ui.DoctorProfileSettingsUI")
-    "login.fxml"                       = @("auth",    "com.pulsehms.auth.ui.AuthUI")
-    "nurseDashboard.fxml"              = @("nurse",   "com.pulsehms.nurse.ui.NurseDashboardUI")
-    "patientAppointment.fxml"          = @("patient", "com.pulsehms.patient.ui.PatientAppointmentUI")
-    "patientRegister.fxml"             = @("patient", "com.pulsehms.patient.ui.PatientRegisterUI")
-    "staffAdmissionDischarge.fxml"     = @("staff",   "com.pulsehms.staff.ui.AdmissionDischargeUI")
-    "staffAssignNurse.fxml"            = @("staff",   "com.pulsehms.staff.ui.AssignNurseUI")
-    "staffDashboard.fxml"              = @("staff",   "com.pulsehms.staff.ui.StaffDashboardUI")
-    "staffWalkinAppointment.fxml"      = @("staff",   "com.pulsehms.staff.ui.WalkInAppointmentUI")
+# JavaFX type -> import mapping
+$typeImports = @{
+    "Button"        = "javafx.scene.control.Button"
+    "Label"         = "javafx.scene.control.Label"
+    "TextField"     = "javafx.scene.control.TextField"
+    "PasswordField" = "javafx.scene.control.PasswordField"
+    "ComboBox"      = "javafx.scene.control.ComboBox"
+    "TableView"     = "javafx.scene.control.TableView"
+    "TableColumn"   = "javafx.scene.control.TableColumn"
+    "ListView"      = "javafx.scene.control.ListView"
+    "TextArea"      = "javafx.scene.control.TextArea"
+    "CheckBox"      = "javafx.scene.control.CheckBox"
+    "RadioButton"   = "javafx.scene.control.RadioButton"
+    "DatePicker"    = "javafx.scene.control.DatePicker"
+    "Spinner"       = "javafx.scene.control.Spinner"
+    "ProgressBar"   = "javafx.scene.control.ProgressBar"
+    "ScrollPane"    = "javafx.scene.control.ScrollPane"
+    "VBox"          = "javafx.scene.layout.VBox"
+    "HBox"          = "javafx.scene.layout.HBox"
+    "AnchorPane"    = "javafx.scene.layout.AnchorPane"
+    "GridPane"      = "javafx.scene.layout.GridPane"
+    "BorderPane"    = "javafx.scene.layout.BorderPane"
+    "StackPane"     = "javafx.scene.layout.StackPane"
+    "FlowPane"      = "javafx.scene.layout.FlowPane"
+    "ImageView"     = "javafx.scene.image.ImageView"
 }
 
-foreach ($file in $mapping.Keys) {
-    $destFolder      = $mapping[$file][0]
-    $controllerClass = $mapping[$file][1]
+# Get all FXML files
+$fxmlFiles = Get-ChildItem -Path $resourceBase -Filter "*.fxml" -Recurse
 
-    # Look in all possible old locations
-    $possibleSources = @(
-        "$resourceBase\$destFolder\ui\$file",   # from previous run (wrong location)
-        "$resourceBase\ui\$file",               # original flat folder
-        "resources\com.pulsehms.ui\$file"       # literal dot folder name
-    )
+foreach ($fxmlFile in $fxmlFiles) {
 
-    $src = $possibleSources | Where-Object { Test-Path $_ } | Select-Object -First 1
+    # ── 1. Load XML and get fx:controller ──────────────────────────────────
+    [xml]$xml = Get-Content $fxmlFile.FullName
+    $fxNs = "http://javafx.com/fxml/1"
+    $nsManager = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+    $nsManager.AddNamespace("fx", $fxNs)
 
-    if (-not $src) {
-        Write-Host "NOT FOUND: $file" -ForegroundColor Red
+    $controller = $xml.DocumentElement.GetAttribute("controller", $fxNs)
+    if (-not $controller) {
+        Write-Host "No fx:controller in: $($fxmlFile.Name)" -ForegroundColor Yellow
         continue
     }
 
-    $destPath = "$resourceBase\$destFolder\$file"
+    # ── 2. Resolve Java file path from controller class ─────────────────────
+    # com.pulsehms.admin.ui.AdminDashboardUI -> src/com/pulsehms/admin/ui/AdminDashboardUI.java
+    $javaFilePath = "$srcBase\" + ($controller -replace "\.", "\") + ".java"
 
-    # Read and update fx:controller
-    $content = Get-Content $src -Raw
-    $content = $content -replace 'fx:controller="[^"]*"', "fx:controller=""$controllerClass"""
+    if (-not (Test-Path $javaFilePath)) {
+        Write-Host "Java file not found: $javaFilePath" -ForegroundColor Red
+        continue
+    }
 
-    # Create destination folder and write file
-    New-Item -ItemType Directory -Path "$resourceBase\$destFolder" -Force | Out-Null
-    Set-Content -Path $destPath -Value $content -NoNewline
+    # ── 3. Parse FXML for fx:id fields ─────────────────────────────────────
+    $fields = [ordered]@{}
+    $fxIdNodes = $xml.SelectNodes("//*[@fx:id]", $nsManager)
+    foreach ($node in $fxIdNodes) {
+        $fxId    = $node.GetAttribute("id", $fxNs)
+        $typeName = $node.LocalName
+        if ($fxId -and -not $fields.Contains($fxId)) {
+            $fields[$fxId] = $typeName
+        }
+    }
 
-    # Remove old file
-    Remove-Item -Path $src -Force
+    # ── 4. Parse FXML for onAction handlers ────────────────────────────────
+    $methods = @()
+    $actionNodes = $xml.SelectNodes("//*[@onAction]", $nsManager)
+    foreach ($node in $actionNodes) {
+        $handler = $node.GetAttribute("onAction") -replace "^#", ""
+        if ($handler -and $methods -notcontains $handler) {
+            $methods += $handler
+        }
+    }
 
-    Write-Host "Moved: $file -> $destFolder\" -ForegroundColor Green
-}
+    # ── 5. Read Java file ───────────────────────────────────────────────────
+    $content = Get-Content $javaFilePath -Raw
 
-# Clean up leftover empty ui folders
-Get-ChildItem -Path $resourceBase -Recurse -Directory -Filter "ui" | Where-Object {
-    (Get-ChildItem $_.FullName).Count -eq 0
-} | ForEach-Object {
-    Remove-Item $_.FullName -Force
-    Write-Host "Removed empty folder: $($_.FullName)" -ForegroundColor Yellow
+    # ── 6. Find missing fields and methods ─────────────────────────────────
+    $fieldsToAdd  = [ordered]@{}
+    $importsToAdd = @()
+    $methodsToAdd = @()
+
+    foreach ($fieldName in $fields.Keys) {
+        $typeName = $fields[$fieldName]
+        if ($content -notmatch "private\s+$typeName\s+$fieldName") {
+            $fieldsToAdd[$fieldName] = $typeName
+            if ($typeImports.ContainsKey($typeName)) {
+                $imp = $typeImports[$typeName]
+                if ($content -notmatch [regex]::Escape("import $imp;")) {
+                    $importsToAdd += $imp
+                }
+            }
+        }
+    }
+
+    foreach ($method in $methods) {
+        if ($content -notmatch "void\s+$method\s*\(") {
+            $methodsToAdd += $method
+        }
+    }
+
+    if ($fieldsToAdd.Count -eq 0 -and $methodsToAdd.Count -eq 0) {
+        Write-Host "Up to date:   $($fxmlFile.Name)" -ForegroundColor Gray
+        continue
+    }
+
+    # ── 7. Add missing imports ──────────────────────────────────────────────
+    $importsToAdd = $importsToAdd | Sort-Object -Unique
+    foreach ($imp in $importsToAdd) {
+        # Insert before the first import line
+        $content = $content -replace "(import )", "import $imp;`n`$1"
+        # Deduplicate in case it already existed
+        break
+    }
+    # Safer: insert all at once before first import block
+    if ($importsToAdd.Count -gt 0) {
+        $importBlock = ($importsToAdd | ForEach-Object { "import $_;`n" }) -join ""
+        $content = $content -replace "(import [^\n]+\n)", "$importBlock`$1"
+        # Remove any duplicate import lines introduced
+        $lines = $content -split "`n"
+        $seen  = @{}
+        $lines = $lines | Where-Object {
+            if ($_ -match "^import ") {
+                if ($seen.ContainsKey($_)) { return $false }
+                $seen[$_] = $true
+            }
+            return $true
+        }
+        $content = $lines -join "`n"
+    }
+
+    # Add ActionEvent import if needed
+    if ($methodsToAdd.Count -gt 0 -and $content -notmatch "import javafx\.event\.ActionEvent") {
+        $content = $content -replace "(import javafx\.fxml\.FXML;)", "import javafx.event.ActionEvent;`n`$1"
+    }
+
+    # ── 8. Insert missing fields ────────────────────────────────────────────
+    if ($fieldsToAdd.Count -gt 0) {
+        $newFields = ""
+        foreach ($fieldName in $fieldsToAdd.Keys) {
+            $newFields += "    @FXML private $($fieldsToAdd[$fieldName]) $fieldName;`n"
+        }
+
+        # Insert after the last existing @FXML private line
+        $allFxmlMatches = [regex]::Matches($content, "@FXML private [^\n]+\n")
+        if ($allFxmlMatches.Count -gt 0) {
+            $last       = $allFxmlMatches[$allFxmlMatches.Count - 1]
+            $insertPos  = $last.Index + $last.Length
+            $content    = $content.Substring(0, $insertPos) + $newFields + $content.Substring($insertPos)
+        } else {
+            # No existing fields — insert after class opening brace
+            $content = $content -replace "(public class [^\{]+\{)", "`$1`n$newFields"
+        }
+    }
+
+    # ── 9. Insert missing methods ───────────────────────────────────────────
+    if ($methodsToAdd.Count -gt 0) {
+        $newMethods = ""
+        foreach ($method in $methodsToAdd) {
+            $newMethods += "`n    @FXML`n    void $method(ActionEvent event) {`n        System.out.println(`"$method called`");`n    }`n"
+        }
+        # Insert before the final closing brace of the class
+        $content = $content -replace "(\n\})\s*$", "$newMethods`n}"
+    }
+
+    # ── 10. Save ────────────────────────────────────────────────────────────
+    Set-Content -Path $javaFilePath -Value $content -NoNewline
+    Write-Host "Updated: $($fxmlFile.Name)  [+$($fieldsToAdd.Count) fields, +$($methodsToAdd.Count) methods]" -ForegroundColor Green
 }
 
 Write-Host "`nDone! Reload from Disk in IntelliJ." -ForegroundColor Cyan

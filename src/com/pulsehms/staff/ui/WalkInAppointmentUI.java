@@ -1,5 +1,11 @@
 package com.pulsehms.staff.ui;
 
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,6 +18,22 @@ public class WalkInAppointmentUI {
     @FXML private Button clearFormButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
+    @FXML private Label titleLabel;
+    @FXML private TextField cnicField;
+    @FXML private TextField patientNameField;
+    @FXML private TextField ageField;
+    @FXML private ComboBox genderCombo;
+    @FXML private TextField phoneField;
+    @FXML private Label existingPatientLabel;
+    @FXML private ComboBox specialityCombo;
+    @FXML private DatePicker appointmentDatePicker;
+    @FXML private TableView availableDoctorsTable;
+    @FXML private TableColumn doctorIdColumn;
+    @FXML private TableColumn doctorNameColumn;
+    @FXML private TableColumn specialityColumn;
+    @FXML private TableColumn availableSlotsColumn;
+    @FXML private ComboBox timeSlotCombo;
+    @FXML private Label statusLabel;
 
     @FXML
     void onCheckExistingClick(ActionEvent event) {

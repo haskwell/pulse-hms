@@ -1,5 +1,11 @@
 package com.pulsehms.admin.ui;
 
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,6 +19,20 @@ public class AdminVerifyRequestUI {
     @FXML private Button refreshButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
+    @FXML private Label titleLabel;
+    @FXML private ComboBox filterStatusCombo;
+    @FXML private TextField searchDoctorField;
+    @FXML private TableView requestsTable;
+    @FXML private TableColumn requestIdColumn;
+    @FXML private TableColumn doctorIdColumn;
+    @FXML private TableColumn doctorNameColumn;
+    @FXML private TableColumn changeTypeColumn;
+    @FXML private TableColumn submittedOnColumn;
+    @FXML private TableColumn requestStatusColumn;
+    @FXML private Label selectedDoctorLabel;
+    @FXML private TextArea requestDetailsArea;
+    @FXML private TextField rejectionReasonField;
+    @FXML private Label statusLabel;
 
     @FXML
     void onSearchClick(ActionEvent event) {

@@ -1,5 +1,9 @@
 package com.pulsehms.staff.ui;
 
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,6 +16,21 @@ public class AssignNurseUI {
     @FXML private Button refreshButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
+    @FXML private Label titleLabel;
+    @FXML private TextField searchPatientField;
+    @FXML private TableView admittedPatientsTable;
+    @FXML private TableColumn patientIdColumn;
+    @FXML private TableColumn patientNameColumn;
+    @FXML private TableColumn wardColumn;
+    @FXML private TableColumn currentNurseColumn;
+    @FXML private TableColumn admissionDateColumn;
+    @FXML private TextField searchNurseField;
+    @FXML private TableView availableNursesTable;
+    @FXML private TableColumn nurseIdColumn;
+    @FXML private TableColumn nurseNameColumn;
+    @FXML private TableColumn currentPatientsColumn;
+    @FXML private TableColumn nurseStatusColumn;
+    @FXML private Label statusLabel;
 
     @FXML
     void onSearchPatientClick(ActionEvent event) {
