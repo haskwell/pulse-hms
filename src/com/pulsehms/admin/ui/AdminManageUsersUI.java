@@ -9,7 +9,6 @@ import com.pulsehms.shared.model.User;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
-
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -47,18 +46,14 @@ public class AdminManageUsersUI {
     @FXML private Button addUserButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
-
     @FXML private Label titleLabel;
     @FXML private Label filterRoleLabel;
     @FXML private Label userRoleLabel;
     @FXML private Label formTitleLabel;
     @FXML private Label statusLabel;
-
     @FXML private ComboBox<String> filterRoleCombo;
     @FXML private ComboBox<String> userRoleCombo;
-
     @FXML private TextField searchUserField;
-
     @FXML private TableView<User>            usersTable;
     @FXML private TableColumn<User, Integer> userIdColumn;
     @FXML private TableColumn<User, String>  userNameColumn;
@@ -173,7 +168,7 @@ public class AdminManageUsersUI {
     }
 
     public void deactivateUser(User user) {
-        Response<?> response = adminController.deactivateUser(user.getUserID());
+        Response<Void> response = adminController.deactivateUser(user.getUserID());
         showStatus(response.message(), response.success());
         if (response.success()) {
             loadTable();
