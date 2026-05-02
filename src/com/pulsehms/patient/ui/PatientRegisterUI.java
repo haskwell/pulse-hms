@@ -57,27 +57,6 @@ public class PatientRegisterUI {
     void initialize() {
         genderCombo.getItems().addAll("Male", "Female", "Other");
         bloodGroupCombo.getItems().addAll("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-");
-
-        firstNameField.setText("Sara");
-        lastNameField.setText("Khan");
-        cnicField.setText("42101-9876543-2");
-        emailField.setText("sara.khan@example.org");
-        phoneField.setText("0321-5558899");
-        genderCombo.setValue("Female");
-        dobPicker.setValue(java.time.LocalDate.of(1998, 11, 24));
-        bloodGroupCombo.setValue("O+");
-        addressField.setText("Apartment 5B, Askari 11");
-        cityField.setText("Lahore");
-        emergencyNameField.setText("Kamran Khan");
-        emergencyPhoneField.setText("0333-1112233");
-        heightField.setText("162");
-        weightField.setText("58");
-        allergiesField.setText("Peanuts, Dust");
-        diseasesField.setText("Asthma");
-        medicationsField.setText("Inhaler (as needed)");
-        passwordField.setText("12345678");
-        confirmPasswordField.setText("12345678");
-        usernameField.setText("sara");
     }
     @FXML
     void onRegisterClick(ActionEvent event) {
