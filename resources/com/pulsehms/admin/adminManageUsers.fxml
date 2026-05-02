@@ -49,8 +49,14 @@
         <ComboBox fx:id="userRoleCombo" layoutX="120.0" layoutY="431.0" prefWidth="150.0" promptText="Select Role"/>
 
         <!-- Action Buttons -->
-        <Button fx:id="addUserButton" layoutX="20.0" layoutY="480.0" mnemonicParsing="false"
-                onAction="#onAddUserClick" prefHeight="30.0" prefWidth="120.0" text="Add User"/>
+        <Button fx:id="addDoctorButton" layoutX="20.0" layoutY="480.0" mnemonicParsing="false"
+                onAction="#onAddDoctorClick" prefHeight="30.0" prefWidth="120.0" text="Add Doctor"/>
+        <Button fx:id="addNurseButton" layoutX="150.0" layoutY="480.0" mnemonicParsing="false"
+                onAction="#onAddNurseClick" prefHeight="30.0" prefWidth="120.0" text="Add Nurse"/>
+        <Button fx:id="addStaffButton" layoutX="280.0" layoutY="480.0" mnemonicParsing="false"
+                onAction="#onAddStaffClick" prefHeight="30.0" prefWidth="120.0" text="Add Staff"/>
+        <Button fx:id="addPatientButton" layoutX="410.0" layoutY="480.0" mnemonicParsing="false"
+                onAction="#onAddPatientClick" prefHeight="30.0" prefWidth="120.0" text="Add Patient"/>
 
         <Label fx:id="statusLabel" layoutX="20.0" layoutY="530.0"/>
 

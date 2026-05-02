@@ -40,6 +40,11 @@ public class SceneNavigator {
 
     private static String currentScene = null;
 
+    public static final String ADMIN_ADD_DOCTOR  = "/com/pulsehms/admin/addUserUI/AddDoctorUI.fxml";
+    public static final String ADMIN_ADD_NURSE   = "/com/pulsehms/admin/addUserUI/AddNurseUI.fxml";
+    public static final String ADMIN_ADD_STAFF   = "/com/pulsehms/admin/addUserUI/AddStaffUI.fxml";
+    public static final String ADMIN_ADD_PATIENT = "/com/pulsehms/admin/addUserUI/AddPatientUI.fxml";
+
     public static void switchTo(String fxmlPath, ActionEvent event) {
         if (currentScene != null) {
             history.push(currentScene);
@@ -95,7 +100,26 @@ public class SceneNavigator {
             case STAFF_WALKIN        -> "Staff Portal - Walk-in Appointment";
             case DASHBOARD           -> "Pulse HMS - Dashboard";
             case TESTING             -> "Pulse HMS - Testing";
+            case ADMIN_ADD_DOCTOR  -> "Admin Panel - Add Doctor";
+            case ADMIN_ADD_NURSE   -> "Admin Panel - Add Nurse";
+            case ADMIN_ADD_STAFF   -> "Admin Panel - Add Staff";
+            case ADMIN_ADD_PATIENT -> "Admin Panel - Add Patient";
             default                  -> "Pulse HMS";
         };
+    }
+    public static void showDialog(String fxmlPath, ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(SceneNavigator.class.getResource(fxmlPath));
+            Parent root = loader.load();
+            Stage dialog = new Stage();
+            dialog.setTitle(getTitleFromPath(fxmlPath));
+            dialog.setScene(new Scene(root));
+            dialog.initModality(javafx.stage.Modality.WINDOW_MODAL);
+            dialog.initOwner(((Node) event.getSource()).getScene().getWindow());
+            dialog.sizeToScene();
+            dialog.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
