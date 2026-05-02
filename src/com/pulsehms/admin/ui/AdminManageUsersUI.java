@@ -562,7 +562,7 @@ public class AdminManageUsersUI {
 
     private Label boldLabel(String text) {
         Label lbl = new Label(text);
-        lbl.setStyle("-fx-font-weight: bold;");
+        lbl.setStyle("-fx-font-weight: bold; -fx-text-fill: black;");
         return lbl;
     }
 

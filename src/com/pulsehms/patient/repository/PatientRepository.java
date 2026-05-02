@@ -1,0 +1,77 @@
+package com.pulsehms.patient.repository;
+
+import com.pulsehms.shared.model.Patient;
+import com.pulsehms.util.DBConnection;
+import com.pulsehms.util.Response;
+
+import java.sql.*;
+
+public class PatientRepository {
+
+    private final Connection conn;
+
+    public PatientRepository() {
+        try {
+            conn = DBConnection.getConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Database connection failed", e);
+        }
+    }
+
+    public Response<Void> addPatient(Patient patient) {
+
+        String insertUserQuery = """
+        INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS,
+                           PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Patient')
+        """;
+
+        String insertPatientQuery = """
+        INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY,
+                             EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG,
+                             ALLERGIES, DISEASES, MEDICATIONS)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
+
+        try{
+            conn.setAutoCommit(false);
+
+            PreparedStatement userStmt = conn.prepareStatement(insertUserQuery, Statement.RETURN_GENERATED_KEYS);
+            userStmt.setString(1, patient.getUsername());
+            userStmt.setString(2, patient.getFirstName());
+            userStmt.setString(3, patient.getLastName());
+            userStmt.setString(4, patient.getCnic());
+            userStmt.setString(5, patient.getEmail());
+            userStmt.setString(6, patient.getPhoneNumber());
+            userStmt.setString(7, patient.getPasswordHash());
+            userStmt.setString(8, patient.getGender());
+            userStmt.executeUpdate();
+
+            ResultSet keys = userStmt.getGeneratedKeys();
+            int userId = -1;
+            if (keys.next()) userId = keys.getInt(1);
+
+            PreparedStatement patientStmt = conn.prepareStatement(insertPatientQuery);
+            patientStmt.setInt   (1,  userId);
+            patientStmt.setDate  (2,  Date.valueOf(patient.getDob()));
+            patientStmt.setString(3,  patient.getBloodGroup());
+            patientStmt.setString(4,  patient.getAddress());
+            patientStmt.setString(5,  patient.getCity());
+            patientStmt.setString(6,  patient.getEmergencyName());
+            patientStmt.setString(7,  patient.getEmergencyPhone());
+            patientStmt.setDouble(8,  patient.getHeightCm());
+            patientStmt.setDouble(9,  patient.getWeightKg());
+            patientStmt.setString(10, patient.getAllergies());
+            patientStmt.setString(11, patient.getDiseases());
+            patientStmt.setString(12, patient.getMedications());
+            patientStmt.executeUpdate();
+
+            return new Response<>(true, "Patient added successfully", null);
+
+        }catch(Exception e){
+            e.printStackTrace();
+            return new Response<>(false, "Internal database error", null);
+        }
+    }
+}

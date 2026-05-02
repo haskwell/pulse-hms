@@ -42,6 +42,7 @@ public class Patient extends User {
 
     public Patient() {
         super();
+        setRole("Patient");
     }
 
     // Getters and Setters

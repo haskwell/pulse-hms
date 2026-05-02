@@ -18,7 +18,7 @@
                style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
         <!-- Filter / Search Row -->
-        <Label fx:id="filterRoleLabel" layoutX="20.0" layoutY="65.0" text="Role:"/>
+        <Label fx:id="filterRoleLabel" layoutX="20.0" layoutY="65.0" text="Role:" style="-fx-text-fill: black;"/>
         <ComboBox fx:id="filterRoleCombo" layoutX="60.0" layoutY="61.0" prefWidth="130.0" promptText="All Roles"/>
         <TextField fx:id="searchUserField" layoutX="205.0" layoutY="61.0" prefWidth="220.0"
                    promptText="Search Name / CNIC / ID"/>
@@ -42,9 +42,9 @@
 
         <!-- Add / Edit User Form -->
         <Label fx:id="formTitleLabel" layoutX="20.0" layoutY="400.0" text="Add / Edit User"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: black;"/>
 
-        <Label fx:id="userRoleLabel" layoutX="20.0" layoutY="435.0" text="Role:"/>
+        <Label fx:id="userRoleLabel" layoutX="20.0" layoutY="435.0" text="Role:" style="-fx-text-fill: black;"/>
         <ComboBox fx:id="userRoleCombo" layoutX="120.0" layoutY="431.0" prefWidth="150.0" promptText="Select Role"/>
 
         <!-- Action Buttons -->
