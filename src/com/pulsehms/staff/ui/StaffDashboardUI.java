@@ -4,7 +4,7 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 
 public class StaffDashboardUI {
 

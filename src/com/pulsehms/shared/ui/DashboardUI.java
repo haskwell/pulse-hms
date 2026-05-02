@@ -1,7 +1,7 @@
 package com.pulsehms.shared.ui;
 
-import com.pulsehms.util.SceneNavigator;
-import com.pulsehms.util.Session;
+import com.pulsehms.shared.util.SceneNavigator;
+import com.pulsehms.shared.util.Session;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

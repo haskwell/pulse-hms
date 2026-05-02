@@ -1,6 +1,6 @@
 package com.pulsehms;
 
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

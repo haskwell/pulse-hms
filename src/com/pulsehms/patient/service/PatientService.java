@@ -2,9 +2,7 @@ package com.pulsehms.patient.service;
 
 import com.pulsehms.patient.repository.PatientRepository;
 import com.pulsehms.shared.model.Patient;
-import com.pulsehms.shared.model.User;
-import com.pulsehms.util.PasswordUtils;
-import com.pulsehms.util.Response;
+import com.pulsehms.shared.util.Response;
 
 import java.time.LocalDate;
 

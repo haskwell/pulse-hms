@@ -6,17 +6,15 @@ import com.pulsehms.shared.model.Nurse;
 import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.model.Staff;
 import com.pulsehms.shared.model.User;
-import com.pulsehms.util.Response;
-import com.pulsehms.util.SceneNavigator;
-import com.pulsehms.util.Session;
+import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.SceneNavigator;
+import com.pulsehms.shared.util.Session;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -38,6 +36,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -68,6 +67,7 @@ public class AdminManageUsersUI {
     @FXML private TableColumn<User, String>  contactColumn;
     @FXML private TableColumn<User, String>  accountStatusColumn;
     @FXML private TableColumn<User, String>  uniqueUsernameColumn;
+    @FXML private TableColumn<User, String> dateCreatedColumn;
 
     private final AdminController adminController = new AdminController();
     private int selectedUserId = -1;
@@ -88,7 +88,13 @@ public class AdminManageUsersUI {
                 new javafx.beans.property.SimpleStringProperty(
                         cellData.getValue().isActive() ? "Active" : "Inactive"));
         uniqueUsernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
-
+        dateCreatedColumn.setCellValueFactory(cellData -> {
+            LocalDateTime dt = cellData.getValue().getDateCreated();
+            String formatted = dt != null
+                    ? dt.format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"))
+                    : "—";
+            return new javafx.beans.property.SimpleStringProperty(formatted);
+        });
         TableColumn<User, Void> editColumn = new TableColumn<>("Edit");
         editColumn.setPrefWidth(100);
         editColumn.setResizable(false);

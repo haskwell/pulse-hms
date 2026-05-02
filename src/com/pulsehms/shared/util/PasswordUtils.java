@@ -1,4 +1,4 @@
-package com.pulsehms.util;
+package com.pulsehms.shared.util;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;

@@ -1,6 +1,6 @@
 package com.pulsehms.shared.ui;
 
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

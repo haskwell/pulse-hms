@@ -1,7 +1,7 @@
 package com.pulsehms.auth.repository;
 
 import com.pulsehms.shared.model.User;
-import com.pulsehms.util.DBConnection;
+import com.pulsehms.shared.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

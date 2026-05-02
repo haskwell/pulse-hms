@@ -1,4 +1,4 @@
-package com.pulsehms.util;
+package com.pulsehms.shared.util;
 
 public class Response<T> {
 

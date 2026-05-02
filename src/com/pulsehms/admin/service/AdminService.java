@@ -2,7 +2,7 @@ package com.pulsehms.admin.service;
 
 import com.pulsehms.admin.repository.AdminRepository;
 import com.pulsehms.shared.model.User;
-import com.pulsehms.util.Response;
+import com.pulsehms.shared.util.Response;
 
 import java.util.List;
 

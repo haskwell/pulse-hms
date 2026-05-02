@@ -5,12 +5,13 @@ import com.pulsehms.shared.model.Nurse;
 import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.model.Staff;
 import com.pulsehms.shared.model.User;
-import com.pulsehms.util.DBConnection;
+import com.pulsehms.shared.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -305,8 +306,9 @@ public class AdminRepository {
         String gender       = rs.getString("GENDER");
         String role         = rs.getString("ROLE");
         boolean isActive    = rs.getBoolean("IS_ACTIVE");
+        LocalDateTime createdDate = rs.getTimestamp("CREATED_DATE").toLocalDateTime();
 
-        return switch (role) {
+        User res = switch (role) {
             case "Doctor"  -> loadDoctorData (userID, username, firstName, lastName,
                     cnic, email, phoneNumber, passwordHash, gender, role, isActive);
             case "Nurse"   -> loadNurseData  (userID, username, firstName, lastName,
@@ -327,6 +329,8 @@ public class AdminRepository {
                 yield user;
             }
         };
+        res.setDateCreated(createdDate);
+        return res;
     }
 
     private Doctor loadDoctorData(int userID, String username, String firstName, String lastName,

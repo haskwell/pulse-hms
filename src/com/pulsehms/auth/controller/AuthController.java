@@ -1,8 +1,8 @@
 package com.pulsehms.auth.controller;
 import com.pulsehms.shared.model.User;
 import com.pulsehms.auth.service.AuthService;
-import com.pulsehms.util.Response;
-import com.pulsehms.util.Session;
+import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.Session;
 
 public class AuthController {
 

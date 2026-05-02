@@ -1,8 +1,8 @@
 package com.pulsehms.patient.repository;
 
 import com.pulsehms.shared.model.Patient;
-import com.pulsehms.util.DBConnection;
-import com.pulsehms.util.Response;
+import com.pulsehms.shared.util.DBConnection;
+import com.pulsehms.shared.util.Response;
 
 import java.sql.*;
 
@@ -22,22 +22,25 @@ public class PatientRepository {
     public Response<Void> addPatient(Patient patient) {
 
         String insertUserQuery = """
-        INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS,
-                           PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Patient')
-        """;
+            INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS,
+                               PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Patient')
+            """;
 
         String insertPatientQuery = """
-        INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY,
-                             EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG,
-                             ALLERGIES, DISEASES, MEDICATIONS)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """;
+            INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY,
+                                 EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG,
+                                 ALLERGIES, DISEASES, MEDICATIONS)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
 
-        try{
+        try {
             conn.setAutoCommit(false);
 
-            PreparedStatement userStmt = conn.prepareStatement(insertUserQuery, Statement.RETURN_GENERATED_KEYS);
+            System.out.println("DEBUG: Inserting user - " + patient.getUsername());
+
+            PreparedStatement userStmt = conn.prepareStatement(
+                    insertUserQuery, Statement.RETURN_GENERATED_KEYS);
             userStmt.setString(1, patient.getUsername());
             userStmt.setString(2, patient.getFirstName());
             userStmt.setString(3, patient.getLastName());
@@ -46,11 +49,19 @@ public class PatientRepository {
             userStmt.setString(6, patient.getPhoneNumber());
             userStmt.setString(7, patient.getPasswordHash());
             userStmt.setString(8, patient.getGender());
-            userStmt.executeUpdate();
+
+            int userRows = userStmt.executeUpdate();
+            System.out.println("DEBUG: USERS rows inserted = " + userRows);
 
             ResultSet keys = userStmt.getGeneratedKeys();
             int userId = -1;
             if (keys.next()) userId = keys.getInt(1);
+            System.out.println("DEBUG: Generated USER_ID = " + userId);
+
+            if (userId == -1) {
+                conn.rollback();
+                return new Response<>(false, "Failed to retrieve generated user ID.", null);
+            }
 
             PreparedStatement patientStmt = conn.prepareStatement(insertPatientQuery);
             patientStmt.setInt   (1,  userId);
@@ -65,13 +76,21 @@ public class PatientRepository {
             patientStmt.setString(10, patient.getAllergies());
             patientStmt.setString(11, patient.getDiseases());
             patientStmt.setString(12, patient.getMedications());
-            patientStmt.executeUpdate();
 
-            return new Response<>(true, "Patient added successfully", null);
+            int patientRows = patientStmt.executeUpdate();
+            System.out.println("DEBUG: PATIENT rows inserted = " + patientRows);
 
-        }catch(Exception e){
+            conn.commit();
+            System.out.println("DEBUG: Transaction committed successfully.");
+            return new Response<>(true, "Patient added successfully.", null);
+
+        } catch (Exception e) {
+            System.out.println("DEBUG: Exception caught - " + e.getMessage());
             e.printStackTrace();
-            return new Response<>(false, "Internal database error", null);
+            try { conn.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
+            return new Response<>(false, e.getMessage(), null);
+        } finally {
+            try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.pulsehms.shared.model;
 
+import java.time.LocalDateTime;
+
 public class User {
     private int userID;
     private String username;
@@ -12,6 +14,7 @@ public class User {
     private String gender;
     private String role;
     private boolean isActive;
+    private LocalDateTime createdDate;
 
     // Full Constructor
     public User(int userID, String username, String firstName, String lastName, String cnic,
@@ -34,6 +37,14 @@ public class User {
     }
 
     // ── Getters and Setters ────────────────────────────────────────
+
+    public void setDateCreated(LocalDateTime dateCreated) {
+        this.createdDate = dateCreated;
+    }
+
+    public LocalDateTime getDateCreated() {
+        return createdDate;
+    }
 
     public int getUserID() { return userID; }
     public void setUserID(int userID) { this.userID = userID; }

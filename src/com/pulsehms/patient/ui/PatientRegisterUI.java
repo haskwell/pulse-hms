@@ -1,7 +1,7 @@
 package com.pulsehms.patient.ui;
 
 import com.pulsehms.patient.controller.PatientController;
-import com.pulsehms.util.Response;
+import com.pulsehms.shared.util.Response;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -11,7 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 
 public class PatientRegisterUI {
 
@@ -58,27 +58,26 @@ public class PatientRegisterUI {
         genderCombo.getItems().addAll("Male", "Female", "Other");
         bloodGroupCombo.getItems().addAll("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-");
 
-        // Pre-fill for testing
-        firstNameField.setText("Ali");
-        lastNameField.setText("Hassan");
-        cnicField.setText("35201-1234567-1");
-        emailField.setText("ali.hassan@test.com");
-        phoneField.setText("0300-1234567");
-        genderCombo.setValue("Male");
-        dobPicker.setValue(java.time.LocalDate.of(1995, 6, 15));
-        bloodGroupCombo.setValue("B+");
-        addressField.setText("House 12, Street 4, G-10/2");
-        cityField.setText("Rawalpindi");
-        emergencyNameField.setText("Ahmed Hassan");
-        emergencyPhoneField.setText("0311-9876543");
-        heightField.setText("175");
-        weightField.setText("70");
-        allergiesField.setText("Penicillin");
-        diseasesField.setText("None");
-        medicationsField.setText("None");
+        firstNameField.setText("Sara");
+        lastNameField.setText("Khan");
+        cnicField.setText("42101-9876543-2");
+        emailField.setText("sara.khan@example.org");
+        phoneField.setText("0321-5558899");
+        genderCombo.setValue("Female");
+        dobPicker.setValue(java.time.LocalDate.of(1998, 11, 24));
+        bloodGroupCombo.setValue("O+");
+        addressField.setText("Apartment 5B, Askari 11");
+        cityField.setText("Lahore");
+        emergencyNameField.setText("Kamran Khan");
+        emergencyPhoneField.setText("0333-1112233");
+        heightField.setText("162");
+        weightField.setText("58");
+        allergiesField.setText("Peanuts, Dust");
+        diseasesField.setText("Asthma");
+        medicationsField.setText("Inhaler (as needed)");
         passwordField.setText("12345678");
         confirmPasswordField.setText("12345678");
-        usernameField.setText("ali");
+        usernameField.setText("sara");
     }
     @FXML
     void onRegisterClick(ActionEvent event) {

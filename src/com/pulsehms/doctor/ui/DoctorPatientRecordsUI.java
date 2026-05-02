@@ -9,7 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 
 public class DoctorPatientRecordsUI {
 

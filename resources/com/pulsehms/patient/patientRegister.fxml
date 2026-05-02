@@ -19,7 +19,7 @@
     <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
                 style="-fx-background-color: transparent; -fx-background: transparent;">
 
-        <AnchorPane prefWidth="700.0" minHeight="1050.0">
+        <AnchorPane prefWidth="700.0" minHeight="1100.0">
 
             <!-- ── Header ── -->
             <Button fx:id="backButton" layoutX="20.0" layoutY="20.0"
@@ -36,137 +36,138 @@
                    style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
 
             <!-- First Name -->
-            <Label layoutX="20.0"  layoutY="115.0" text="First Name:" style="-fx-text-fill: black;"/>
+            <Label layoutX="20.0" layoutY="115.0" text="First Name:" style="-fx-text-fill: black;"/>
             <TextField fx:id="firstNameField" layoutX="220.0" layoutY="111.0"
                        prefWidth="250.0" promptText="e.g. Kamran"/>
 
             <!-- Last Name -->
-            <Label layoutX="20.0"  layoutY="150.0" text="Last Name:" style="-fx-text-fill: black;"/>
+            <Label layoutX="20.0" layoutY="150.0" text="Last Name:" style="-fx-text-fill: black;"/>
             <TextField fx:id="lastNameField" layoutX="220.0" layoutY="146.0"
                        prefWidth="250.0" promptText="e.g. Ahmed"/>
 
-            <Label layoutX="20.0"  layoutY="150.0" text="Last Name:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="usernameField" layoutX="220.0" layoutY="146.0"
-                       prefWidth="250.0" promptText="e.g. Ahmed"/>
+            <!-- Username -->
+            <Label layoutX="20.0" layoutY="185.0" text="Username:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="usernameField" layoutX="220.0" layoutY="181.0"
+                       prefWidth="250.0" promptText="e.g. ali_hassan"/>
 
             <!-- CNIC -->
-            <Label layoutX="20.0"  layoutY="185.0" text="CNIC:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="cnicField" layoutX="220.0" layoutY="181.0"
+            <Label layoutX="20.0" layoutY="220.0" text="CNIC:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="cnicField" layoutX="220.0" layoutY="216.0"
                        prefWidth="250.0" promptText="35201-1234567-1"/>
 
             <!-- Email -->
-            <Label layoutX="20.0"  layoutY="220.0" text="Email:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="emailField" layoutX="220.0" layoutY="216.0"
+            <Label layoutX="20.0" layoutY="255.0" text="Email:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="emailField" layoutX="220.0" layoutY="251.0"
                        prefWidth="250.0" promptText="user@example.com"/>
 
             <!-- Phone -->
-            <Label layoutX="20.0"  layoutY="255.0" text="Phone:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="phoneField" layoutX="220.0" layoutY="251.0"
+            <Label layoutX="20.0" layoutY="290.0" text="Phone:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="phoneField" layoutX="220.0" layoutY="286.0"
                        prefWidth="250.0" promptText="0300-1234567"/>
 
             <!-- Gender -->
-            <Label layoutX="20.0"  layoutY="290.0" text="Gender:" style="-fx-text-fill: black;"/>
-            <ComboBox fx:id="genderCombo" layoutX="220.0" layoutY="286.0"
+            <Label layoutX="20.0" layoutY="325.0" text="Gender:" style="-fx-text-fill: black;"/>
+            <ComboBox fx:id="genderCombo" layoutX="220.0" layoutY="321.0"
                       prefWidth="250.0" promptText="Select Gender"/>
 
             <!-- Date of Birth -->
-            <Label layoutX="20.0"  layoutY="325.0" text="Date of Birth:" style="-fx-text-fill: black;"/>
-            <DatePicker fx:id="dobPicker" layoutX="220.0" layoutY="321.0"
+            <Label layoutX="20.0" layoutY="360.0" text="Date of Birth:" style="-fx-text-fill: black;"/>
+            <DatePicker fx:id="dobPicker" layoutX="220.0" layoutY="356.0"
                         prefWidth="250.0"/>
 
             <!-- Blood Group -->
-            <Label layoutX="20.0"  layoutY="360.0" text="Blood Group:" style="-fx-text-fill: black;"/>
-            <ComboBox fx:id="bloodGroupCombo" layoutX="220.0" layoutY="356.0"
+            <Label layoutX="20.0" layoutY="395.0" text="Blood Group:" style="-fx-text-fill: black;"/>
+            <ComboBox fx:id="bloodGroupCombo" layoutX="220.0" layoutY="391.0"
                       prefWidth="200.0" promptText="Select Blood Group"/>
 
             <!-- ══ SECTION: Address ══ -->
-            <Label layoutX="20.0" layoutY="400.0"
-                   text="— Address ——"
+            <Label layoutX="20.0" layoutY="435.0"
+                   text="— Address —"
                    style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
 
             <!-- Address -->
-            <Label layoutX="20.0"  layoutY="430.0" text="Street Address:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="addressField" layoutX="220.0" layoutY="426.0"
+            <Label layoutX="20.0" layoutY="465.0" text="Street Address:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="addressField" layoutX="220.0" layoutY="461.0"
                        prefWidth="380.0" promptText="House / Street / Area"/>
 
             <!-- City -->
-            <Label layoutX="20.0"  layoutY="465.0" text="City:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="cityField" layoutX="220.0" layoutY="461.0"
+            <Label layoutX="20.0" layoutY="500.0" text="City:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="cityField" layoutX="220.0" layoutY="496.0"
                        prefWidth="250.0" promptText="e.g. Rawalpindi"/>
 
             <!-- ══ SECTION: Emergency Contact ══ -->
-            <Label layoutX="20.0" layoutY="505.0"
+            <Label layoutX="20.0" layoutY="540.0"
                    text="— Emergency Contact —"
                    style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
 
             <!-- Emergency Name -->
-            <Label layoutX="20.0"  layoutY="535.0" text="Contact Name:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="emergencyNameField" layoutX="220.0" layoutY="531.0"
+            <Label layoutX="20.0" layoutY="570.0" text="Contact Name:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="emergencyNameField" layoutX="220.0" layoutY="566.0"
                        prefWidth="250.0" promptText="Full name of contact person"/>
 
             <!-- Emergency Phone -->
-            <Label layoutX="20.0"  layoutY="570.0" text="Contact Phone:" style="-fx-text-fill: black;"/>
-            <TextField fx:id="emergencyPhoneField" layoutX="220.0" layoutY="566.0"
+            <Label layoutX="20.0" layoutY="605.0" text="Contact Phone:" style="-fx-text-fill: black;"/>
+            <TextField fx:id="emergencyPhoneField" layoutX="220.0" layoutY="601.0"
                        prefWidth="250.0" promptText="0300-7654321"/>
 
             <!-- ══ SECTION: Medical Info ══ -->
-            <Label layoutX="20.0" layoutY="610.0"
+            <Label layoutX="20.0" layoutY="645.0"
                    text="— Medical Information —"
                    style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
 
             <!-- Height -->
-            <Label layoutX="20.0"  layoutY="640.0" text="Height (cm):" style="-fx-text-fill: black;"/>
-            <TextField fx:id="heightField" layoutX="220.0" layoutY="636.0"
+            <Label layoutX="20.0" layoutY="675.0" text="Height (cm):" style="-fx-text-fill: black;"/>
+            <TextField fx:id="heightField" layoutX="220.0" layoutY="671.0"
                        prefWidth="150.0" promptText="e.g. 170"/>
 
             <!-- Weight -->
-            <Label layoutX="20.0"  layoutY="675.0" text="Weight (kg):" style="-fx-text-fill: black;"/>
-            <TextField fx:id="weightField" layoutX="220.0" layoutY="671.0"
+            <Label layoutX="20.0" layoutY="710.0" text="Weight (kg):" style="-fx-text-fill: black;"/>
+            <TextField fx:id="weightField" layoutX="220.0" layoutY="706.0"
                        prefWidth="150.0" promptText="e.g. 70"/>
 
             <!-- Allergies -->
-            <Label layoutX="20.0"  layoutY="710.0" text="Allergies:" style="-fx-text-fill: black;"/>
-            <TextArea fx:id="allergiesField" layoutX="220.0" layoutY="706.0"
+            <Label layoutX="20.0" layoutY="745.0" text="Allergies:" style="-fx-text-fill: black;"/>
+            <TextArea fx:id="allergiesField" layoutX="220.0" layoutY="741.0"
                       prefWidth="380.0" prefRowCount="2" wrapText="true"
                       promptText="List any known allergies (or leave blank)"/>
 
             <!-- Diseases -->
-            <Label layoutX="20.0"  layoutY="775.0" text="Existing Diseases:" style="-fx-text-fill: black;"/>
-            <TextArea fx:id="diseasesField" layoutX="220.0" layoutY="771.0"
+            <Label layoutX="20.0" layoutY="810.0" text="Existing Diseases:" style="-fx-text-fill: black;"/>
+            <TextArea fx:id="diseasesField" layoutX="220.0" layoutY="806.0"
                       prefWidth="380.0" prefRowCount="2" wrapText="true"
                       promptText="Chronic or existing conditions (or leave blank)"/>
 
             <!-- Medications -->
-            <Label layoutX="20.0"  layoutY="840.0" text="Current Medications:" style="-fx-text-fill: black;"/>
-            <TextArea fx:id="medicationsField" layoutX="220.0" layoutY="836.0"
+            <Label layoutX="20.0" layoutY="875.0" text="Current Medications:" style="-fx-text-fill: black;"/>
+            <TextArea fx:id="medicationsField" layoutX="220.0" layoutY="871.0"
                       prefWidth="380.0" prefRowCount="2" wrapText="true"
                       promptText="Current medications (or leave blank)"/>
 
             <!-- ══ SECTION: Account ══ -->
-            <Label layoutX="20.0" layoutY="910.0"
-                   text="— Account ——"
+            <Label layoutX="20.0" layoutY="945.0"
+                   text="— Account —"
                    style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
 
             <!-- Password -->
-            <Label layoutX="20.0"  layoutY="940.0" text="Password:" style="-fx-text-fill: black;"/>
-            <PasswordField fx:id="passwordField" layoutX="220.0" layoutY="936.0"
+            <Label layoutX="20.0" layoutY="975.0" text="Password:" style="-fx-text-fill: black;"/>
+            <PasswordField fx:id="passwordField" layoutX="220.0" layoutY="971.0"
                            prefWidth="250.0" promptText="Password"/>
 
             <!-- Confirm Password -->
-            <Label layoutX="20.0"  layoutY="975.0" text="Confirm Password:" style="-fx-text-fill: black;"/>
-            <PasswordField fx:id="confirmPasswordField" layoutX="220.0" layoutY="971.0"
+            <Label layoutX="20.0" layoutY="1010.0" text="Confirm Password:" style="-fx-text-fill: black;"/>
+            <PasswordField fx:id="confirmPasswordField" layoutX="220.0" layoutY="1006.0"
                            prefWidth="250.0" promptText="Confirm Password"/>
 
             <!-- ── Buttons ── -->
-            <Button fx:id="registerButton" layoutX="220.0" layoutY="1015.0"
+            <Button fx:id="registerButton" layoutX="220.0" layoutY="1050.0"
                     onAction="#onRegisterClick"
                     prefHeight="35.0" prefWidth="160.0" text="Register"/>
-            <Button fx:id="clearButton" layoutX="395.0" layoutY="1015.0"
+            <Button fx:id="clearButton" layoutX="395.0" layoutY="1050.0"
                     onAction="#onClearClick"
                     prefHeight="35.0" prefWidth="100.0" text="Clear"/>
 
             <!-- Status message -->
-            <Label fx:id="messageLabel" layoutX="20.0" layoutY="1060.0"
+            <Label fx:id="messageLabel" layoutX="20.0" layoutY="1095.0"
                    style="-fx-font-size: 12px;"/>
 
         </AnchorPane>

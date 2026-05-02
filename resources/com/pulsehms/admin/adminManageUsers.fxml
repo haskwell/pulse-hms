@@ -28,7 +28,7 @@
                 onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
 
         <!-- Users Table -->
-        <TableView fx:id="usersTable" layoutX="20.0" layoutY="100.0" prefHeight="280.0" prefWidth="1200.0">
+        <TableView fx:id="usersTable" layoutX="20.0" layoutY="100.0" prefHeight="280.0" prefWidth="1400.0">
             <columns>
                 <TableColumn fx:id="userIdColumn" prefWidth="90.0" text="User ID"/>
                 <TableColumn fx:id="uniqueUsernameColumn" prefWidth="180.0" text="Username"/>
@@ -36,6 +36,7 @@
                 <TableColumn fx:id="cnicColumn" prefWidth="130.0" text="CNIC"/>
                 <TableColumn fx:id="roleColumn" prefWidth="100.0" text="Role"/>
                 <TableColumn fx:id="contactColumn" prefWidth="140.0" text="Contact"/>
+                <TableColumn fx:id="dateCreatedColumn" text="Registered On" prefWidth="140"/>
                 <TableColumn fx:id="accountStatusColumn" prefWidth="110.0" text="Account Status"/>
             </columns>
         </TableView>

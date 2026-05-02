@@ -1,8 +1,7 @@
 package com.pulsehms.patient.controller;
 
 import com.pulsehms.patient.service.PatientService;
-import com.pulsehms.shared.model.User;
-import com.pulsehms.util.Response;
+import com.pulsehms.shared.util.Response;
 
 public class PatientController {
 

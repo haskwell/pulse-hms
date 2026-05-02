@@ -3,7 +3,7 @@ package com.pulsehms.doctor.ui;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import com.pulsehms.util.SceneNavigator;
+import com.pulsehms.shared.util.SceneNavigator;
 
 public class DoctorAdmissionDischargeUI {
 
