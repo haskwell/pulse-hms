@@ -28,9 +28,10 @@
                 onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
 
         <!-- Users Table -->
-        <TableView fx:id="usersTable" layoutX="20.0" layoutY="100.0" prefHeight="280.0" prefWidth="910.0">
+        <TableView fx:id="usersTable" layoutX="20.0" layoutY="100.0" prefHeight="280.0" prefWidth="1200.0">
             <columns>
                 <TableColumn fx:id="userIdColumn" prefWidth="90.0" text="User ID"/>
+                <TableColumn fx:id="uniqueUsernameColumn" prefWidth="180.0" text="Username"/>
                 <TableColumn fx:id="userNameColumn" prefWidth="180.0" text="Full Name"/>
                 <TableColumn fx:id="cnicColumn" prefWidth="130.0" text="CNIC"/>
                 <TableColumn fx:id="roleColumn" prefWidth="100.0" text="Role"/>

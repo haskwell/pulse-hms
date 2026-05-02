@@ -16,6 +16,10 @@ public class AuthController {
 
         Response<User> response = authService.authenticate(username, password);
 
+        if(!response.data().isActive()) {
+            return new Response<>(false, "You have been banned", null);
+        }
+
         if(response.success()){
             Session.setCurrentUser(response.data());
         }
