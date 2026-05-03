@@ -5,9 +5,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 import java.util.Stack;
+import java.util.function.Consumer;
 
 public class SceneNavigator {
 
@@ -107,15 +110,27 @@ public class SceneNavigator {
             default                  -> "Pulse HMS";
         };
     }
+
     public static void showDialog(String fxmlPath, ActionEvent event) {
+        showDialog(fxmlPath, ((Node) event.getSource()).getScene().getWindow(), null);
+    }
+
+    public static void showDialog(String fxmlPath, ActionEvent event, Consumer<FXMLLoader> controllerInitializer) {
+        showDialog(fxmlPath, ((Node) event.getSource()).getScene().getWindow(), controllerInitializer);
+    }
+
+    public static void showDialog(String fxmlPath, Window owner, Consumer<FXMLLoader> controllerInitializer) {
         try {
             FXMLLoader loader = new FXMLLoader(SceneNavigator.class.getResource(fxmlPath));
             Parent root = loader.load();
+            if (controllerInitializer != null) {
+                controllerInitializer.accept(loader);
+            }
             Stage dialog = new Stage();
             dialog.setTitle(getTitleFromPath(fxmlPath));
             dialog.setScene(new Scene(root));
-            dialog.initModality(javafx.stage.Modality.WINDOW_MODAL);
-            dialog.initOwner(((Node) event.getSource()).getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.initOwner(owner);
             dialog.sizeToScene();
             dialog.showAndWait();
         } catch (Exception e) {

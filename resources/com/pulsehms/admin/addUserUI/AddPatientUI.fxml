@@ -41,39 +41,42 @@
             <Label text="Password:"           style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
             <PasswordField fx:id="passwordField" promptText="Initial password" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
 
+            <Label text="Status:"             style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <ComboBox fx:id="isActiveCombo"    promptText="Select status" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
             <!-- Patient Specific -->
-            <Label text="Date of Birth:"      style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
-            <DatePicker fx:id="dobPicker"      prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label text="Date of Birth:"      style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+            <DatePicker fx:id="dobPicker"      prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
 
-            <Label text="Blood Group:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
-            <ComboBox fx:id="bloodGroupCombo"  promptText="Blood group" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            <Label text="Blood Group:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+            <ComboBox fx:id="bloodGroupCombo"  promptText="Blood group" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
 
-            <Label text="Address:"            style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
-            <TextField fx:id="addressField"    promptText="Street address" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+            <Label text="Address:"            style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+            <TextField fx:id="addressField"    promptText="Street address" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
 
-            <Label text="City:"               style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
-            <TextField fx:id="cityField"       promptText="City" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+            <Label text="City:"               style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+            <TextField fx:id="cityField"       promptText="City" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
 
-            <Label text="Emergency Contact:"  style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
-            <TextField fx:id="emergencyNameField"  promptText="Contact person" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+            <Label text="Emergency Contact:"  style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+            <TextField fx:id="emergencyNameField"  promptText="Contact person" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
 
-            <Label text="Emergency Phone:"    style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
-            <TextField fx:id="emergencyPhoneField" promptText="e.g. 0300-7654321" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
+            <Label text="Emergency Phone:"    style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+            <TextField fx:id="emergencyPhoneField" promptText="e.g. 0300-7654321" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="13"/>
 
-            <Label text="Height (cm):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
-            <TextField fx:id="heightField"     promptText="cm" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="13"/>
+            <Label text="Height (cm):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+            <TextField fx:id="heightField"     promptText="cm" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="14"/>
 
-            <Label text="Weight (kg):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
-            <TextField fx:id="weightField"     promptText="kg" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="14"/>
+            <Label text="Weight (kg):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
+            <TextField fx:id="weightField"     promptText="kg" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="15"/>
 
-            <Label text="Allergies:"          style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
-            <TextArea fx:id="allergiesField"   promptText="List known allergies" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="15"/>
+            <Label text="Allergies:"          style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="16"/>
+            <TextArea fx:id="allergiesField"   promptText="List known allergies" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="16"/>
 
-            <Label text="Diseases:"           style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="16"/>
-            <TextArea fx:id="diseasesField"    promptText="Chronic / existing conditions" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="16"/>
+            <Label text="Diseases:"           style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="17"/>
+            <TextArea fx:id="diseasesField"    promptText="Chronic / existing conditions" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="17"/>
 
-            <Label text="Medications:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="17"/>
-            <TextArea fx:id="medicationsField" promptText="Current medications" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="17"/>
+            <Label text="Medications:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="18"/>
+            <TextArea fx:id="medicationsField" promptText="Current medications" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="18"/>
         </GridPane>
     </ScrollPane>
 

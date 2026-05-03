@@ -39,12 +39,15 @@
             <Label text="Password:"      style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
             <PasswordField fx:id="passwordField" promptText="Initial password" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
 
-            <!-- Staff Specific -->
-            <Label text="Department ID:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
-            <TextField fx:id="departmentIdField" promptText="Department ID" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label text="Status:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <ComboBox fx:id="isActiveCombo" promptText="Select status" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
 
-            <Label text="Shift:"         style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
-            <ComboBox fx:id="shiftCombo"  promptText="Select shift" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            <!-- Staff Specific -->
+            <Label text="Department ID:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+            <TextField fx:id="departmentIdField" promptText="Department ID" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+            <Label text="Shift:"         style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+            <ComboBox fx:id="shiftCombo"  promptText="Select shift" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
         </GridPane>
     </ScrollPane>
 

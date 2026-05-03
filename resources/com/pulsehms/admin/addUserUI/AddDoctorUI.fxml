@@ -40,21 +40,24 @@
             <Label text="Password:"          style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
             <PasswordField fx:id="passwordField" promptText="Initial password" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
 
+            <Label text="Status:"            style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <ComboBox fx:id="isActiveCombo"   promptText="Select status" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
             <!-- Doctor Specific -->
-            <Label text="Department ID:"     style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
-            <TextField fx:id="departmentIdField" promptText="Department ID" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label text="Department ID:"     style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+            <TextField fx:id="departmentIdField" promptText="Department ID" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
 
-            <Label text="Specialization:"    style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
-            <TextField fx:id="specializationField" promptText="e.g. Cardiology" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            <Label text="Specialization:"    style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+            <TextField fx:id="specializationField" promptText="e.g. Cardiology" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
 
-            <Label text="Qualification:"     style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
-            <TextField fx:id="qualificationField"  promptText="e.g. MBBS, FCPS" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+            <Label text="Qualification:"     style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+            <TextField fx:id="qualificationField"  promptText="e.g. MBBS, FCPS" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
 
-            <Label text="About / Bio:"       style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
-            <TextArea fx:id="aboutField"      promptText="Brief professional bio" prefWidth="220.0" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+            <Label text="About / Bio:"       style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+            <TextArea fx:id="aboutField"      promptText="Brief professional bio" prefWidth="220.0" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
 
-            <Label text="Consultation Fee (PKR):" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
-            <TextField fx:id="consultationFeeField" promptText="e.g. 1500" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+            <Label text="Consultation Fee (PKR):" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+            <TextField fx:id="consultationFeeField" promptText="e.g. 1500" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
         </GridPane>
     </ScrollPane>
 

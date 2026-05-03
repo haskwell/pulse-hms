@@ -1,6 +1,7 @@
 package com.pulsehms.admin.ui.addUserUI;
 
 import com.pulsehms.admin.controller.AdminController;
+import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.model.Staff;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.model.User;
@@ -23,6 +24,7 @@ public class AddStaffUI {
     @FXML private TextField        phoneField;
     @FXML private ComboBox<String> genderCombo;
     @FXML private PasswordField    passwordField;
+    @FXML private ComboBox<String> isActiveCombo;
     @FXML private TextField        departmentIdField;
     @FXML private ComboBox<String> shiftCombo;
     @FXML private Label            statusLabel;
@@ -35,11 +37,66 @@ public class AddStaffUI {
     public void initialize() {
         genderCombo.getItems().addAll("Male", "Female", "Other");
         shiftCombo.getItems().addAll("Morning", "Evening", "Night");
+        isActiveCombo.getItems().addAll("Unblocked", "Blocked");
+        isActiveCombo.setValue("Unblocked");
+    }
+
+    public void initializeData(Staff staff){
+        saveButton.setText("Update");
+        firstNameField.setText(staff.getFirstName());
+        lastNameField.setText(staff.getLastName());
+        cnicField.setText(staff.getCnic());
+        cnicField.setEditable(false); // Make CNIC non-updatable
+        cnicField.setDisable(true); // Disable the field
+        emailField.setText(staff.getEmail());
+        phoneField.setText(staff.getPhoneNumber());
+        genderCombo.setValue(staff.getGender());
+        shiftCombo.setValue(staff.getShift());
+        boolean isActive = staff.isActive();
+        if(isActive){
+            isActiveCombo.setValue("Unblocked");
+        }
+        else{
+            isActiveCombo.setValue("Blocked");
+        }
+        departmentIdField.setText(String.valueOf(staff.getDepartmentID()));
+
     }
 
     @FXML
     void onSaveClick(ActionEvent event) {
+        try {
+            // Get values from UI fields
+            String firstName = firstNameField.getText().trim();
+            String lastName = lastNameField.getText().trim();
+            String cnic = cnicField.getText().trim();
+            String email = emailField.getText().trim();
+            String phoneNumber = phoneField.getText().trim();
+            String gender = genderCombo.getValue();
+            String password = passwordField.getText();
+            boolean isActive = "Unblocked".equals(isActiveCombo.getValue());
+            String departmentId = departmentIdField.getText().trim();
+            String shift = shiftCombo.getValue();
 
+            // Determine operation based on button text
+            String operation = saveButton.getText().equals("Update") ? "update" : "add";
+            
+            // Call controller method
+            Response<Staff> response = adminController.addStaff(
+                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                isActive, departmentId, shift
+            );
+
+            if (response.success()) {
+                showStatus("Staff added successfully!", true);
+                // Close window after successful save
+                closeWindow();
+            } else {
+                showStatus(response.message(), false);
+            }
+        } catch (Exception e) {
+            showStatus("Error adding staff: " + e.getMessage(), false);
+        }
     }
 
     @FXML

@@ -23,6 +23,7 @@ public class AddNurseUI {
     @FXML private TextField        phoneField;
     @FXML private ComboBox<String> genderCombo;
     @FXML private PasswordField    passwordField;
+    @FXML private ComboBox<String> isActiveCombo;
     @FXML private TextField        departmentIdField;
     @FXML private ComboBox<String> shiftCombo;
     @FXML private Label            statusLabel;
@@ -35,11 +36,44 @@ public class AddNurseUI {
     public void initialize() {
         genderCombo.getItems().addAll("Male", "Female", "Other");
         shiftCombo.getItems().addAll("Morning", "Evening", "Night");
+        isActiveCombo.getItems().addAll("Unblocked", "Blocked");
+        isActiveCombo.setValue("Unblocked"); // Default to unblocked for new users
     }
 
     @FXML
     void onSaveClick(ActionEvent event) {
+        try {
+            // Get values from UI fields
+            String firstName = firstNameField.getText().trim();
+            String lastName = lastNameField.getText().trim();
+            String cnic = cnicField.getText().trim();
+            String email = emailField.getText().trim();
+            String phoneNumber = phoneField.getText().trim();
+            String gender = genderCombo.getValue();
+            String password = passwordField.getText();
+            boolean isActive = "Unblocked".equals(isActiveCombo.getValue());
+            String departmentId = departmentIdField.getText().trim();
+            String shift = shiftCombo.getValue();
 
+            // Determine operation based on button text
+            String operation = saveButton.getText().equals("Update") ? "update" : "add";
+            
+            // Call controller method
+            Response<Nurse> response = adminController.addNurse(
+                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                isActive, departmentId, shift
+            );
+
+            if (response.success()) {
+                showStatus("Nurse added successfully!", true);
+                // Close window after successful save
+                closeWindow();
+            } else {
+                showStatus(response.message(), false);
+            }
+        } catch (Exception e) {
+            showStatus("Error adding nurse: " + e.getMessage(), false);
+        }
     }
 
     @FXML
@@ -54,5 +88,26 @@ public class AddNurseUI {
     private void showStatus(String message, boolean success) {
         statusLabel.setText(message);
         statusLabel.setTextFill(success ? Color.GREEN : Color.RED);
+    }
+
+    public void initializeData(Nurse nurse) {
+        saveButton.setText("Update");
+        firstNameField.setText(nurse.getFirstName());
+        lastNameField.setText(nurse.getLastName());
+        cnicField.setText(nurse.getCnic());
+        cnicField.setEditable(false); // Make CNIC non-updatable
+        cnicField.setDisable(true); // Disable the field
+        emailField.setText(nurse.getEmail());
+        phoneField.setText(nurse.getPhoneNumber());
+        genderCombo.setValue(nurse.getGender());
+        shiftCombo.setValue(nurse.getShift());
+        departmentIdField.setText(String.valueOf(nurse.getDepartmentID()));
+        
+        boolean isActive = nurse.isActive();
+        if (isActive) {
+            isActiveCombo.setValue("Unblocked");
+        } else {
+            isActiveCombo.setValue("Blocked");
+        }
     }
 }
