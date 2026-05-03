@@ -1,5 +1,7 @@
 package com.pulsehms.staff.ui;
 
+import com.pulsehms.shared.util.Session;
+import com.pulsehms.shared.model.Staff;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,6 +23,21 @@ public class StaffDashboardUI {
     @FXML private Label pendingDischargesLabel;
     @FXML private Label availableBedsLabel;
     @FXML private Label statusLabel;
+    
+    @FXML
+    public void initialize() {
+        Staff currentStaff = Session.getCurrentStaff();
+        if (currentStaff != null) {
+            // Use staff-specific fields
+            staffNameLabel.setText(currentStaff.getFirstName() + " " + currentStaff.getLastName());
+            // You can now access staff-specific fields like:
+            // currentStaff.getStaffID()
+            // currentStaff.getDepartmentID()
+            // currentStaff.getShift()
+        } else {
+            staffNameLabel.setText("Staff");
+        }
+    }
 
     @FXML
     void onAdmissionDischargeClick(ActionEvent event) {

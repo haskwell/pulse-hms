@@ -27,6 +27,8 @@ DELETE FROM USERS WHERE USERNAME = 'admin' AND ROLE = 'Admin';
 INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS, PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE, IS_ACTIVE, CREATED_DATE)
 VALUES ('admin', 'System', 'Administrator', '00000-0000000-0', 'admin@pulsehms.com', '0000-0000000', '12345678', 'Other', 'Admin', 1, NOW());
 
+select * from USERS;
+
 -- =============================================
 -- 2. DEPARTMENT
 -- =============================================
@@ -254,3 +256,41 @@ INSERT INTO PRESCRIPTION_DETAIL (PRES_ID, MEDICINE_ID, DOSAGE, FREQUENCY, DATE_S
 
 -- Update the slot IS_BOOKED status to match appointments (though triggers should handle this, we'll ensure consistency)
 UPDATE DOCTOR_SLOTS SET IS_BOOKED = 1 WHERE SLOT_ID IN (4,5,9,12,13,19);
+
+
+INSERT INTO VERIFICATION_REQUEST (
+    DOCTOR_ID, SPECIALIZATION, ABOUT_ME, QUALIFICATION,
+    REQUEST_STATUS, SUBMITTED_DATE, CONSULTATION_FEE,
+    OLD_SPECIALIZATION, OLD_ABOUT_ME, OLD_QUALIFICATION, OLD_CONSULTATION_FEE
+) VALUES
+      (1, 'Cardiology', 'Experienced heart specialist with 10 years in clinical practice.', 'MD, FACC', 'Pending', '2023-10-01 10:00:00', 150.00, 'General Medicine', 'Practicing GP.', 'MBBS', 100.00),
+      (2, 'Dermatology', 'Focused on medical and cosmetic dermatology.', 'Board Certified Dermatologist', 'Pending', '2023-10-01 11:15:00', 120.00, 'Dermatology', 'Junior resident.', 'MBBS', 80.00),
+      (3, 'Pediatrics', 'Dedicated to child healthcare and wellness.', 'DCH, MD Pediatrics', 'Pending', '2023-10-02 09:30:00', 90.00, NULL, NULL, NULL, NULL),
+      (4, 'Neurology', 'Specializing in neurodegenerative disorders.', 'PhD, MD Neurology', 'Pending', '2023-10-02 14:20:00', 200.00, 'Neurology', 'Research fellow.', 'MD', 180.00),
+      (1, 'Cardiology', 'Updating my bio to include recent surgical certifications.', 'MD, FACC, FSCAI', 'Pending', '2023-10-03 08:45:00', 175.00, 'Cardiology', 'Experienced heart specialist.', 'MD, FACC', 150.00),
+      (2, 'Dermatology', 'Expert in laser treatments and skin cancer screening.', 'Board Certified Dermatologist', 'Pending', '2023-10-03 16:10:00', 130.00, 'Dermatology', 'Focused on medical dermatology.', 'Board Certified', 120.00),
+      (3, 'Pediatrics', 'Focusing now on adolescent mental health.', 'DCH, MD, Psych Cert', 'Pending', '2023-10-04 12:00:00', 110.00, 'Pediatrics', 'Dedicated to child healthcare.', 'DCH, MD Pediatrics', 90.00),
+      (4, 'Psychiatry', 'Transitioning my primary focus to behavioral therapy.', 'MD Psychiatry', 'Pending', '2023-10-04 15:30:00', 250.00, 'Neurology', 'Specializing in neurodegenerative disorders.', 'PhD, MD Neurology', 200.00),
+      (1, 'Cardiology', 'Requesting fee update for specialized consultation.', 'MD, FACC', 'Pending', '2023-10-05 10:00:00', 220.00, 'Cardiology', 'Experienced heart specialist.', 'MD, FACC', 175.00),
+      (2, 'General Surgery', 'Recently completed fellowship in robotic surgery.', 'MS, FACS', 'Pending', '2023-10-05 11:00:00', 300.00, 'General Surgery', 'Surgeon.', 'MS', 250.00),
+      (3, 'Pediatrics', 'Adding new clinic location details.', 'DCH, MD', 'Pending', '2023-10-06 09:15:00', 90.00, 'Pediatrics', 'Focusing on adolescent health.', 'DCH, MD', 110.00),
+      (4, 'Neurology', 'Board renewal update.', 'PhD, MD Neurology', 'Pending', '2023-10-06 13:45:00', 200.00, 'Neurology', 'Neuro specialist.', 'MD', 200.00),
+      (1, 'Internal Medicine', 'Broadening scope to internal medicine.', 'MD, ABIM', 'Pending', '2023-10-07 10:30:00', 140.00, 'Cardiology', 'Cardio focus.', 'MD', 220.00),
+      (2, 'Dermatology', 'Updated profile photo and bio.', 'Board Certified', 'Pending', '2023-10-07 14:00:00', 130.00, 'Dermatology', 'Expert in laser.', 'Board Certified', 130.00),
+      (3, 'Sports Medicine', 'New qualification in sports injury recovery.', 'MD, Diploma in Sports Med', 'Pending', '2023-10-08 08:00:00', 160.00, 'Pediatrics', 'General pediatrics.', 'MD', 90.00),
+      (4, 'Psychiatry', 'Adding details about telehealth availability.', 'MD Psychiatry', 'Pending', '2023-10-08 11:20:00', 250.00, 'Psychiatry', 'Behavioral therapy focus.', 'MD', 250.00),
+      (1, 'Cardiology', 'Finalizing specialized cardiac care profile.', 'MD, FACC', 'Pending', '2023-10-09 17:00:00', 210.00, 'Internal Medicine', 'Internal medicine.', 'MD', 140.00),
+      (2, 'Oncology', 'New specialization request after fellowship.', 'MD Oncology', 'Pending', '2023-10-10 12:45:00', 350.00, 'Dermatology', 'Dermatologist.', 'MD', 130.00),
+      (3, 'Sports Medicine', 'Updating bio to reflect team doctor role.', 'MD, Sports Med', 'Pending', '2023-10-11 10:10:00', 180.00, 'Sports Medicine', 'Injury recovery focus.', 'MD', 160.00),
+      (4, 'Neurology', 'Correcting qualification text.', 'PhD, MD (Neurology)', 'Pending', '2023-10-12 09:00:00', 200.00, 'Psychiatry', 'Psych focus.', 'MD', 250.00);
+
+
+
+
+
+select * from USERS where USER_ID = 27;
+
+
+
+
+

@@ -1,5 +1,7 @@
 package com.pulsehms.doctor.ui;
 
+import com.pulsehms.shared.util.Session;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -24,22 +26,22 @@ public class DoctorDashboardUI {
 
     @FXML
     void onViewPatientsClick(ActionEvent event) {
-        System.out.println("viewPatientsButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.DOCTOR_RECORDS, event);
     }
 
     @FXML
     void onPrescriptionClick(ActionEvent event) {
-        System.out.println("prescriptionButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.DOCTOR_PRESCRIPTION, event);
     }
 
     @FXML
     void onAdmissionDischargeClick(ActionEvent event) {
-        System.out.println("admissionDischargeButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.DOCTOR_ADMISSION_DISCHARGE, event);
     }
 
     @FXML
     void onProfileSettingsClick(ActionEvent event) {
-        System.out.println("profileSettingsButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.DOCTOR_PROFILE, event);
     }
 
     @FXML
@@ -49,7 +51,8 @@ public class DoctorDashboardUI {
 
     @FXML
     void onLogoutClick(ActionEvent event) {
-        System.out.println("logoutButton has been pressed");
+        Session.logout();
+        SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
     }
 
     @FXML
