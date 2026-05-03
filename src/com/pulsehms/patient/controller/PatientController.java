@@ -14,7 +14,7 @@ public class PatientController {
             String emergencyName, String emergencyPhone,
             double height, double weight,
             String allergies, String diseases, String medications,
-            String password) {
+            String password, String confirmPassword) {
 
         // ── First Name ──
         if (firstname == null || firstname.trim().isEmpty())
@@ -104,6 +104,12 @@ public class PatientController {
             return new Response<>(false, "Password must be at least 8 characters long.", null);
         if (password.length() > 255)
             return new Response<>(false, "Password is too long.", null);
+
+        // ── Password Confirmation ──
+        if (confirmPassword == null || confirmPassword.isEmpty())
+            return new Response<>(false, "Password confirmation is required.", null);
+        if (!password.equals(confirmPassword))
+            return new Response<>(false, "Passwords do not match.", null);
 
         Response<Void> serviceResponse = patientService.registerPatient(
                 firstname, lastname, username, cnic, email, phone,

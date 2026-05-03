@@ -23,6 +23,10 @@ INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS, PHONE_N
 ('patient.jennifer', 'Jennifer', 'Anderson', '35219-9012345-9', 'jennifer.anderson@gmail.com', '+92-3189012345', 'hash_patient_jennifer_567', 'Female', 'Patient', 1),
 ('patient.william', 'William', 'Thomas', '35220-0123456-0', 'william.thomas@gmail.com', '+92-3190123456', 'hash_patient_william_890', 'Male', 'Patient', 1);
 
+DELETE FROM USERS WHERE USERNAME = 'admin' AND ROLE = 'Admin';
+INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS, PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE, IS_ACTIVE, CREATED_DATE)
+VALUES ('admin', 'System', 'Administrator', '00000-0000000-0', 'admin@pulsehms.com', '0000-0000000', '12345678', 'Other', 'Admin', 1, NOW());
+
 -- =============================================
 -- 2. DEPARTMENT
 -- =============================================

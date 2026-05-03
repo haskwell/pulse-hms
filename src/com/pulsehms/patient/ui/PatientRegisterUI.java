@@ -84,21 +84,6 @@ public class PatientRegisterUI {
         String diseases     = diseasesField.getText().trim();
         String medications  = medicationsField.getText().trim();
 
-        // Basic validation
-        if (firstName.isEmpty() || lastName.isEmpty() || cnic.isEmpty()
-                || email.isEmpty() || phone.isEmpty() || gender == null
-                || dob == null || emergencyName.isEmpty() || emergencyPhone.isEmpty()) {
-            messageLabel.setText("Please fill in all required fields.");
-            messageLabel.setStyle("-fx-text-fill: red;");
-            return;
-        }
-
-        if (!password.equals(confirmPassword)) {
-            messageLabel.setText("Passwords do not match.");
-            messageLabel.setStyle("-fx-text-fill: red;");
-            return;
-        }
-
         Response<Void> res = patientController.registerPatient(
                 firstName, lastName, username, cnic, email, phone,
                 gender, dob, bloodGroup,
@@ -106,7 +91,7 @@ public class PatientRegisterUI {
                 emergencyName, emergencyPhone,
                 height, weight,
                 allergies, diseases, medications,
-                password
+                password, confirmPassword
         );
 
         if (res.success()) {

@@ -371,4 +371,14 @@ public class AdminService {
             return new Response<>(false, "Error updating patient: " + e.getMessage(), null);
         }
     }
+
+    // Dashboard statistics methods
+    public Response<List<Integer>> getUserCount() {
+        Response<List<Integer>> res = adminRepository.getUserCount();
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, "Failed to retrieve user counts: " + res.message(), null);
+        }
+    }
 }

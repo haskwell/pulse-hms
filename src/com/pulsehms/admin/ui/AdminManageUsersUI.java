@@ -8,6 +8,7 @@ import com.pulsehms.admin.ui.addUserUI.AddStaffUI;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
+import com.pulsehms.shared.util.Session;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -318,7 +319,8 @@ public class AdminManageUsersUI {
 
     @FXML
     void onLogoutClick(ActionEvent event) {
-        System.out.println("Logout button has been pressed");
+        Session.logout();
+        SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
     }
 
     void getAllDoctors(){

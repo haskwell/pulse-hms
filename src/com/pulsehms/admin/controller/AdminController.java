@@ -349,4 +349,14 @@ public class AdminController {
             return new Response<>(false, res.message(), null);
         }
     }
+
+    // Dashboard statistics methods
+    public Response<List<Integer>> getUserCount() {
+        Response<List<Integer>> res = adminService.getUserCount();
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, res.message(), null);
+        }
+    }
 }

@@ -1,10 +1,12 @@
 package com.pulsehms.auth.ui;
 
+import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.User;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
@@ -27,7 +29,21 @@ public class AuthUI {
         String password = passwordInput.getText();
         Response<User> response = authController.login(username, password);
         if (response.success()) {
-            SceneNavigator.switchTo(SceneNavigator.DASHBOARD, event);
+            if(response.data().getRole().equals("Admin")) {
+                SceneNavigator.switchTo(SceneNavigator.ADMIN_DASHBOARD, event);
+            }
+            else if(response.data().getRole().equals("Nurse")) {
+                SceneNavigator.switchTo(SceneNavigator.NURSE_DASHBOARD, event);
+            }
+            else if(response.data().getRole().equals("Doctor")) {
+                SceneNavigator.switchTo(SceneNavigator.DOCTOR_DASHBOARD, event);
+            }
+            else if(response.data().getRole().equals("Patient")) {
+
+            }
+            else if(response.data().getRole().equals("Staff")) {
+                SceneNavigator.switchTo(SceneNavigator.STAFF_DASHBOARD, event);
+            }
         }
         else{
             messageLabel.setText(response.message());
