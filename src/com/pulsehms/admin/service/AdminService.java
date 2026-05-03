@@ -3,6 +3,7 @@ package com.pulsehms.admin.service;
 import com.pulsehms.admin.repository.AdminRepository;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.Session;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -10,6 +11,28 @@ import java.util.List;
 public class AdminService {
 
     private final AdminRepository adminRepository = new AdminRepository();
+
+    public Response<Void> approveRequest(int requestID, int doctorID) {
+        int adminID = Session.getCurrentUser().getUserID();
+        Response<Void> res = adminRepository.approveRequest(requestID, adminID, doctorID);
+        if (res.success()) {
+            VerificationRequest vr = adminRepository.getRequestByID(requestID).data();
+            Doctor doctor = adminRepository.getDoctorByID(doctorID).data();
+
+            doctor.setSpecialization(vr.getSpecialization());
+            doctor.setAboutMe(vr.getAboutMe());
+            doctor.setQualification(vr.getQualification());
+            doctor.setConsultationFee(vr.getConsultationFee());
+
+            Response<Doctor> updateRes = adminRepository.updateDoctor(doctor);
+            if (!updateRes.success()) {
+                return new Response<>(false, "Approved but failed to update doctor: " + updateRes.message(), null);
+            }
+            return new Response<>(true, "Approved and updated", null);
+        } else {
+            return new Response<>(false, "Request approval failed", null);
+        }
+    }
 
     public Response<List<Doctor>> getAllDoctors() {
         Response<List<Doctor>> res = adminRepository.getAllDoctors();
@@ -398,6 +421,35 @@ public class AdminService {
             return res;
         } else {
             return new Response<>(false, "Failed to retrieve user counts: " + res.message(), null);
+        }
+    }
+
+    public Response<List<VerificationRequest>> getAllRequests() {
+        Response<List<VerificationRequest>> res = adminRepository.getAllRequests();
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, "Failed to retrieve verification requests: " + res.message(), null);
+        }
+
+    }
+
+    public Response<List<VerificationRequest>> searchRequests(String query) {
+        Response<List<VerificationRequest>> res = adminRepository.searchRequests(query);
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, "Failed to search verification requests: " + res.message(), null);
+        }
+    }
+
+    public Response<Void> rejectRequest(int requestID, String reason) {
+        int adminID = Session.getCurrentUser().getUserID();
+        Response<Void> res = adminRepository.rejectRequest(requestID, adminID, reason);
+        if (res.success()) {
+            return new Response<>(true, "Request rejected successfully", null);
+        } else {
+            return new Response<>(false, "Failed to reject request: " + res.message(), null);
         }
     }
 }

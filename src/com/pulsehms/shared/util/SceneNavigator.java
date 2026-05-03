@@ -24,6 +24,7 @@ public class SceneNavigator {
     public static final String DOCTOR_RECORDS      = "/com/pulsehms/doctor/doctorPatientRecords.fxml";
     public static final String DOCTOR_PRESCRIPTION = "/com/pulsehms/doctor/doctorPrescriptionGenerator.fxml";
     public static final String DOCTOR_PROFILE      = "/com/pulsehms/doctor/doctorProfileSettings.fxml";
+    public static final String DOCTOR_ADMISSION_DISCHARGE = "/com/pulsehms/doctor/doctorAdmissionDischarge.fxml";
 
     public static final String NURSE_DASHBOARD     = "/com/pulsehms/nurse/nurseDashboard.fxml";
 
@@ -107,6 +108,7 @@ public class SceneNavigator {
             case ADMIN_ADD_NURSE   -> "Admin Panel - Add Nurse";
             case ADMIN_ADD_STAFF   -> "Admin Panel - Add Staff";
             case ADMIN_ADD_PATIENT -> "Admin Panel - Add Patient";
+            case DOCTOR_ADMISSION_DISCHARGE -> "Doctor Portal - Admission & Discharge";
             default                  -> "Pulse HMS";
         };
     }

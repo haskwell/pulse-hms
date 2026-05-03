@@ -11,6 +11,17 @@ public class AdminController {
 
     private final AdminService adminService = new AdminService();
 
+    public Response<Void> approveRequest(int requestID, int doctorID) {
+
+        Response<Void> res = adminService.approveRequest(requestID, doctorID);
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, res.message(), null);
+        }
+
+    }
+
     public Response<List<Doctor>> getAllDoctors() {
         Response<List<Doctor>> res = adminService.getAllDoctors();
         if (res.success()) {
@@ -372,6 +383,35 @@ public class AdminController {
 
     public Response<List<Integer>> getUserCount() {
         Response<List<Integer>> res = adminService.getUserCount();
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, res.message(), null);
+        }
+    }
+
+    public Response<List<VerificationRequest>> getAllRequests() {
+        Response<List<VerificationRequest>> res = adminService.getAllRequests();
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, res.message(), null);
+        }
+    }
+
+    public Response<List<VerificationRequest>> searchRequests(String query) {
+
+        Response<List<VerificationRequest>> res = adminService.searchRequests(query);
+        if (res.success()) {
+            return res;
+        } else {
+            return new Response<>(false, res.message(), null);
+        }
+
+    }
+
+    public Response<Void> rejectRequest(int requestID, String reason) {
+        Response<Void> res = adminService.rejectRequest(requestID, reason);
         if (res.success()) {
             return res;
         } else {

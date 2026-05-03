@@ -1,9 +1,6 @@
 package com.pulsehms.admin.repository;
 
-import com.pulsehms.shared.model.Doctor;
-import com.pulsehms.shared.model.Nurse;
-import com.pulsehms.shared.model.Staff;
-import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
 
@@ -108,6 +105,55 @@ public class AdminRepository {
             patient.setAllergies(rs.getString("ALLERGIES"));
             patient.setDiseases(rs.getString("DISEASES"));
             patient.setMedications(rs.getString("MEDICATIONS"));
+        }
+    }
+
+    public Response<Doctor> getDoctorByID(int doctorID){
+        String sql = "SELECT u.*, d.* FROM USERS u JOIN DOCTOR d ON u.USER_ID = d.USER_ID WHERE d.DOCTOR_ID = ?";
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, doctorID);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                Doctor doctor = new Doctor();
+                mapUser(rs, doctor);
+                return new Response<>(true, "Doctor fetched", doctor);
+            } else {
+                return new Response<>(false, "Doctor not found", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Error fetching doctor: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<VerificationRequest> getRequestByID(int requestID){
+        String sql = "SELECT * FROM VERIFICATION_REQUEST WHERE REQUEST_ID = ?";
+        try{
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, requestID);
+            ResultSet rs = stmt.executeQuery();
+            if(rs.next()){
+                VerificationRequest request = new VerificationRequest();
+                request.setRequestID(rs.getInt("REQUEST_ID"));
+                request.setDoctorID(rs.getInt("DOCTOR_ID"));
+                request.setOldSpecialization(rs.getString("OLD_SPECIALIZATION"));
+                request.setSpecialization(rs.getString("SPECIALIZATION"));
+                request.setOldQualification(rs.getString("OLD_QUALIFICATION"));
+                request.setQualification(rs.getString("QUALIFICATION"));
+                request.setOldConsultationFee(rs.getDouble("OLD_CONSULTATION_FEE"));
+                request.setConsultationFee(rs.getDouble("CONSULTATION_FEE"));
+                request.setOldAboutMe(rs.getString("OLD_ABOUT_ME"));
+                request.setAboutMe(rs.getString("ABOUT_ME"));
+                request.setRequestStatus(rs.getString("REQUEST_STATUS"));
+                return new Response<>(true, "Request fetched", request);
+            }
+            else{
+                return new Response<>(false, "Request not found", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Error fetching request: " + e.getMessage(), null);
         }
     }
 
@@ -888,6 +934,138 @@ public class AdminRepository {
             
         } catch (Exception e) {
             return new Response<>(false, "Error retrieving user counts: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<List<VerificationRequest>> getAllRequests() {
+
+        String sql = """
+            SELECT VR.*, U.FIRST_NAME, U.LAST_NAME
+            FROM VERIFICATION_REQUEST VR
+            JOIN DOCTOR D ON VR.DOCTOR_ID = D.DOCTOR_ID
+            JOIN USERS U ON D.USER_ID = U.USER_ID
+            ORDER BY VR.SUBMITTED_DATE DESC
+            """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            List<VerificationRequest> requests = new ArrayList<>();
+
+            while (rs.next()) {
+                VerificationRequest vr = new VerificationRequest(
+                        rs.getInt("REQUEST_ID"),
+                        rs.getInt("DOCTOR_ID"),
+                        rs.getString("SPECIALIZATION"),
+                        rs.getString("ABOUT_ME"),
+                        rs.getString("QUALIFICATION"),
+                        rs.getDouble("CONSULTATION_FEE"),
+                        rs.getString("OLD_SPECIALIZATION"),
+                        rs.getString("OLD_ABOUT_ME"),
+                        rs.getString("OLD_QUALIFICATION"),
+                        rs.getDouble("OLD_CONSULTATION_FEE"),
+                        rs.getString("REQUEST_STATUS"),
+                        rs.getString("REJECTION_REASON"),
+                        rs.getTimestamp("SUBMITTED_DATE").toLocalDateTime(),
+                        rs.getObject("REVIEWED_BY", Integer.class),
+                        rs.getTimestamp("REVIEWED_DATE") != null
+                                ? rs.getTimestamp("REVIEWED_DATE").toLocalDateTime() : null
+                );
+                vr.setDoctorName(rs.getString("FIRST_NAME") + " " + rs.getString("LAST_NAME"));
+                requests.add(vr);
+            }
+
+            return new Response<>(true, "Requests fetched successfully", requests);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<List<VerificationRequest>> searchRequests(String query) {
+        String sql = """
+            SELECT VR.*, U.FIRST_NAME, U.LAST_NAME
+            FROM VERIFICATION_REQUEST VR
+            JOIN DOCTOR D ON VR.DOCTOR_ID = D.DOCTOR_ID
+            JOIN USERS U ON D.USER_ID = U.USER_ID
+            WHERE U.FIRST_NAME LIKE ? OR U.LAST_NAME LIKE ?
+            ORDER BY VR.SUBMITTED_DATE DESC
+            """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            String searchPattern = "%" + query + "%";
+            stmt.setString(1, searchPattern);
+            stmt.setString(2, searchPattern);
+            ResultSet rs = stmt.executeQuery();
+            List<VerificationRequest> requests = new ArrayList<>();
+
+            while (rs.next()) {
+                VerificationRequest vr = new VerificationRequest(
+                        rs.getInt("REQUEST_ID"),
+                        rs.getInt("DOCTOR_ID"),
+                        rs.getString("SPECIALIZATION"),
+                        rs.getString("ABOUT_ME"),
+                        rs.getString("QUALIFICATION"),
+                        rs.getDouble("CONSULTATION_FEE"),
+                        rs.getString("OLD_SPECIALIZATION"),
+                        rs.getString("OLD_ABOUT_ME"),
+                        rs.getString("OLD_QUALIFICATION"),
+                        rs.getDouble("OLD_CONSULTATION_FEE"),
+                        rs.getString("REQUEST_STATUS"),
+                        rs.getString("REJECTION_REASON"),
+                        rs.getTimestamp("SUBMITTED_DATE").toLocalDateTime(),
+                        rs.getObject("REVIEWED_BY", Integer.class),
+                        rs.getTimestamp("REVIEWED_DATE") != null
+                                ? rs.getTimestamp("REVIEWED_DATE").toLocalDateTime() : null
+                );
+                vr.setDoctorName(rs.getString("FIRST_NAME") + " " + rs.getString("LAST_NAME"));
+                requests.add(vr);
+            }
+
+            return new Response<>(true, "Search completed successfully", requests);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<Void> approveRequest(int requestID, int adminID, int doctorID) {
+        String sql = "UPDATE VERIFICATION_REQUEST SET REQUEST_STATUS = 'Approved', REVIEWED_BY = ?, REVIEWED_DATE = NOW() WHERE REQUEST_ID = ?";
+        try{
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, adminID);
+            stmt.setInt(2, requestID);
+            int rowsAffected = stmt.executeUpdate();
+            if(rowsAffected > 0){
+                return new Response<>(true, "Request approved successfully", null);
+            }
+            else{
+                return new Response<>(false, "Request not found or already processed", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<Void> rejectRequest(int requestID, int adminID, String reason) {
+        String sql = "UPDATE VERIFICATION_REQUEST SET REQUEST_STATUS = 'Rejected', REJECTION_REASON = ?, REVIEWED_BY = ?, REVIEWED_DATE = NOW() WHERE REQUEST_ID = ?";
+        try{
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, reason);
+            stmt.setInt(2, adminID);
+            stmt.setInt(3, requestID);
+            int rowsAffected = stmt.executeUpdate();
+            if(rowsAffected > 0){
+                return new Response<>(true, "Request rejected successfully", null);
+            }
+            else{
+                return new Response<>(false, "Request not found or already processed", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
 }
