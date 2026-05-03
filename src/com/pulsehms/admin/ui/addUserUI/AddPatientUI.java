@@ -1,6 +1,7 @@
 package com.pulsehms.admin.ui.addUserUI;
 
 import com.pulsehms.admin.controller.AdminController;
+import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.model.User;
 import javafx.event.ActionEvent;
@@ -49,20 +50,7 @@ public class AddPatientUI {
 
     @FXML
     void onSaveClick(ActionEvent event) {
-        String firstName = firstNameField.getText().trim();
-        String lastName  = lastNameField.getText().trim();
-        String cnic      = cnicField.getText().trim();
-        String phone     = phoneField.getText().trim();
-        String password  = passwordField.getText().trim();
 
-        Response<User> response = adminController.addUser(
-                firstName, lastName, cnic, "Patient", phone, password);
-
-        showStatus(response.message(), response.success());
-
-        if (response.success()) {
-            closeWindow();
-        }
     }
 
     @FXML
