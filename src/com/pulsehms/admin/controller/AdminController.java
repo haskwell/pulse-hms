@@ -219,7 +219,6 @@ public class AdminController {
             return new Response<>(false, res.message(), null);
         }
     }
-
     public Response<Staff> addStaff(String operation, String username, String firstName, String lastName, String cnic, String email,
                                    String phoneNumber, String gender, String password,
                                    boolean isActive, String departmentId, String shift) {
