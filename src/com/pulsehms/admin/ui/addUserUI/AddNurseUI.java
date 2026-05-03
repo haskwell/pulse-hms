@@ -16,6 +16,8 @@ import javafx.stage.Stage;
 
 public class AddNurseUI {
 
+    @FXML private Label            titleLabel;
+    @FXML private TextField        usernameField;
     @FXML private TextField        firstNameField;
     @FXML private TextField        lastNameField;
     @FXML private TextField        cnicField;
@@ -44,6 +46,7 @@ public class AddNurseUI {
     void onSaveClick(ActionEvent event) {
         try {
             // Get values from UI fields
+            String username = usernameField.getText().trim();
             String firstName = firstNameField.getText().trim();
             String lastName = lastNameField.getText().trim();
             String cnic = cnicField.getText().trim();
@@ -60,7 +63,7 @@ public class AddNurseUI {
             
             // Call controller method
             Response<Nurse> response = adminController.addNurse(
-                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                operation, username, firstName, lastName, cnic, email, phoneNumber, gender, password,
                 isActive, departmentId, shift
             );
 
@@ -92,6 +95,8 @@ public class AddNurseUI {
 
     public void initializeData(Nurse nurse) {
         saveButton.setText("Update");
+        titleLabel.setText("Update Nurse");
+        usernameField.setText(nurse.getUsername());
         firstNameField.setText(nurse.getFirstName());
         lastNameField.setText(nurse.getLastName());
         cnicField.setText(nurse.getCnic());

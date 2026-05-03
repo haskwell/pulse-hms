@@ -19,6 +19,8 @@ import java.time.LocalDate;
 
 public class AddPatientUI {
 
+    @FXML private Label titleLabel;
+    @FXML private TextField        usernameField;
     @FXML private TextField        firstNameField;
     @FXML private TextField        lastNameField;
     @FXML private TextField        cnicField;
@@ -56,6 +58,7 @@ public class AddPatientUI {
     void onSaveClick(ActionEvent event) {
         try {
             // Get values from UI fields
+            String username = usernameField.getText().trim();
             String firstName = firstNameField.getText().trim();
             String lastName = lastNameField.getText().trim();
             String cnic = cnicField.getText().trim();
@@ -81,7 +84,7 @@ public class AddPatientUI {
             
             // Call controller method
             Response<Patient> response = adminController.addPatient(
-                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                operation, username, firstName, lastName, cnic, email, phoneNumber, gender, password,
                 isActive, dob, bloodGroup, address, city, emergencyName,
                 emergencyPhone, heightCm, weightKg, allergies, diseases, medications
             );
@@ -114,6 +117,8 @@ public class AddPatientUI {
 
     public void initializeData(Patient patient) {
         saveButton.setText("Update");
+        titleLabel.setText("Update Patient");
+        usernameField.setText(patient.getUsername());
         firstNameField.setText(patient.getFirstName());
         lastNameField.setText(patient.getLastName());
         cnicField.setText(patient.getCnic());

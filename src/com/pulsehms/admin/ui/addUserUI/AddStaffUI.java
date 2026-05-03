@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 
 public class AddStaffUI {
 
+    @FXML public Label titleLabel;
+    @FXML private TextField        usernameField;
     @FXML private TextField        firstNameField;
     @FXML private TextField        lastNameField;
     @FXML private TextField        cnicField;
@@ -43,6 +45,8 @@ public class AddStaffUI {
 
     public void initializeData(Staff staff){
         saveButton.setText("Update");
+        titleLabel.setText("Update Staff");
+        usernameField.setText(staff.getUsername());
         firstNameField.setText(staff.getFirstName());
         lastNameField.setText(staff.getLastName());
         cnicField.setText(staff.getCnic());
@@ -67,6 +71,7 @@ public class AddStaffUI {
     void onSaveClick(ActionEvent event) {
         try {
             // Get values from UI fields
+            String username = usernameField.getText().trim();
             String firstName = firstNameField.getText().trim();
             String lastName = lastNameField.getText().trim();
             String cnic = cnicField.getText().trim();
@@ -83,7 +88,7 @@ public class AddStaffUI {
             
             // Call controller method
             Response<Staff> response = adminController.addStaff(
-                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                operation, username, firstName, lastName, cnic, email, phoneNumber, gender, password,
                 isActive, departmentId, shift
             );
 

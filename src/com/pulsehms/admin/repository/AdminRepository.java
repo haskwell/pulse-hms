@@ -26,6 +26,91 @@ public class AdminRepository {
         }
     }
 
+    private <T> void mapUser(ResultSet rs, T user) throws Exception {
+        if (user instanceof Doctor) {
+            Doctor doctor = (Doctor) user;
+            doctor.setUserID(rs.getInt("USER_ID"));
+            doctor.setUsername(rs.getString("USERNAME"));
+            doctor.setFirstName(rs.getString("FIRST_NAME"));
+            doctor.setLastName(rs.getString("LAST_NAME"));
+            doctor.setCnic(rs.getString("CNIC"));
+            doctor.setEmail(rs.getString("EMAIL_ADDRESS"));
+            doctor.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+            doctor.setPasswordHash(rs.getString("PASSWORD_HASH"));
+            doctor.setGender(rs.getString("GENDER"));
+            doctor.setRole(rs.getString("ROLE"));
+            doctor.setActive(rs.getBoolean("IS_ACTIVE"));
+            doctor.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
+            doctor.setDoctorID(rs.getInt("DOCTOR_ID"));
+            doctor.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
+            doctor.setSpecialization(rs.getString("SPECIALIZATION"));
+            doctor.setAboutMe(rs.getString("ABOUT_ME"));
+            doctor.setQualification(rs.getString("QUALIFICATION"));
+            doctor.setRating(rs.getDouble("RATING"));
+            doctor.setConsultationFee(rs.getDouble("CONSULTATION_FEE"));
+        } else if (user instanceof Nurse) {
+            Nurse nurse = (Nurse) user;
+            nurse.setUserID(rs.getInt("USER_ID"));
+            nurse.setUsername(rs.getString("USERNAME"));
+            nurse.setFirstName(rs.getString("FIRST_NAME"));
+            nurse.setLastName(rs.getString("LAST_NAME"));
+            nurse.setCnic(rs.getString("CNIC"));
+            nurse.setEmail(rs.getString("EMAIL_ADDRESS"));
+            nurse.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+            nurse.setPasswordHash(rs.getString("PASSWORD_HASH"));
+            nurse.setGender(rs.getString("GENDER"));
+            nurse.setRole(rs.getString("ROLE"));
+            nurse.setActive(rs.getBoolean("IS_ACTIVE"));
+            nurse.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
+            nurse.setNurseID(rs.getInt("NURSE_ID"));
+            nurse.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
+            nurse.setShift(rs.getString("SHIFT"));
+        } else if (user instanceof Staff) {
+            Staff staff = (Staff) user;
+            staff.setUserID(rs.getInt("USER_ID"));
+            staff.setUsername(rs.getString("USERNAME"));
+            staff.setFirstName(rs.getString("FIRST_NAME"));
+            staff.setLastName(rs.getString("LAST_NAME"));
+            staff.setCnic(rs.getString("CNIC"));
+            staff.setEmail(rs.getString("EMAIL_ADDRESS"));
+            staff.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+            staff.setPasswordHash(rs.getString("PASSWORD_HASH"));
+            staff.setGender(rs.getString("GENDER"));
+            staff.setRole(rs.getString("ROLE"));
+            staff.setActive(rs.getBoolean("IS_ACTIVE"));
+            staff.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
+            staff.setStaffID(rs.getInt("STAFF_ID"));
+            staff.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
+            staff.setShift(rs.getString("SHIFT"));
+        } else if (user instanceof Patient) {
+            Patient patient = (Patient) user;
+            patient.setUserID(rs.getInt("USER_ID"));
+            patient.setUsername(rs.getString("USERNAME"));
+            patient.setFirstName(rs.getString("FIRST_NAME"));
+            patient.setLastName(rs.getString("LAST_NAME"));
+            patient.setCnic(rs.getString("CNIC"));
+            patient.setEmail(rs.getString("EMAIL_ADDRESS"));
+            patient.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+            patient.setPasswordHash(rs.getString("PASSWORD_HASH"));
+            patient.setGender(rs.getString("GENDER"));
+            patient.setRole(rs.getString("ROLE"));
+            patient.setActive(rs.getBoolean("IS_ACTIVE"));
+            patient.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
+            patient.setPatientID(rs.getInt("PATIENT_ID"));
+            patient.setDob(rs.getDate("DOB") != null ? rs.getDate("DOB").toLocalDate() : null);
+            patient.setBloodGroup(rs.getString("BLOOD_GROUP"));
+            patient.setAddress(rs.getString("ADDRESS"));
+            patient.setCity(rs.getString("CITY"));
+            patient.setEmergencyName(rs.getString("EMERGENCY_NAME"));
+            patient.setEmergencyPhone(rs.getString("EMERGENCY_PHONE"));
+            patient.setHeightCm(rs.getDouble("HEIGHT_CM"));
+            patient.setWeightKg(rs.getDouble("WEIGHT_KG"));
+            patient.setAllergies(rs.getString("ALLERGIES"));
+            patient.setDiseases(rs.getString("DISEASES"));
+            patient.setMedications(rs.getString("MEDICATIONS"));
+        }
+    }
+
     public Response<List<Doctor>> getAllDoctors() {
         String query = "SELECT u.*, d.* FROM USERS u JOIN DOCTOR d ON u.USER_ID = d.USER_ID";
         List<Doctor> doctors = new ArrayList<>();
@@ -34,25 +119,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Doctor doctor = new Doctor();
-                doctor.setUserID(rs.getInt("USER_ID"));
-                doctor.setUsername(rs.getString("USERNAME"));
-                doctor.setFirstName(rs.getString("FIRST_NAME"));
-                doctor.setLastName(rs.getString("LAST_NAME"));
-                doctor.setCnic(rs.getString("CNIC"));
-                doctor.setEmail(rs.getString("EMAIL_ADDRESS"));
-                doctor.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                doctor.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                doctor.setGender(rs.getString("GENDER"));
-                doctor.setRole(rs.getString("ROLE"));
-                doctor.setActive(rs.getBoolean("IS_ACTIVE"));
-                doctor.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                doctor.setDoctorID(rs.getInt("DOCTOR_ID"));
-                doctor.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                doctor.setSpecialization(rs.getString("SPECIALIZATION"));
-                doctor.setAboutMe(rs.getString("ABOUT_ME"));
-                doctor.setQualification(rs.getString("QUALIFICATION"));
-                doctor.setRating(rs.getDouble("RATING"));
-                doctor.setConsultationFee(rs.getDouble("CONSULTATION_FEE"));
+                mapUser(rs, doctor);
                 doctors.add(doctor);
             }
         } catch (Exception e) {
@@ -69,21 +136,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Nurse nurse = new Nurse();
-                nurse.setUserID(rs.getInt("USER_ID"));
-                nurse.setUsername(rs.getString("USERNAME"));
-                nurse.setFirstName(rs.getString("FIRST_NAME"));
-                nurse.setLastName(rs.getString("LAST_NAME"));
-                nurse.setCnic(rs.getString("CNIC"));
-                nurse.setEmail(rs.getString("EMAIL_ADDRESS"));
-                nurse.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                nurse.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                nurse.setGender(rs.getString("GENDER"));
-                nurse.setRole(rs.getString("ROLE"));
-                nurse.setActive(rs.getBoolean("IS_ACTIVE"));
-                nurse.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                nurse.setNurseID(rs.getInt("NURSE_ID"));
-                nurse.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                nurse.setShift(rs.getString("SHIFT"));
+                mapUser(rs, nurse);
                 nurses.add(nurse);
             }
         } catch (Exception e) {
@@ -100,21 +153,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Staff staffMember = new Staff();
-                staffMember.setUserID(rs.getInt("USER_ID"));
-                staffMember.setUsername(rs.getString("USERNAME"));
-                staffMember.setFirstName(rs.getString("FIRST_NAME"));
-                staffMember.setLastName(rs.getString("LAST_NAME"));
-                staffMember.setCnic(rs.getString("CNIC"));
-                staffMember.setEmail(rs.getString("EMAIL_ADDRESS"));
-                staffMember.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                staffMember.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                staffMember.setGender(rs.getString("GENDER"));
-                staffMember.setRole(rs.getString("ROLE"));
-                staffMember.setActive(rs.getBoolean("IS_ACTIVE"));
-                staffMember.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                staffMember.setStaffID(rs.getInt("STAFF_ID"));
-                staffMember.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                staffMember.setShift(rs.getString("SHIFT"));
+                mapUser(rs, staffMember);
                 staff.add(staffMember);
             }
         } catch (Exception e) {
@@ -131,30 +170,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Patient patient = new Patient();
-                patient.setUserID(rs.getInt("USER_ID"));
-                patient.setUsername(rs.getString("USERNAME"));
-                patient.setFirstName(rs.getString("FIRST_NAME"));
-                patient.setLastName(rs.getString("LAST_NAME"));
-                patient.setCnic(rs.getString("CNIC"));
-                patient.setEmail(rs.getString("EMAIL_ADDRESS"));
-                patient.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                patient.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                patient.setGender(rs.getString("GENDER"));
-                patient.setRole(rs.getString("ROLE"));
-                patient.setActive(rs.getBoolean("IS_ACTIVE"));
-                patient.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                patient.setPatientID(rs.getInt("PATIENT_ID"));
-                patient.setDob(rs.getDate("DOB") != null ? rs.getDate("DOB").toLocalDate() : null);
-                patient.setBloodGroup(rs.getString("BLOOD_GROUP"));
-                patient.setAddress(rs.getString("ADDRESS"));
-                patient.setCity(rs.getString("CITY"));
-                patient.setEmergencyName(rs.getString("EMERGENCY_NAME"));
-                patient.setEmergencyPhone(rs.getString("EMERGENCY_PHONE"));
-                patient.setHeightCm(rs.getDouble("HEIGHT_CM"));
-                patient.setWeightKg(rs.getDouble("WEIGHT_KG"));
-                patient.setAllergies(rs.getString("ALLERGIES"));
-                patient.setDiseases(rs.getString("DISEASES"));
-                patient.setMedications(rs.getString("MEDICATIONS"));
+                mapUser(rs, patient);
                 patients.add(patient);
             }
         } catch (Exception e) {
@@ -178,25 +194,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Doctor doctor = new Doctor();
-                doctor.setUserID(rs.getInt("USER_ID"));
-                doctor.setUsername(rs.getString("USERNAME"));
-                doctor.setFirstName(rs.getString("FIRST_NAME"));
-                doctor.setLastName(rs.getString("LAST_NAME"));
-                doctor.setCnic(rs.getString("CNIC"));
-                doctor.setEmail(rs.getString("EMAIL_ADDRESS"));
-                doctor.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                doctor.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                doctor.setGender(rs.getString("GENDER"));
-                doctor.setRole(rs.getString("ROLE"));
-                doctor.setActive(rs.getBoolean("IS_ACTIVE"));
-                doctor.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                doctor.setDoctorID(rs.getInt("DOCTOR_ID"));
-                doctor.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                doctor.setSpecialization(rs.getString("SPECIALIZATION"));
-                doctor.setAboutMe(rs.getString("ABOUT_ME"));
-                doctor.setQualification(rs.getString("QUALIFICATION"));
-                doctor.setRating(rs.getDouble("RATING"));
-                doctor.setConsultationFee(rs.getDouble("CONSULTATION_FEE"));
+                mapUser(rs, doctor);
                 doctors.add(doctor);
             }
         } catch (Exception e) {
@@ -220,21 +218,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Nurse nurse = new Nurse();
-                nurse.setUserID(rs.getInt("USER_ID"));
-                nurse.setUsername(rs.getString("USERNAME"));
-                nurse.setFirstName(rs.getString("FIRST_NAME"));
-                nurse.setLastName(rs.getString("LAST_NAME"));
-                nurse.setCnic(rs.getString("CNIC"));
-                nurse.setEmail(rs.getString("EMAIL_ADDRESS"));
-                nurse.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                nurse.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                nurse.setGender(rs.getString("GENDER"));
-                nurse.setRole(rs.getString("ROLE"));
-                nurse.setActive(rs.getBoolean("IS_ACTIVE"));
-                nurse.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                nurse.setNurseID(rs.getInt("NURSE_ID"));
-                nurse.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                nurse.setShift(rs.getString("SHIFT"));
+                mapUser(rs, nurse);
                 nurses.add(nurse);
             }
         } catch (Exception e) {
@@ -258,21 +242,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Staff staffMember = new Staff();
-                staffMember.setUserID(rs.getInt("USER_ID"));
-                staffMember.setUsername(rs.getString("USERNAME"));
-                staffMember.setFirstName(rs.getString("FIRST_NAME"));
-                staffMember.setLastName(rs.getString("LAST_NAME"));
-                staffMember.setCnic(rs.getString("CNIC"));
-                staffMember.setEmail(rs.getString("EMAIL_ADDRESS"));
-                staffMember.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                staffMember.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                staffMember.setGender(rs.getString("GENDER"));
-                staffMember.setRole(rs.getString("ROLE"));
-                staffMember.setActive(rs.getBoolean("IS_ACTIVE"));
-                staffMember.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                staffMember.setStaffID(rs.getInt("STAFF_ID"));
-                staffMember.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                staffMember.setShift(rs.getString("SHIFT"));
+                mapUser(rs, staffMember);
                 staff.add(staffMember);
             }
         } catch (Exception e) {
@@ -298,30 +268,7 @@ public class AdminRepository {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Patient patient = new Patient();
-                patient.setUserID(rs.getInt("USER_ID"));
-                patient.setUsername(rs.getString("USERNAME"));
-                patient.setFirstName(rs.getString("FIRST_NAME"));
-                patient.setLastName(rs.getString("LAST_NAME"));
-                patient.setCnic(rs.getString("CNIC"));
-                patient.setEmail(rs.getString("EMAIL_ADDRESS"));
-                patient.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                patient.setPasswordHash(rs.getString("PASSWORD_HASH"));
-                patient.setGender(rs.getString("GENDER"));
-                patient.setRole(rs.getString("ROLE"));
-                patient.setActive(rs.getBoolean("IS_ACTIVE"));
-                patient.setDateCreated(rs.getTimestamp("CREATED_DATE").toLocalDateTime());
-                patient.setPatientID(rs.getInt("PATIENT_ID"));
-                patient.setDob(rs.getDate("DOB") != null ? rs.getDate("DOB").toLocalDate() : null);
-                patient.setBloodGroup(rs.getString("BLOOD_GROUP"));
-                patient.setAddress(rs.getString("ADDRESS"));
-                patient.setCity(rs.getString("CITY"));
-                patient.setEmergencyName(rs.getString("EMERGENCY_NAME"));
-                patient.setEmergencyPhone(rs.getString("EMERGENCY_PHONE"));
-                patient.setHeightCm(rs.getDouble("HEIGHT_CM"));
-                patient.setWeightKg(rs.getDouble("WEIGHT_KG"));
-                patient.setAllergies(rs.getString("ALLERGIES"));
-                patient.setDiseases(rs.getString("DISEASES"));
-                patient.setMedications(rs.getString("MEDICATIONS"));
+                mapUser(rs, patient);
                 patients.add(patient);
             }
         } catch (Exception e) {
@@ -646,9 +593,8 @@ public class AdminRepository {
         }
     }
 
-    // Update methods with proper SQL statements
     public Response<Doctor> updateDoctor(Doctor doctor) {
-        String userSql = "UPDATE USERS SET FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
+        String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String doctorSql = "UPDATE DOCTOR SET DEPARTMENT_ID = ?, SPECIALIZATION = ?, QUALIFICATION = ?, " +
@@ -661,15 +607,16 @@ public class AdminRepository {
 
             // Update USERS table
             PreparedStatement userStmt = conn.prepareStatement(userSql);
-            userStmt.setString(1, doctor.getFirstName());
-            userStmt.setString(2, doctor.getLastName());
-            userStmt.setString(3, doctor.getCnic());
-            userStmt.setString(4, doctor.getEmail());
-            userStmt.setString(5, doctor.getPhoneNumber());
-            userStmt.setString(6, doctor.getPasswordHash());
-            userStmt.setString(7, doctor.getGender());
-            userStmt.setBoolean(8, doctor.isActive());
-            userStmt.setString(9, doctor.getCnic()); // WHERE clause
+            userStmt.setString(1, doctor.getUsername());
+            userStmt.setString(2, doctor.getFirstName());
+            userStmt.setString(3, doctor.getLastName());
+            userStmt.setString(4, doctor.getCnic());
+            userStmt.setString(5, doctor.getEmail());
+            userStmt.setString(6, doctor.getPhoneNumber());
+            userStmt.setString(7, doctor.getPasswordHash());
+            userStmt.setString(8, doctor.getGender());
+            userStmt.setBoolean(9, doctor.isActive());
+            userStmt.setString(10, doctor.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {
@@ -714,7 +661,7 @@ public class AdminRepository {
     }
 
     public Response<Nurse> updateNurse(Nurse nurse) {
-        String userSql = "UPDATE USERS SET FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
+        String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String nurseSql = "UPDATE NURSE SET DEPARTMENT_ID = ?, SHIFT = ? WHERE USER_ID IN " +
@@ -726,15 +673,16 @@ public class AdminRepository {
 
             // Update USERS table
             PreparedStatement userStmt = conn.prepareStatement(userSql);
-            userStmt.setString(1, nurse.getFirstName());
-            userStmt.setString(2, nurse.getLastName());
-            userStmt.setString(3, nurse.getCnic());
-            userStmt.setString(4, nurse.getEmail());
-            userStmt.setString(5, nurse.getPhoneNumber());
-            userStmt.setString(6, nurse.getPasswordHash());
-            userStmt.setString(7, nurse.getGender());
-            userStmt.setBoolean(8, nurse.isActive());
-            userStmt.setString(9, nurse.getCnic()); // WHERE clause
+            userStmt.setString(1, nurse.getUsername());
+            userStmt.setString(2, nurse.getFirstName());
+            userStmt.setString(3, nurse.getLastName());
+            userStmt.setString(4, nurse.getCnic());
+            userStmt.setString(5, nurse.getEmail());
+            userStmt.setString(6, nurse.getPhoneNumber());
+            userStmt.setString(7, nurse.getPasswordHash());
+            userStmt.setString(8, nurse.getGender());
+            userStmt.setBoolean(9, nurse.isActive());
+            userStmt.setString(10, nurse.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {
@@ -776,7 +724,7 @@ public class AdminRepository {
     }
 
     public Response<Staff> updateStaff(Staff staff) {
-        String userSql = "UPDATE USERS SET FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
+        String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String staffSql = "UPDATE STAFF SET DEPARTMENT_ID = ?, SHIFT = ? WHERE USER_ID IN " +
@@ -788,15 +736,16 @@ public class AdminRepository {
 
             // Update USERS table
             PreparedStatement userStmt = conn.prepareStatement(userSql);
-            userStmt.setString(1, staff.getFirstName());
-            userStmt.setString(2, staff.getLastName());
-            userStmt.setString(3, staff.getCnic());
-            userStmt.setString(4, staff.getEmail());
-            userStmt.setString(5, staff.getPhoneNumber());
-            userStmt.setString(6, staff.getPasswordHash());
-            userStmt.setString(7, staff.getGender());
-            userStmt.setBoolean(8, staff.isActive());
-            userStmt.setString(9, staff.getCnic()); // WHERE clause
+            userStmt.setString(1, staff.getUsername());
+            userStmt.setString(2, staff.getFirstName());
+            userStmt.setString(3, staff.getLastName());
+            userStmt.setString(4, staff.getCnic());
+            userStmt.setString(5, staff.getEmail());
+            userStmt.setString(6, staff.getPhoneNumber());
+            userStmt.setString(7, staff.getPasswordHash());
+            userStmt.setString(8, staff.getGender());
+            userStmt.setBoolean(9, staff.isActive());
+            userStmt.setString(10, staff.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {
@@ -838,7 +787,7 @@ public class AdminRepository {
     }
 
     public Response<Patient> updatePatient(Patient patient) {
-        String userSql = "UPDATE USERS SET FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
+        String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String patientSql = "UPDATE PATIENT SET DOB = ?, BLOOD_GROUP = ?, ADDRESS = ?, CITY = ?, " +
@@ -852,15 +801,16 @@ public class AdminRepository {
 
             // Update USERS table
             PreparedStatement userStmt = conn.prepareStatement(userSql);
-            userStmt.setString(1, patient.getFirstName());
-            userStmt.setString(2, patient.getLastName());
-            userStmt.setString(3, patient.getCnic());
-            userStmt.setString(4, patient.getEmail());
-            userStmt.setString(5, patient.getPhoneNumber());
-            userStmt.setString(6, patient.getPasswordHash());
-            userStmt.setString(7, patient.getGender());
-            userStmt.setBoolean(8, patient.isActive());
-            userStmt.setString(9, patient.getCnic()); // WHERE clause
+            userStmt.setString(1, patient.getUsername());
+            userStmt.setString(2, patient.getFirstName());
+            userStmt.setString(3, patient.getLastName());
+            userStmt.setString(4, patient.getCnic());
+            userStmt.setString(5, patient.getEmail());
+            userStmt.setString(6, patient.getPhoneNumber());
+            userStmt.setString(7, patient.getPasswordHash());
+            userStmt.setString(8, patient.getGender());
+            userStmt.setBoolean(9, patient.isActive());
+            userStmt.setString(10, patient.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {
@@ -910,7 +860,6 @@ public class AdminRepository {
         }
     }
 
-    // Dashboard statistics methods
     public Response<List<Integer>> getUserCount() {
         String query = "SELECT " +
                       "(SELECT COUNT(*) FROM USERS WHERE ROLE = 'Admin') as admin_count, " +

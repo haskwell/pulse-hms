@@ -91,17 +91,22 @@ public class AdminService {
         }
     }
 
-    public Response<Doctor> addDoctor(String firstName, String lastName, String cnic, String email,
+    public Response<Doctor> addDoctor(String username, String firstName, String lastName, String cnic, String email,
                                      String phoneNumber, String gender, String password,
                                      boolean isActive, String departmentId, String specialization,
                                      String qualification, String aboutMe, String consultationFee) {
         try {
-            // Generate username from first and last name
-            String username = (firstName + lastName).toLowerCase().replaceAll("\\s+", "");
+            // Validate username
+            if (username == null || username.trim().isEmpty()) {
+                return new Response<>(false, "Username is required", null);
+            }
+            if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+                return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+            }
 
             // Create Doctor object
             Doctor doctor = new Doctor();
-            doctor.setUsername(username);
+            doctor.setUsername(username.trim());
             doctor.setFirstName(firstName);
             doctor.setLastName(lastName);
             doctor.setCnic(cnic);
@@ -129,16 +134,21 @@ public class AdminService {
         }
     }
 
-    public Response<Nurse> addNurse(String firstName, String lastName, String cnic, String email,
+    public Response<Nurse> addNurse(String username, String firstName, String lastName, String cnic, String email,
                                    String phoneNumber, String gender, String password,
                                    boolean isActive, String departmentId, String shift) {
         try {
-            // Generate username from first and last name
-            String username = (firstName + lastName).toLowerCase().replaceAll("\\s+", "");
+            // Validate username
+            if (username == null || username.trim().isEmpty()) {
+                return new Response<>(false, "Username is required", null);
+            }
+            if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+                return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+            }
 
             // Create Nurse object
             Nurse nurse = new Nurse();
-            nurse.setUsername(username);
+            nurse.setUsername(username.trim());
             nurse.setFirstName(firstName);
             nurse.setLastName(lastName);
             nurse.setCnic(cnic);
@@ -162,16 +172,21 @@ public class AdminService {
         }
     }
 
-    public Response<Staff> addStaff(String firstName, String lastName, String cnic, String email,
+    public Response<Staff> addStaff(String username, String firstName, String lastName, String cnic, String email,
                                    String phoneNumber, String gender, String password,
                                    boolean isActive, String departmentId, String shift) {
         try {
-            // Generate username from first and last name
-            String username = (firstName + lastName).toLowerCase().replaceAll("\\s+", "");
+            // Validate username
+            if (username == null || username.trim().isEmpty()) {
+                return new Response<>(false, "Username is required", null);
+            }
+            if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+                return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+            }
 
             // Create Staff object
             Staff staff = new Staff();
-            staff.setUsername(username);
+            staff.setUsername(username.trim());
             staff.setFirstName(firstName);
             staff.setLastName(lastName);
             staff.setCnic(cnic);
@@ -195,19 +210,24 @@ public class AdminService {
         }
     }
 
-    public Response<Patient> addPatient(String firstName, String lastName, String cnic, String email,
+    public Response<Patient> addPatient(String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, LocalDate dob, String bloodGroup,
                                        String address, String city, String emergencyName,
                                        String emergencyPhone, String heightCm, String weightKg,
                                        String allergies, String diseases, String medications) {
         try {
-            // Generate username from first and last name
-            String username = (firstName + lastName).toLowerCase().replaceAll("\\s+", "");
+            // Validate username
+            if (username == null || username.trim().isEmpty()) {
+                return new Response<>(false, "Username is required", null);
+            }
+            if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+                return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+            }
 
             // Create Patient object
             Patient patient = new Patient();
-            patient.setUsername(username);
+            patient.setUsername(username.trim());
             patient.setFirstName(firstName);
             patient.setLastName(lastName);
             patient.setCnic(cnic);
@@ -240,14 +260,14 @@ public class AdminService {
         }
     }
 
-    // Update methods
-    public Response<Doctor> updateDoctor(String firstName, String lastName, String cnic, String email,
+    public Response<Doctor> updateDoctor(String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, String departmentId, String specialization,
                                        String qualification, String aboutMe, String consultationFee) {
         try {
             // Create Doctor object for update
             Doctor doctor = new Doctor();
+            doctor.setUsername(username);
             doctor.setFirstName(firstName);
             doctor.setLastName(lastName);
             doctor.setCnic(cnic);
@@ -273,12 +293,13 @@ public class AdminService {
         }
     }
 
-    public Response<Nurse> updateNurse(String firstName, String lastName, String cnic, String email,
+    public Response<Nurse> updateNurse(String username, String firstName, String lastName, String cnic, String email,
                                      String phoneNumber, String gender, String password,
                                      boolean isActive, String departmentId, String shift) {
         try {
             // Create Nurse object for update
             Nurse nurse = new Nurse();
+            nurse.setUsername(username);
             nurse.setFirstName(firstName);
             nurse.setLastName(lastName);
             nurse.setCnic(cnic);
@@ -301,12 +322,13 @@ public class AdminService {
         }
     }
 
-    public Response<Staff> updateStaff(String firstName, String lastName, String cnic, String email,
+    public Response<Staff> updateStaff(String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, String departmentId, String shift) {
         try {
             // Create Staff object for update
             Staff staff = new Staff();
+            staff.setUsername(username);
             staff.setFirstName(firstName);
             staff.setLastName(lastName);
             staff.setCnic(cnic);
@@ -329,7 +351,7 @@ public class AdminService {
         }
     }
 
-    public Response<Patient> updatePatient(String firstName, String lastName, String cnic, String email,
+    public Response<Patient> updatePatient(String username, String firstName, String lastName, String cnic, String email,
                                           String phoneNumber, String gender, String password,
                                           boolean isActive, LocalDate dob, String bloodGroup,
                                           String address, String city, String emergencyName,
@@ -338,6 +360,7 @@ public class AdminService {
         try {
             // Create Patient object for update
             Patient patient = new Patient();
+            patient.setUsername(username);
             patient.setFirstName(firstName);
             patient.setLastName(lastName);
             patient.setCnic(cnic);
@@ -369,7 +392,6 @@ public class AdminService {
         }
     }
 
-    // Dashboard statistics methods
     public Response<List<Integer>> getUserCount() {
         Response<List<Integer>> res = adminRepository.getUserCount();
         if (res.success()) {

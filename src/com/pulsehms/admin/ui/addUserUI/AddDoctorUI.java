@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 
 public class AddDoctorUI implements AddUser {
 
+    @FXML private Label         titleLabel;
+    @FXML private TextField     usernameField;
     @FXML private TextField     firstNameField;
     @FXML private TextField     lastNameField;
     @FXML private TextField     cnicField;
@@ -47,6 +49,7 @@ public class AddDoctorUI implements AddUser {
     public void onSaveClick(ActionEvent event) {
         try {
             // Get values from UI fields
+            String username = usernameField.getText().trim();
             String firstName = firstNameField.getText().trim();
             String lastName = lastNameField.getText().trim();
             String cnic = cnicField.getText().trim();
@@ -66,7 +69,7 @@ public class AddDoctorUI implements AddUser {
             
             // Call controller method
             Response<Doctor> response = adminController.addDoctor(
-                operation, firstName, lastName, cnic, email, phoneNumber, gender, password,
+                operation, username, firstName, lastName, cnic, email, phoneNumber, gender, password,
                 isActive, departmentId, specialization, qualification, aboutMe, consultationFee
             );
 
@@ -98,6 +101,8 @@ public class AddDoctorUI implements AddUser {
 
     public void initializeData(Doctor doctor) {
         saveButton.setText("Update");
+        titleLabel.setText("Update Doctor");
+        usernameField.setText(doctor.getUsername());
         firstNameField.setText(doctor.getFirstName());
         lastNameField.setText(doctor.getLastName());
         cnicField.setText(doctor.getCnic());

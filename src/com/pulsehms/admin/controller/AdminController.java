@@ -83,7 +83,7 @@ public class AdminController {
         }
     }
 
-    public Response<Doctor> addDoctor(String operation, String firstName, String lastName, String cnic, String email,
+    public Response<Doctor> addDoctor(String operation, String username, String firstName, String lastName, String cnic, String email,
                                      String phoneNumber, String gender, String password,
                                      boolean isActive, String departmentId, String specialization,
                                      String qualification, String aboutMe, String consultationFee) {
@@ -92,6 +92,12 @@ public class AdminController {
         }
         
         // Input validation
+        if (username == null || username.trim().isEmpty()) {
+            return new Response<>(false, "Username is required", null);
+        }
+        if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+            return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+        }
         if (firstName == null || firstName.trim().isEmpty()) {
             return new Response<>(false, "First name is required", null);
         }
@@ -136,11 +142,11 @@ public class AdminController {
 
         Response<Doctor> res;
         if (operation.equals("add")) {
-            res = adminService.addDoctor(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.addDoctor(username, firstName, lastName, cnic, email, phoneNumber,
                                        gender, password, isActive, departmentId,
                                        specialization, qualification, aboutMe, consultationFee);
         } else {
-            res = adminService.updateDoctor(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.updateDoctor(username, firstName, lastName, cnic, email, phoneNumber,
                                           gender, password, isActive, departmentId,
                                           specialization, qualification, aboutMe, consultationFee);
         }
@@ -151,7 +157,7 @@ public class AdminController {
             return new Response<>(false, res.message(), null);
         }
     }
-    public Response<Nurse> addNurse(String operation, String firstName, String lastName, String cnic, String email,
+    public Response<Nurse> addNurse(String operation, String username, String firstName, String lastName, String cnic, String email,
                                    String phoneNumber, String gender, String password,
                                    boolean isActive, String departmentId, String shift) {
         if (operation == null || (!operation.equals("add") && !operation.equals("update"))) {
@@ -159,6 +165,12 @@ public class AdminController {
         }
         
         // Input validation
+        if (username == null || username.trim().isEmpty()) {
+            return new Response<>(false, "Username is required", null);
+        }
+        if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+            return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+        }
         if (firstName == null || firstName.trim().isEmpty()) {
             return new Response<>(false, "First name is required", null);
         }
@@ -195,10 +207,10 @@ public class AdminController {
 
         Response<Nurse> res;
         if (operation.equals("add")) {
-            res = adminService.addNurse(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.addNurse(username, firstName, lastName, cnic, email, phoneNumber,
                                      gender, password, isActive, departmentId, shift);
         } else {
-            res = adminService.updateNurse(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.updateNurse(username, firstName, lastName, cnic, email, phoneNumber,
                                         gender, password, isActive, departmentId, shift);
         }
         if (res.success()) {
@@ -208,7 +220,7 @@ public class AdminController {
         }
     }
 
-    public Response<Staff> addStaff(String operation, String firstName, String lastName, String cnic, String email,
+    public Response<Staff> addStaff(String operation, String username, String firstName, String lastName, String cnic, String email,
                                    String phoneNumber, String gender, String password,
                                    boolean isActive, String departmentId, String shift) {
         if (operation == null || (!operation.equals("add") && !operation.equals("update"))) {
@@ -216,6 +228,12 @@ public class AdminController {
         }
         
         // Input validation
+        if (username == null || username.trim().isEmpty()) {
+            return new Response<>(false, "Username is required", null);
+        }
+        if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+            return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+        }
         if (firstName == null || firstName.trim().isEmpty()) {
             return new Response<>(false, "First name is required", null);
         }
@@ -252,10 +270,10 @@ public class AdminController {
 
         Response<Staff> res;
         if (operation.equals("add")) {
-            res = adminService.addStaff(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.addStaff(username, firstName, lastName, cnic, email, phoneNumber,
                                      gender, password, isActive, departmentId, shift);
         } else {
-            res = adminService.updateStaff(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.updateStaff(username, firstName, lastName, cnic, email, phoneNumber,
                                         gender, password, isActive, departmentId, shift);
         }
         if (res.success()) {
@@ -264,7 +282,7 @@ public class AdminController {
             return new Response<>(false, res.message(), null);
         }
     }
-    public Response<Patient> addPatient(String operation, String firstName, String lastName, String cnic, String email,
+    public Response<Patient> addPatient(String operation, String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, LocalDate dob, String bloodGroup,
                                        String address, String city, String emergencyName,
@@ -275,6 +293,12 @@ public class AdminController {
         }
         
         // Input validation
+        if (username == null || username.trim().isEmpty()) {
+            return new Response<>(false, "Username is required", null);
+        }
+        if (!username.matches("^[a-zA-Z0-9_]{3,50}$")) {
+            return new Response<>(false, "Username must be 3-50 characters (letters, numbers, underscores only)", null);
+        }
         if (firstName == null || firstName.trim().isEmpty()) {
             return new Response<>(false, "First name is required", null);
         }
@@ -330,12 +354,12 @@ public class AdminController {
 
         Response<Patient> res;
         if (operation.equals("add")) {
-            res = adminService.addPatient(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.addPatient(username, firstName, lastName, cnic, email, phoneNumber,
                                          gender, password, isActive, dob, bloodGroup,
                                          address, city, emergencyName, emergencyPhone,
                                          heightCm, weightKg, allergies, diseases, medications);
         } else {
-            res = adminService.updatePatient(firstName, lastName, cnic, email, phoneNumber,
+            res = adminService.updatePatient(username, firstName, lastName, cnic, email, phoneNumber,
                                             gender, password, isActive, dob, bloodGroup,
                                             address, city, emergencyName, emergencyPhone,
                                             heightCm, weightKg, allergies, diseases, medications);
@@ -347,7 +371,6 @@ public class AdminController {
         }
     }
 
-    // Dashboard statistics methods
     public Response<List<Integer>> getUserCount() {
         Response<List<Integer>> res = adminService.getUserCount();
         if (res.success()) {
