@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+
+<AnchorPane prefHeight="680.0" prefWidth="480.0" xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pulsehms.admin.ui.addUserUI.AddPatientUI">
+
+    <Label text="Add Patient" layoutX="20.0" layoutY="20.0"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <ScrollPane layoutX="20.0" layoutY="55.0" prefWidth="440.0" prefHeight="550.0" fitToWidth="true">
+        <GridPane hgap="12.0" vgap="10.0" style="-fx-padding: 10 10 10 10;">
+            <Label text="First Name:"         style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="firstNameField"  promptText="e.g. Kamran" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Last Name:"          style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="lastNameField"   promptText="e.g. Ahmed"  prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="CNIC:"               style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="cnicField"       promptText="XXXXX-XXXXXXX-X" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Email:"              style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="emailField"      promptText="e.g. user@hospital.com" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Phone:"              style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="phoneField"      promptText="e.g. 0300-1234567" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Label text="Gender:"             style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <ComboBox fx:id="genderCombo"      promptText="Select gender" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+            <Label text="Password:"           style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <PasswordField fx:id="passwordField" promptText="Initial password" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+            <!-- Patient Specific -->
+            <Label text="Date of Birth:"      style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <DatePicker fx:id="dobPicker"      prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+            <Label text="Blood Group:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+            <ComboBox fx:id="bloodGroupCombo"  promptText="Blood group" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+            <Label text="Address:"            style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+            <TextField fx:id="addressField"    promptText="Street address" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+
+            <Label text="City:"               style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+            <TextField fx:id="cityField"       promptText="City" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+
+            <Label text="Emergency Contact:"  style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+            <TextField fx:id="emergencyNameField"  promptText="Contact person" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+
+            <Label text="Emergency Phone:"    style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+            <TextField fx:id="emergencyPhoneField" promptText="e.g. 0300-7654321" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
+
+            <Label text="Height (cm):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+            <TextField fx:id="heightField"     promptText="cm" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="13"/>
+
+            <Label text="Weight (kg):"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+            <TextField fx:id="weightField"     promptText="kg" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="14"/>
+
+            <Label text="Allergies:"          style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
+            <TextArea fx:id="allergiesField"   promptText="List known allergies" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="15"/>
+
+            <Label text="Diseases:"           style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="16"/>
+            <TextArea fx:id="diseasesField"    promptText="Chronic / existing conditions" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="16"/>
+
+            <Label text="Medications:"        style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="17"/>
+            <TextArea fx:id="medicationsField" promptText="Current medications" prefWidth="220.0" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="17"/>
+        </GridPane>
+    </ScrollPane>
+
+    <Button fx:id="saveButton"   layoutX="255.0" layoutY="620.0" prefWidth="105.0" prefHeight="30.0"
+            text="Add Patient"   onAction="#onSaveClick" mnemonicParsing="false"/>
+    <Button fx:id="cancelButton" layoutX="370.0" layoutY="620.0" prefWidth="80.0"  prefHeight="30.0"
+            text="Cancel"        onAction="#onCancelClick" mnemonicParsing="false"/>
+    <Label  fx:id="statusLabel"  layoutX="20.0"  layoutY="625.0"/>
+
+</AnchorPane>

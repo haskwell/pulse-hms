@@ -43,7 +43,6 @@ public class AdminManageUsersUI {
 
     @FXML private Button searchButton;
     @FXML private Button clearSearchButton;
-    @FXML private Button addUserButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
     @FXML private Label titleLabel;
@@ -63,6 +62,10 @@ public class AdminManageUsersUI {
     @FXML private TableColumn<User, String>  accountStatusColumn;
     @FXML private TableColumn<User, String>  uniqueUsernameColumn;
     @FXML private TableColumn<User, String> dateCreatedColumn;
+    @FXML private Button addDoctorButton;
+    @FXML private Button addNurseButton;
+    @FXML private Button addStaffButton;
+    @FXML private Button addPatientButton;
 
     private final AdminController adminController = new AdminController();
     private int selectedUserId = -1;
@@ -112,6 +115,7 @@ public class AdminManageUsersUI {
                 setGraphic(empty ? null : btn);
             }
         });
+
         usersTable.getColumns().add(editColumn);
 
         usersTable.getSelectionModel().selectedItemProperty()
@@ -209,9 +213,6 @@ public class AdminManageUsersUI {
         clearStatus();
     }
 
-    @FXML void onAddUserClick(ActionEvent event) {
-        showUserDialog(null);
-    }
 
     @FXML void onRefreshClick(ActionEvent event) {
         loadTable();
@@ -225,6 +226,25 @@ public class AdminManageUsersUI {
     @FXML void onLogoutClick(ActionEvent event) {
         Session.setCurrentUser(null);
         SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
+    }
+    @FXML void onAddDoctorClick(ActionEvent event) {
+        SceneNavigator.showDialog(SceneNavigator.ADMIN_ADD_DOCTOR, event);
+        loadTable();
+    }
+
+    @FXML void onAddNurseClick(ActionEvent event) {
+        SceneNavigator.showDialog(SceneNavigator.ADMIN_ADD_NURSE, event);
+        loadTable();
+    }
+
+    @FXML void onAddStaffClick(ActionEvent event) {
+        SceneNavigator.showDialog(SceneNavigator.ADMIN_ADD_STAFF, event);
+        loadTable();
+    }
+
+    @FXML void onAddPatientClick(ActionEvent event) {
+        SceneNavigator.showDialog(SceneNavigator.ADMIN_ADD_PATIENT, event);
+        loadTable();
     }
 
     private void showUserDialog(User userToEdit) {
