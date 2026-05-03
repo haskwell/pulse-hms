@@ -3,7 +3,10 @@ package com.pulsehms.patient.service;
 import com.pulsehms.patient.repository.PatientRepository;
 import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.util.Response;
-
+import com.pulsehms.shared.model.Appointment;
+import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.DoctorSlot;
+import javafx.collections.ObservableList;
 import java.time.LocalDate;
 
 public class PatientService {
@@ -61,5 +64,23 @@ public class PatientService {
             return new Response<>(false, repoResponse.message(), null);
 
         return new Response<>(true, "Patient registered successfully.", repoResponse.data());
+    }
+    public Response<ObservableList<Doctor>> searchDoctors(String speciality, String name) {
+        return patientRepository.searchDoctors(speciality, name);
+    }
+    public Response<ObservableList<String>> getSpecialities() {
+        return patientRepository.getSpecialities();
+    }
+    public Response<ObservableList<DoctorSlot>> getAvailableSlots(int doctorID, String date) {
+        return patientRepository.getAvailableSlots(doctorID, date);
+    }
+    public Response<Void> bookAppointment(int doctorID, int slotID) {
+        return patientRepository.bookAppointment(doctorID, slotID);
+    }
+    public Response<Void> cancelAppointment(int appointmentID) {
+        return patientRepository.cancelAppointment(appointmentID);
+    }
+    public Response<ObservableList<Appointment>> getMyAppointments() {
+        return patientRepository.getMyAppointments();
     }
 }

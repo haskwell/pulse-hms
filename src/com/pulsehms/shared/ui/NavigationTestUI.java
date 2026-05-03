@@ -1,5 +1,6 @@
 package com.pulsehms.shared.ui;
-
+import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.util.Session;
 import com.pulsehms.shared.util.SceneNavigator;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -67,6 +68,12 @@ public class NavigationTestUI {
         if (selectedDisplayName != null) {
             String fxmlPath = pageMap.get(selectedDisplayName);
             System.out.println("Navigating to: " + fxmlPath);
+            Patient mockPatient = new Patient();
+            mockPatient.setUserID(8);
+            mockPatient.setFirstName("Test");
+            mockPatient.setLastName("Patient");
+            mockPatient.setRole("Patient");
+            Session.setCurrentUser(mockPatient);
             SceneNavigator.switchTo(fxmlPath, event);
         }
     }
