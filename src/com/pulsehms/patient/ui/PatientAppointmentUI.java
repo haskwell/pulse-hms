@@ -1,5 +1,7 @@
 package com.pulsehms.patient.ui;
 
+import com.pulsehms.shared.util.SceneNavigator;
+import javafx.collections.FXCollections;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -9,16 +11,17 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.patient.controller.PatientController;
 import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.DoctorSlot;
 import com.pulsehms.shared.util.Response;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 
+import java.util.List;
 
 public class PatientAppointmentUI {
 
@@ -80,27 +83,31 @@ public class PatientAppointmentUI {
     }
     @FXML
     void initialize() {
-        docIdColumn.setCellValueFactory(new PropertyValueFactory<>("doctorID"));
-        docNameColumn.setCellValueFactory(new PropertyValueFactory<>("firstName"));
-        docSpecialityColumn.setCellValueFactory(new PropertyValueFactory<>("specialization"));
-        docQualificationColumn.setCellValueFactory(new PropertyValueFactory<>("qualification"));
-        docFeeColumn.setCellValueFactory(new PropertyValueFactory<>("consultationFee"));
-        docRatingColumn.setCellValueFactory(new PropertyValueFactory<>("rating"));
-        docAboutColumn.setCellValueFactory(new PropertyValueFactory<>("aboutMe"));
+        // Doctors table - using SimpleStringProperty style like AdminManageUsersUI
+        docIdColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getDoctorID()).asObject());
+        docNameColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFullName()));
+        docSpecialityColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSpecialization()));
+        docQualificationColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getQualification()));
+        docFeeColumn.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getConsultationFee()).asObject());
+        docRatingColumn.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getRating()).asObject());
+        docAboutColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getAboutMe()));
 
-        slotIdColumn.setCellValueFactory(new PropertyValueFactory<>("slotID"));
-        slotStartColumn.setCellValueFactory(new PropertyValueFactory<>("startTime"));
-        slotEndColumn.setCellValueFactory(new PropertyValueFactory<>("endTime"));
-        slotDateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        // Slots table - using SimpleStringProperty style with proper time/date conversion
+        slotIdColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getSlotID()).asObject());
+        slotStartColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStartTime() != null ? data.getValue().getStartTime().toString() : ""));
+        slotEndColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEndTime() != null ? data.getValue().getEndTime().toString() : ""));
+        slotDateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate() != null ? data.getValue().getDate().toString() : ""));
 
-        apptIdColumn.setCellValueFactory(new PropertyValueFactory<>("appointmentID"));
-        apptDoctorColumn.setCellValueFactory(new PropertyValueFactory<>("doctorName"));
-        apptSpecialityColumn.setCellValueFactory(new PropertyValueFactory<>("speciality"));
-        apptDateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
-        apptTimeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
-        apptStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        Response<ObservableList<String>> specialities = patientController.getSpecialities();
-        if (specialities.success()) specialityCombo.setItems(specialities.data());
+        // Appointments table - using SimpleStringProperty style
+        apptIdColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getAppointmentID()).asObject());
+        apptDoctorColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDoctorName()));
+        apptSpecialityColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSpeciality()));
+        apptDateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
+        apptTimeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTime()));
+        apptStatusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
+        
+        Response<List<String>> specialities = patientController.getSpecialities();
+        if (specialities.success()) specialityCombo.setItems(FXCollections.observableArrayList(specialities.data()));
         onSearchDoctorsClick(null);
     }
     @FXML
@@ -111,9 +118,9 @@ public class PatientAppointmentUI {
     void onSearchDoctorsClick(ActionEvent event) {
         String speciality = specialityCombo.getValue();
         String name = doctorSearchField.getText().trim();
-        Response<ObservableList<Doctor>> res = patientController.searchDoctors(speciality, name);
+        Response<List<Doctor>> res = patientController.searchDoctors(speciality, name);
         if (res.success()) {
-            availableDoctorsTable.setItems(res.data());
+            availableDoctorsTable.setItems(FXCollections.observableArrayList(res.data()));
         } else {
             statusLabel.setText(res.message());
         }
@@ -123,7 +130,7 @@ public class PatientAppointmentUI {
     void onClearDoctorSearchClick(ActionEvent event) {
         specialityCombo.setValue(null);
         doctorSearchField.clear();
-        availableDoctorsTable.setItems(FXCollections.emptyObservableList());
+        availableDoctorsTable.setItems(FXCollections.observableArrayList());
     }
 
     @FXML
@@ -132,11 +139,11 @@ public class PatientAppointmentUI {
         if (selectedDoctor == null) { statusLabel.setText("Please select a doctor first."); return; }
         String date = appointmentDatePicker.getValue() != null ? appointmentDatePicker.getValue().toString() : null;
 
-        Response<ObservableList<DoctorSlot>> res = patientController.getAvailableSlots(selectedDoctor.getDoctorID(), date);
+        Response<List<DoctorSlot>> res = patientController.getAvailableSlots(selectedDoctor.getDoctorID(), date);
 
         if (res.success()) {
 
-            slotsTable.setItems(res.data());
+            slotsTable.setItems(FXCollections.observableArrayList(res.data()));
         } else {
             statusLabel.setText(res.message());
         }
@@ -176,9 +183,9 @@ public class PatientAppointmentUI {
 
     @FXML
     void onRefreshClick(ActionEvent event) {
-        Response<ObservableList<Appointment>> res = patientController.getMyAppointments();
+        Response<List<Appointment>> res = patientController.getMyAppointments();
         if (res.success()) {
-            myAppointmentsTable.setItems(res.data());
+            myAppointmentsTable.setItems(FXCollections.observableArrayList(res.data()));
         } else {
             statusLabel.setText(res.message());
         }

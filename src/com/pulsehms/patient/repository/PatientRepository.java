@@ -1,18 +1,18 @@
 package com.pulsehms.patient.repository;
 
 import com.pulsehms.shared.model.Patient;
-import com.pulsehms.shared.util.DBConnection;
-import com.pulsehms.shared.util.Response;
-import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.DoctorSlot;
 import com.pulsehms.shared.util.Session;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import java.time.LocalDate;
-import java.time.LocalTime;
+import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.DBConnection;
 
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PatientRepository {
 
@@ -102,8 +102,8 @@ public class PatientRepository {
         }
     }
 
-    public Response<ObservableList<Doctor>> searchDoctors(String speciality, String name) {
-        ObservableList<Doctor> doctors = FXCollections.observableArrayList();
+    public Response<List<Doctor>> searchDoctors(String speciality, String name) {
+        List<Doctor> doctors = new ArrayList<>();
         StringBuilder query = new StringBuilder("""
         SELECT D.DOCTOR_ID, D.SPECIALIZATION, D.ABOUT_ME, D.QUALIFICATION, D.RATING, D.CONSULTATION_FEE,
                U.USER_ID, U.FIRST_NAME, U.LAST_NAME
@@ -142,8 +142,8 @@ public class PatientRepository {
         }
     }
 
-    public Response<ObservableList<DoctorSlot>> getAvailableSlots(int doctorID, String date) {
-        ObservableList<DoctorSlot> slots = FXCollections.observableArrayList();
+    public Response<List<DoctorSlot>> getAvailableSlots(int doctorID, String date) {
+        List<DoctorSlot> slots = new ArrayList<>();
         StringBuilder query = new StringBuilder("""
         SELECT SLOT_ID, DOCTOR_ID, START_TIME, END_TIME, DATE
         FROM DOCTOR_SLOTS
@@ -238,13 +238,15 @@ public class PatientRepository {
         }
     }
 
-    public Response<ObservableList<String>> getSpecialities() {
-        ObservableList<String> specialities = FXCollections.observableArrayList();
+    public Response<List<String>> getSpecialities() {
+        List<String> specialities = new ArrayList<>();
         String query = "SELECT DISTINCT SPECIALIZATION FROM DOCTOR ORDER BY SPECIALIZATION";
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
-            while (rs.next()) specialities.add(rs.getString("SPECIALIZATION"));
+            while (rs.next()) {
+                specialities.add(rs.getString("SPECIALIZATION"));
+            }
             return new Response<>(true, "Specialities fetched.", specialities);
         } catch (Exception e) {
             e.printStackTrace();
@@ -252,37 +254,37 @@ public class PatientRepository {
         }
     }
 
-    public Response<ObservableList<Appointment>> getMyAppointments() {
+    public Response<List<Appointment>> getMyAppointments() {
         int userID = Session.getCurrentUser().getUserID();
-        ObservableList<Appointment> appointments = FXCollections.observableArrayList();
+        List<Appointment> appointments = new ArrayList<>();
         String query = """
         SELECT A.APPOINTMENT_ID, A.SLOT_ID, A.DOCTOR_ID, A.STATUS,
                CONCAT(U.FIRST_NAME, ' ', U.LAST_NAME) AS DOCTOR_NAME,
-               D.SPECIALIZATION,
-               S.DATE, S.START_TIME
+               D.SPECIALIZATION AS SPECIALITY,
+               DATE_FORMAT(DS.DATE, '%Y-%m-%d') AS DATE,
+               DATE_FORMAT(DS.START_TIME, '%H:%i:%s') AS TIME
         FROM APPOINTMENT A
-        JOIN DOCTOR_SLOTS S ON A.SLOT_ID = S.SLOT_ID
-        JOIN DOCTOR D ON A.DOCTOR_ID = D.DOCTOR_ID
-        JOIN USERS U ON D.USER_ID = U.USER_ID
-        JOIN PATIENT P ON A.PATIENT_ID = P.PATIENT_ID
-        WHERE P.USER_ID = ?
-        ORDER BY S.DATE DESC, S.START_TIME DESC
+        JOIN USERS U ON A.DOCTOR_ID = U.USER_ID
+        JOIN DOCTOR D ON A.DOCTOR_ID = D.USER_ID
+        JOIN DOCTOR_SLOTS DS ON A.SLOT_ID = DS.SLOT_ID
+        WHERE A.PATIENT_ID = (SELECT PATIENT_ID FROM PATIENT WHERE USER_ID = ?)
+        ORDER BY A.APPOINTMENT_ID DESC
         """;
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, userID);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                Appointment a = new Appointment();
-                a.setAppointmentID(rs.getInt("APPOINTMENT_ID"));
-                a.setSlotID(rs.getInt("SLOT_ID"));
-                a.setDoctorID(rs.getInt("DOCTOR_ID"));
-                a.setStatus(rs.getString("STATUS"));
-                a.setDoctorName(rs.getString("DOCTOR_NAME"));
-                a.setSpeciality(rs.getString("SPECIALIZATION"));
-                a.setDate(rs.getDate("DATE").toString());
-                a.setTime(rs.getTime("START_TIME").toString());
-                appointments.add(a);
+                Appointment appointment = new Appointment();
+                appointment.setAppointmentID(rs.getInt("APPOINTMENT_ID"));
+                appointment.setSlotID(rs.getInt("SLOT_ID"));
+                appointment.setDoctorID(rs.getInt("DOCTOR_ID"));
+                appointment.setStatus(rs.getString("STATUS"));
+                appointment.setDoctorName(rs.getString("DOCTOR_NAME"));
+                appointment.setSpeciality(rs.getString("SPECIALITY"));
+                appointment.setDate(rs.getString("DATE"));
+                appointment.setTime(rs.getString("TIME"));
+                appointments.add(appointment);
             }
             return new Response<>(true, "Appointments fetched.", appointments);
         } catch (Exception e) {

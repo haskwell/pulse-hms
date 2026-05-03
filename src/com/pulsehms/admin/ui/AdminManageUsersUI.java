@@ -385,6 +385,7 @@ public class AdminManageUsersUI {
             controller.initializeData(doctor);
         });
 
+        // Refresh after edit to get updated data
         getAllDoctors();
         statusLabel.setText("Doctor record loaded for editing.");
     }
@@ -395,6 +396,7 @@ public class AdminManageUsersUI {
             controller.initializeData(nurse);
         });
 
+        // Refresh after edit to get updated data
         getAllNurses();
         statusLabel.setText("Nurse record loaded for editing.");
     }
@@ -405,6 +407,7 @@ public class AdminManageUsersUI {
             controller.initializeData(staff);
         });
 
+        // Refresh after edit to get updated data
         getAllStaff();
         statusLabel.setText("Staff record loaded for editing.");
     }
@@ -415,6 +418,7 @@ public class AdminManageUsersUI {
             controller.initializeData(patient);
         });
 
+        // Refresh after edit to get updated data
         getAllPatients();
         statusLabel.setText("Patient record loaded for editing.");
     }

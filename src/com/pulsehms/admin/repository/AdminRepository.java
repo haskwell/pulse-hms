@@ -292,7 +292,7 @@ public class AdminRepository {
         try {
             PreparedStatement stmt = conn.prepareStatement(sql);
             String searchPattern = "%" + query + "%";
-            for (int i = 1; i <= 14; i++) {
+            for (int i = 1; i <= 13; i++) {
                 stmt.setString(i, searchPattern);
             }
             ResultSet rs = stmt.executeQuery();

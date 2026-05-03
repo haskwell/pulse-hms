@@ -1,10 +1,7 @@
 package com.pulsehms.admin.controller;
 
 import com.pulsehms.admin.service.AdminService;
-import com.pulsehms.shared.model.Doctor;
-import com.pulsehms.shared.model.Nurse;
-import com.pulsehms.shared.model.Staff;
-import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 
 import java.time.LocalDate;
