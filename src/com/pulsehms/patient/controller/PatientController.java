@@ -2,6 +2,10 @@ package com.pulsehms.patient.controller;
 
 import com.pulsehms.patient.service.PatientService;
 import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.model.Appointment;
+import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.DoctorSlot;
+import javafx.collections.ObservableList;
 
 public class PatientController {
 
@@ -119,5 +123,27 @@ public class PatientController {
             return new Response<>(false, serviceResponse.message(), null);
 
         return new Response<>(true, "Patient registered successfully.", null);
+    }
+    public Response<ObservableList<Doctor>> searchDoctors(String speciality, String name) {
+        return patientService.searchDoctors(speciality, name);
+    }
+
+    public Response<ObservableList<DoctorSlot>> getAvailableSlots(int doctorID, String date) {
+        return patientService.getAvailableSlots(doctorID, date);
+    }
+    public Response<ObservableList<String>> getSpecialities() {
+        return patientService.getSpecialities();
+    }
+
+    public Response<Void> bookAppointment(int doctorID, int slotID) {
+        return patientService.bookAppointment(doctorID, slotID);
+    }
+
+    public Response<Void> cancelAppointment(int appointmentID) {
+        return patientService.cancelAppointment(appointmentID);
+    }
+
+    public Response<ObservableList<Appointment>> getMyAppointments() {
+        return patientService.getMyAppointments();
     }
 }
