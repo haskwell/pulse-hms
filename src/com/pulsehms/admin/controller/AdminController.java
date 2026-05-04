@@ -292,7 +292,7 @@ public class AdminController {
             return new Response<>(false, res.message(), null);
         }
     }
-    public Response<Patient> addPatient(String operation, String username, String firstName, String lastName, String cnic, String email,
+    public Response<Void> addPatient(String operation, String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, LocalDate dob, String bloodGroup,
                                        String address, String city, String emergencyName,
@@ -362,7 +362,7 @@ public class AdminController {
             return new Response<>(false, "Height and weight must be valid numbers", null);
         }
 
-        Response<Patient> res;
+        Response<Void> res;
         if (operation.equals("add")) {
             res = adminService.addPatient(username, firstName, lastName, cnic, email, phoneNumber,
                                          gender, password, isActive, dob, bloodGroup,

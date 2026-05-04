@@ -294,3 +294,4 @@ select * from USERS where USER_ID = 27;
 
 
 
+select * from MEDICAL_RECORD;

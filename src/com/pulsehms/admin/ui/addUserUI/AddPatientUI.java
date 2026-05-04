@@ -83,7 +83,7 @@ public class AddPatientUI {
             String operation = saveButton.getText().equals("Update") ? "update" : "add";
             
             // Call controller method
-            Response<Patient> response = adminController.addPatient(
+            Response<Void> response = adminController.addPatient(
                 operation, username, firstName, lastName, cnic, email, phoneNumber, gender, password,
                 isActive, dob, bloodGroup, address, city, emergencyName,
                 emergencyPhone, heightCm, weightKg, allergies, diseases, medications

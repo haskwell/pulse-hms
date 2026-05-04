@@ -1,6 +1,7 @@
 package com.pulsehms.admin.service;
 
 import com.pulsehms.admin.repository.AdminRepository;
+import com.pulsehms.patient.repository.PatientRepository;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -11,6 +12,7 @@ import java.util.List;
 public class AdminService {
 
     private final AdminRepository adminRepository = new AdminRepository();
+    private final PatientRepository patientRepository = new PatientRepository();
 
     public Response<Void> approveRequest(int requestID, int doctorID) {
         int adminID = Session.getCurrentUser().getUserID();
@@ -233,7 +235,7 @@ public class AdminService {
         }
     }
 
-    public Response<Patient> addPatient(String username, String firstName, String lastName, String cnic, String email,
+    public Response<Void> addPatient(String username, String firstName, String lastName, String cnic, String email,
                                        String phoneNumber, String gender, String password,
                                        boolean isActive, LocalDate dob, String bloodGroup,
                                        String address, String city, String emergencyName,
@@ -272,7 +274,7 @@ public class AdminService {
             patient.setDiseases(diseases != null ? diseases : "");
             patient.setMedications(medications != null ? medications : "");
 
-            Response<Patient> res = adminRepository.addPatient(patient);
+            Response<Void> res = patientRepository.addPatient(patient);
             if (res.success()) {
                 return res;
             } else {
@@ -374,7 +376,7 @@ public class AdminService {
         }
     }
 
-    public Response<Patient> updatePatient(String username, String firstName, String lastName, String cnic, String email,
+    public Response<Void> updatePatient(String username, String firstName, String lastName, String cnic, String email,
                                           String phoneNumber, String gender, String password,
                                           boolean isActive, LocalDate dob, String bloodGroup,
                                           String address, String city, String emergencyName,
@@ -404,7 +406,7 @@ public class AdminService {
             patient.setDiseases(diseases != null ? diseases : "");
             patient.setMedications(medications != null ? medications : "");
 
-            Response<Patient> res = adminRepository.updatePatient(patient);
+            Response<Void> res = adminRepository.updatePatient(patient);
             if (res.success()) {
                 return res;
             } else {

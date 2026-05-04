@@ -21,6 +21,7 @@ public class AuthUI {
     @FXML private TextField usernameInput;
     @FXML private TextField passwordInput;
     @FXML private Button loginButton;
+    @FXML private Button registerButton;
     @FXML private Label messageLabel;
 
     @FXML
@@ -53,5 +54,10 @@ public class AuthUI {
     @FXML
     void onClickBackButton(ActionEvent event) {
         SceneNavigator.goBack(event);
+    }
+    
+    @FXML
+    void onRegisterButtonClick(ActionEvent event) {
+        SceneNavigator.switchTo(SceneNavigator.PATIENT_REGISTER, event);
     }
 }

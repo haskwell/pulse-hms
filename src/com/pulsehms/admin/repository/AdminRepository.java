@@ -553,92 +553,6 @@ public class AdminRepository {
         }
     }
 
-    public Response<Patient> addPatient(Patient patient) {
-        String userSql = "INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS, " +
-                        "PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE, IS_ACTIVE, CREATED_DATE) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
-
-        String patientSql = "INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY, " +
-                           "EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG, ALLERGIES, " +
-                           "DISEASES, MEDICATIONS) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-        try {
-            // Start transaction
-            conn.setAutoCommit(false);
-
-            // Insert into USERS table
-            PreparedStatement userStmt = conn.prepareStatement(userSql, PreparedStatement.RETURN_GENERATED_KEYS);
-            userStmt.setString(1, patient.getUsername());
-            userStmt.setString(2, patient.getFirstName());
-            userStmt.setString(3, patient.getLastName());
-            userStmt.setString(4, patient.getCnic());
-            userStmt.setString(5, patient.getEmail());
-            userStmt.setString(6, patient.getPhoneNumber());
-            userStmt.setString(7, patient.getPasswordHash());
-            userStmt.setString(8, patient.getGender());
-            userStmt.setString(9, patient.getRole());
-            userStmt.setBoolean(10, patient.isActive());
-
-            int userRowsAffected = userStmt.executeUpdate();
-            if (userRowsAffected == 0) {
-                conn.rollback();
-                return new Response<>(false, "Failed to insert user record", null);
-            }
-
-            // Get generated USER_ID
-            ResultSet generatedKeys = userStmt.getGeneratedKeys();
-            if (!generatedKeys.next()) {
-                conn.rollback();
-                return new Response<>(false, "Failed to get generated user ID", null);
-            }
-            int userId = generatedKeys.getInt(1);
-
-            // Insert into PATIENT table
-            PreparedStatement patientStmt = conn.prepareStatement(patientSql);
-            patientStmt.setInt(1, userId);
-            patientStmt.setDate(2, java.sql.Date.valueOf(patient.getDob()));
-            patientStmt.setString(3, patient.getBloodGroup());
-            patientStmt.setString(4, patient.getAddress());
-            patientStmt.setString(5, patient.getCity());
-            patientStmt.setString(6, patient.getEmergencyName());
-            patientStmt.setString(7, patient.getEmergencyPhone());
-            patientStmt.setDouble(8, patient.getHeightCm());
-            patientStmt.setDouble(9, patient.getWeightKg());
-            patientStmt.setString(10, patient.getAllergies());
-            patientStmt.setString(11, patient.getDiseases());
-            patientStmt.setString(12, patient.getMedications());
-
-            int patientRowsAffected = patientStmt.executeUpdate();
-            if (patientRowsAffected == 0) {
-                conn.rollback();
-                return new Response<>(false, "Failed to insert patient record", null);
-            }
-
-            // Set the generated IDs in the patient object
-            patient.setUserID(userId);
-            patient.setPatientID(userId); // Assuming PATIENT_ID is same as USER_ID for simplicity
-
-            // Commit transaction
-            conn.commit();
-
-            return new Response<>(true, "Patient added successfully", patient);
-
-        } catch (Exception e) {
-            try {
-                conn.rollback();
-            } catch (Exception rollbackEx) {
-                rollbackEx.printStackTrace();
-            }
-            return new Response<>(false, "Error adding patient: " + e.getMessage(), null);
-        } finally {
-            try {
-                conn.setAutoCommit(true);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
     public Response<Doctor> updateDoctor(Doctor doctor) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
@@ -832,7 +746,7 @@ public class AdminRepository {
         }
     }
 
-    public Response<Patient> updatePatient(Patient patient) {
+    public Response<Void> updatePatient(Patient patient) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
                        "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
@@ -888,7 +802,7 @@ public class AdminRepository {
             // Commit transaction
             conn.commit();
 
-            return new Response<>(true, "Patient updated successfully", patient);
+            return new Response<>(true, "Patient updated successfully", null);
 
         } catch (Exception e) {
             try {

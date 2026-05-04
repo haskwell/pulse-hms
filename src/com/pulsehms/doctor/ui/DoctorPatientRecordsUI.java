@@ -1,64 +1,211 @@
 package com.pulsehms.doctor.ui;
 
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import com.pulsehms.doctor.controller.DoctorController;
+import com.pulsehms.shared.model.Appointment;
+import com.pulsehms.shared.model.MedicalRecord;
+import com.pulsehms.shared.model.MedicalRecordDetail;
+import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.SceneNavigator;
+import com.pulsehms.shared.util.Session;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import com.pulsehms.shared.util.SceneNavigator;
+import javafx.scene.control.*;
+
+import java.util.List;
 
 public class DoctorPatientRecordsUI {
 
     @FXML private Button searchPatientButton;
     @FXML private Button clearSearchButton;
     @FXML private Button addRecordButton;
-    @FXML private Button viewDetailsButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
+
     @FXML private TextField searchPatientField;
-    @FXML private TableView patientsTable;
-    @FXML private TableColumn patientIdColumn;
-    @FXML private TableColumn patientNameColumn;
-    @FXML private TableColumn patientCnicColumn;
-    @FXML private TableColumn patientAgeColumn;
-    @FXML private TableColumn patientGenderColumn;
-    @FXML private TableColumn patientPhoneColumn;
-    @FXML private TableColumn patientStatusColumn;
+
+    // Patients table
+    @FXML private TableView<Patient> patientsTable;
+    @FXML private TableColumn<Patient, Integer> patientIdColumn;
+    @FXML private TableColumn<Patient, String>  patientNameColumn;
+    @FXML private TableColumn<Patient, Integer> patientAgeColumn;
+    @FXML private TableColumn<Patient, String>  patientGenderColumn;
+    @FXML private TableColumn<Patient, String>  patientPhoneColumn;
+
+    // Selected patient info
     @FXML private Label selectedPatientNameLabel;
     @FXML private Label selectedPatientIdLabel;
-    @FXML private Label selectedPatientStatusLabel;
-    @FXML private TableView recordsTable;
-    @FXML private TableColumn recordIdColumn;
-    @FXML private TableColumn recordTypeColumn;
-    @FXML private TableColumn recordNotesColumn;
-    @FXML private TableColumn recordCreatedAtColumn;
-    @FXML private TableColumn recordCreatedByColumn;
-    @FXML private ComboBox recordTypeCombo;
+
+    // Appointments table
+    @FXML private TableView<Appointment> appointmentsTable;
+    @FXML private TableColumn<Appointment, Integer> appointmentIdColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentDateColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentSlotColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentTypeColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentStatusColumn;
+
+    // Medical Record Details table — typed to MedicalRecordDetail
+    @FXML private TableView<MedicalRecordDetail> recordsTable;
+    @FXML private TableColumn<MedicalRecordDetail, Integer> recordDetailIdColumn;
+    @FXML private TableColumn<MedicalRecordDetail, String>  recordTypeColumn;
+    @FXML private TableColumn<MedicalRecordDetail, String>  recordContentColumn;
+
+    // Add new record entry
+    @FXML private ComboBox<String> recordTypeCombo;
     @FXML private TextArea notesArea;
+
     @FXML private Label statusLabel;
+
+    private Patient selectedPatient;
+
+    private final DoctorController doctorController = new DoctorController();
+
+    @FXML
+    public void initialize() {
+
+        // Wire patient table columns
+        patientIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getPatientID()).asObject());
+        patientNameColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getFirstName() + " " + data.getValue().getLastName()));
+        patientAgeColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(
+                        java.time.Period.between(data.getValue().getDob(), java.time.LocalDate.now()).getYears()
+                ).asObject());
+        patientGenderColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getGender()));
+        patientPhoneColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getPhoneNumber()));
+
+        // Wire appointment table columns
+        appointmentIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getAppointmentID()).asObject());
+        appointmentDateColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getDate()));
+        appointmentSlotColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getTime()));
+        appointmentTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getType()));
+        appointmentStatusColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getStatus()));
+
+        appointmentSlotColumn.setSortType(TableColumn.SortType.ASCENDING);
+        appointmentsTable.getSortOrder().add(appointmentSlotColumn);
+
+        // Wire medical record details columns
+        recordDetailIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getRecordDetailId()).asObject());
+        recordTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getType().name()));
+        recordContentColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getContent()));
+
+        // On patient row selection — update labels, load appointments, clear old records
+        patientsTable.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> {
+                    selectedPatient = newVal;
+                    if (newVal != null) {
+                        selectedPatientNameLabel.setText(newVal.getFirstName() + " " + newVal.getLastName());
+                        selectedPatientIdLabel.setText(String.valueOf(newVal.getPatientID()));
+                        loadAppointmentsForPatient(newVal.getPatientID());
+                        loadMedicalRecords(newVal.getPatientID());
+                    }
+                }
+        );
+
+        recordTypeCombo.setItems(FXCollections.observableArrayList(
+                "Consultation", "Lab", "Radiology", "Discharge", "Other"
+        ));
+
+        loadAllPatients();
+    }
+
+    private void loadAllPatients() {
+        Response<List<Patient>> res = doctorController.getPatients();
+        if (res.success()) {
+            patientsTable.setItems(FXCollections.observableArrayList(res.data()));
+        } else {
+            statusLabel.setText(res.message());
+        }
+    }
+
+    // Fetches the single MedicalRecord and populates the details table from its details list
+    private void loadMedicalRecords(int patientID) {
+        recordsTable.getItems().clear();
+        Response<MedicalRecord> res = doctorController.getMedicalRecord(patientID);
+        if (res.success() && res.data().getDetails() != null) {
+            recordsTable.setItems(FXCollections.observableArrayList(res.data().getDetails()));
+        } else {
+            statusLabel.setText(res.success() ? "No record entries yet." : res.message());
+        }
+    }
+
+    private void loadAppointmentsForPatient(int patientId) {
+        Response<List<Appointment>> res = doctorController.getAppointmentsForPatient(patientId);
+        if (res.success()) {
+            appointmentsTable.setItems(FXCollections.observableArrayList(res.data()));
+            appointmentsTable.sort();
+        } else {
+            statusLabel.setText(res.message());
+        }
+    }
 
     @FXML
     void onSearchPatientClick(ActionEvent event) {
-        System.out.println("searchPatientButton has been pressed");
+        String query = searchPatientField.getText().trim();
+        if (query.isEmpty()) return;
+
+        List<Patient> filtered = patientsTable.getItems().filtered(p ->
+                (p.getFirstName() + " " + p.getLastName()).toLowerCase().contains(query.toLowerCase()) ||
+                        String.valueOf(p.getPatientID()).contains(query)
+        );
+
+        patientsTable.setItems(FXCollections.observableArrayList(filtered));
+        statusLabel.setText("Found " + filtered.size() + " patient(s) matching '" + query + "'");
     }
 
     @FXML
     void onClearSearchClick(ActionEvent event) {
-        System.out.println("clearSearchButton has been pressed");
+        searchPatientField.clear();
+        appointmentsTable.getItems().clear();
+        recordsTable.getItems().clear();
+        selectedPatientNameLabel.setText("-");
+        selectedPatientIdLabel.setText("-");
+        selectedPatient = null;
+        loadAllPatients();
+        statusLabel.setText("");
     }
 
     @FXML
     void onAddRecordClick(ActionEvent event) {
-        System.out.println("addRecordButton has been pressed");
-    }
+        if (selectedPatient == null) {
+            statusLabel.setText("Please select a patient first.");
+            return;
+        }
+        String type = recordTypeCombo.getValue();
+        String content = notesArea.getText().trim();
 
-    @FXML
-    void onViewRecordDetailsClick(ActionEvent event) {
-        System.out.println("viewDetailsButton has been pressed");
+        if (type == null || type.isEmpty()) {
+            statusLabel.setText("Please select a record type.");
+            return;
+        }
+        if (content.isEmpty()) {
+            statusLabel.setText("Content cannot be empty.");
+            return;
+        }
+
+        Response<Void> res = doctorController.addMedicalRecord(selectedPatient.getPatientID(), type, content);
+        if (res.success()) {
+            statusLabel.setText("Record added successfully.");
+            notesArea.clear();
+            recordTypeCombo.setValue(null);
+            loadMedicalRecords(selectedPatient.getPatientID()); // refresh table
+        } else {
+            statusLabel.setText("Failed to add record: " + res.message());
+        }
     }
 
     @FXML
@@ -68,6 +215,7 @@ public class DoctorPatientRecordsUI {
 
     @FXML
     void onLogoutClick(ActionEvent event) {
-        System.out.println("logoutButton has been pressed");
+        Session.logout();
+        SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
     }
 }
