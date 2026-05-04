@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 public class PrescriptionWindowUI {
 
-    @FXML private Button backButton;
     @FXML private Button logoutButton;
     @FXML private Button searchMedicineButton;
     @FXML private Button clearSearchButton;
@@ -270,11 +269,6 @@ public class PrescriptionWindowUI {
         medicinesTable.getSelectionModel().clearSelection();
         dosageCombo.setValue(null);
         frequencyCombo.setValue(null);
-    }
-
-    @FXML
-    void onClickBackButton(ActionEvent event) {
-        SceneNavigator.goBack(event);
     }
 
     @FXML

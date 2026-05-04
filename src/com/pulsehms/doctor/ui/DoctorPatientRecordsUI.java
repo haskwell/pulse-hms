@@ -216,8 +216,10 @@ public class DoctorPatientRecordsUI {
             statusLabel.setText("Please select an appointment first.");
             return;
         }
-        // TODO: Open prescription window
-        statusLabel.setText("Opening prescription window for appointment " + selectedAppointment.getAppointmentID());
+        SceneNavigator.showDialog(SceneNavigator.DOCTOR_PRESCRIPTION_WINDOW, event, loader -> {
+            PrescriptionWindowUI controller = loader.getController();
+            controller.setAppointment(selectedAppointment);
+        });
     }
 
     @FXML
