@@ -145,11 +145,25 @@ public class PatientController {
         return patientService.bookAppointment(doctorID, slotID);
     }
 
+    public Response<Void> bookAppointment(int doctorID, int slotID, int patientID, int bookedByUserID) {
+        return patientService.bookAppointment(doctorID, slotID, patientID, bookedByUserID);
+    }
+
     public Response<Void> cancelAppointment(int appointmentID) {
         return patientService.cancelAppointment(appointmentID);
     }
 
     public Response<List<Appointment>> getMyAppointments() {
         return patientService.getMyAppointments();
+    }
+
+    public Response<Patient> findPatientByCNIC(String cnic) {
+        if (cnic == null || cnic.trim().isEmpty()) {
+            return new Response<>(false, "CNIC is required.", null);
+        }
+        if (!cnic.trim().matches("^[0-9]{5}-[0-9]{7}-[0-9]{1}$")) {
+            return new Response<>(false, "CNIC must be in format XXXXX-XXXXXXX-X.", null);
+        }
+        return patientService.findPatientByCNIC(cnic);
     }
 }

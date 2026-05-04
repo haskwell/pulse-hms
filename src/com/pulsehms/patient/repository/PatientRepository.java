@@ -221,6 +221,37 @@ public class PatientRepository {
         }
     }
 
+    public Response<Void> bookAppointment(int doctorID, int slotID, int patientID, int bookedByUserID) {
+        String insertAppointment = """
+        INSERT INTO APPOINTMENT (SLOT_ID, DOCTOR_ID, PATIENT_ID, BOOKED_BY)
+        VALUES (?, ?, ?, ?)
+        """;
+        String markSlotBooked = "UPDATE DOCTOR_SLOTS SET IS_BOOKED = 1 WHERE SLOT_ID = ?";
+        try {
+            conn.setAutoCommit(false);
+
+            PreparedStatement apptStmt = conn.prepareStatement(insertAppointment);
+            apptStmt.setInt(1, slotID);
+            apptStmt.setInt(2, doctorID);
+            apptStmt.setInt(3, patientID);
+            apptStmt.setInt(4, bookedByUserID);
+            apptStmt.executeUpdate();
+
+            PreparedStatement slotStmt = conn.prepareStatement(markSlotBooked);
+            slotStmt.setInt(1, slotID);
+            slotStmt.executeUpdate();
+
+            conn.commit();
+            return new Response<>(true, "Appointment booked successfully.", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            try { conn.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
+            return new Response<>(false, e.getMessage(), null);
+        } finally {
+            try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
+        }
+    }
+
     public Response<Void> cancelAppointment(int appointmentID) {
         String updateAppointment = "UPDATE APPOINTMENT SET STATUS = 'Cancelled' WHERE APPOINTMENT_ID = ?";
         String freeSlot = """
@@ -258,6 +289,53 @@ public class PatientRepository {
                 specialities.add(rs.getString("SPECIALIZATION"));
             }
             return new Response<>(true, "Specialities fetched.", specialities);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, e.getMessage(), null);
+        }
+    }
+
+    public Response<Patient> findPatientByCNIC(String cnic) {
+        String query = """
+            SELECT P.PATIENT_ID, P.USER_ID, P.DOB, P.BLOOD_GROUP, P.ADDRESS, P.CITY,
+                   P.EMERGENCY_NAME, P.EMERGENCY_PHONE, P.HEIGHT_CM, P.WEIGHT_KG,
+                   P.ALLERGIES, P.DISEASES, P.MEDICATIONS,
+                   U.USERNAME, U.FIRST_NAME, U.LAST_NAME, U.CNIC, U.EMAIL_ADDRESS,
+                   U.PHONE_NUMBER, U.GENDER
+            FROM PATIENT P
+            JOIN USERS U ON P.USER_ID = U.USER_ID
+            WHERE U.CNIC = ?
+            """;
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, cnic);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                Patient patient = new Patient();
+                patient.setPatientID(rs.getInt("PATIENT_ID"));
+                patient.setUserID(rs.getInt("USER_ID"));
+                patient.setUsername(rs.getString("USERNAME"));
+                patient.setFirstName(rs.getString("FIRST_NAME"));
+                patient.setLastName(rs.getString("LAST_NAME"));
+                patient.setCnic(rs.getString("CNIC"));
+                patient.setEmail(rs.getString("EMAIL_ADDRESS"));
+                patient.setPhoneNumber(rs.getString("PHONE_NUMBER"));
+                patient.setGender(rs.getString("GENDER"));
+                patient.setDob(rs.getDate("DOB").toLocalDate());
+                patient.setBloodGroup(rs.getString("BLOOD_GROUP"));
+                patient.setAddress(rs.getString("ADDRESS"));
+                patient.setCity(rs.getString("CITY"));
+                patient.setEmergencyName(rs.getString("EMERGENCY_NAME"));
+                patient.setEmergencyPhone(rs.getString("EMERGENCY_PHONE"));
+                patient.setHeightCm(rs.getDouble("HEIGHT_CM"));
+                patient.setWeightKg(rs.getDouble("WEIGHT_KG"));
+                patient.setAllergies(rs.getString("ALLERGIES"));
+                patient.setDiseases(rs.getString("DISEASES"));
+                patient.setMedications(rs.getString("MEDICATIONS"));
+                return new Response<>(true, "Patient found.", patient);
+            } else {
+                return new Response<>(false, "Patient not found with CNIC: " + cnic, null);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             return new Response<>(false, e.getMessage(), null);
