@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
@@ -12,85 +13,88 @@
 
 <VBox prefHeight="800.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.doctor.ui.DoctorPatientRecordsUI">
-    <AnchorPane prefHeight="800.0" prefWidth="1050.0" VBox.vgrow="ALWAYS">
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label layoutX="120.0" layoutY="20.0" text="View &amp; Update Patient Records"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-        <!-- Patient Search -->
-        <Label layoutX="20.0" layoutY="65.0" text="Search Patient:"/>
-        <TextField fx:id="searchPatientField" layoutX="130.0" layoutY="61.0" prefWidth="220.0"
-                   promptText="Patient Name or ID"/>
-        <Button fx:id="searchPatientButton" layoutX="360.0" layoutY="61.0" mnemonicParsing="false"
-                onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-        <Button fx:id="clearSearchButton" layoutX="450.0" layoutY="61.0" mnemonicParsing="false"
-                onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="70.0" text="Clear"/>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+        <AnchorPane prefHeight="820.0" prefWidth="1030.0">
 
-        <!-- Patient List Table -->
-        <Label layoutX="20.0" layoutY="103.0" text="My Patients"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
+                    onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
+            <Label layoutX="120.0" layoutY="20.0" text="View &amp; Update Patient Records"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-        <TableView fx:id="patientsTable" layoutX="20.0" layoutY="125.0" prefHeight="160.0" prefWidth="1010.0">
-            <columns>
-                <TableColumn fx:id="patientIdColumn" text="Patient ID"/>
-                <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name"/>
-                <TableColumn fx:id="patientCnicColumn" prefWidth="150.0" text="CNIC"/>
-                <TableColumn fx:id="patientAgeColumn" prefWidth="60.0" text="Age"/>
-                <TableColumn fx:id="patientGenderColumn" text="Gender"/>
-                <TableColumn fx:id="patientPhoneColumn" prefWidth="130.0" text="Phone"/>
-                <TableColumn fx:id="patientStatusColumn" prefWidth="110.0" text="Status"/>
-            </columns>
-        </TableView>
+            <!-- Patient Search -->
+            <Label layoutX="20.0" layoutY="65.0" text="Search Patient:"/>
+            <TextField fx:id="searchPatientField" layoutX="130.0" layoutY="61.0" prefWidth="220.0"
+                       promptText="Patient Name or ID"/>
+            <Button fx:id="searchPatientButton" layoutX="360.0" layoutY="61.0" mnemonicParsing="false"
+                    onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
+            <Button fx:id="clearSearchButton" layoutX="450.0" layoutY="61.0" mnemonicParsing="false"
+                    onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="70.0" text="Clear"/>
 
-        <!-- Selected Patient Info -->
-        <Label layoutX="20.0" layoutY="300.0" text="Selected Patient"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <!-- Patient List Table -->
+            <Label layoutX="20.0" layoutY="103.0" text="My Patients"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-        <Label layoutX="20.0" layoutY="330.0" text="Name:"/>
-        <Label fx:id="selectedPatientNameLabel" layoutX="100.0" layoutY="330.0" text="-"/>
+            <TableView fx:id="patientsTable" layoutX="20.0" layoutY="125.0" prefHeight="160.0" prefWidth="1010.0">
+                <columns>
+                    <TableColumn fx:id="patientIdColumn" prefWidth="90.0" text="Patient ID"/>
+                    <TableColumn fx:id="patientNameColumn" prefWidth="200.0" text="Patient Name"/>
+                    <TableColumn fx:id="patientAgeColumn" prefWidth="70.0" text="Age"/>
+                    <TableColumn fx:id="patientGenderColumn" prefWidth="90.0" text="Gender"/>
+                    <TableColumn fx:id="patientPhoneColumn" prefWidth="150.0" text="Phone"/>
+                    <TableColumn fx:id="patientDayColumn" prefWidth="170.0" text="Day"/>
+                    <TableColumn fx:id="patientSlotColumn" prefWidth="230.0" text="Slot (↑ Time)"
+                                 sortType="ASCENDING"/>
+                </columns>
+            </TableView>
 
-        <Label layoutX="250.0" layoutY="330.0" text="ID:"/>
-        <Label fx:id="selectedPatientIdLabel" layoutX="280.0" layoutY="330.0" text="-"/>
+            <!-- Selected Patient Info -->
+            <Label layoutX="20.0" layoutY="300.0" text="Selected Patient"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-        <Label layoutX="400.0" layoutY="330.0" text="Status:"/>
-        <Label fx:id="selectedPatientStatusLabel" layoutX="450.0" layoutY="330.0" text="-"/>
+            <Label layoutX="20.0" layoutY="330.0" text="Name:"/>
+            <Label fx:id="selectedPatientNameLabel" layoutX="100.0" layoutY="330.0" text="-"/>
 
-        <!-- Medical Records Table -->
-        <Label layoutX="20.0" layoutY="365.0" text="Medical Records"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Label layoutX="250.0" layoutY="330.0" text="ID:"/>
+            <Label fx:id="selectedPatientIdLabel" layoutX="280.0" layoutY="330.0" text="-"/>
 
-        <TableView fx:id="recordsTable" layoutX="20.0" layoutY="388.0" prefHeight="180.0" prefWidth="1010.0">
-            <columns>
-                <TableColumn fx:id="recordIdColumn" prefWidth="90.0" text="Record ID"/>
-                <TableColumn fx:id="recordTypeColumn" prefWidth="120.0" text="Type"/>
-                <TableColumn fx:id="recordNotesColumn" prefWidth="400.0" text="Notes"/>
-                <TableColumn fx:id="recordCreatedAtColumn" prefWidth="160.0" text="Created At"/>
-                <TableColumn fx:id="recordCreatedByColumn" prefWidth="130.0" text="Created By"/>
-            </columns>
-        </TableView>
+            <Label layoutX="400.0" layoutY="330.0" text="Status:"/>
+            <Label fx:id="selectedPatientStatusLabel" layoutX="450.0" layoutY="330.0" text="-"/>
 
-        <!-- Add New Record -->
-        <Label layoutX="20.0" layoutY="582.0" text="Add New Record Entry"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <!-- Medical Record Details Table (mirrors MEDICAL_RECORD_DETAIL schema) -->
+            <Label layoutX="20.0" layoutY="365.0" text="Medical Record Details"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-        <Label layoutX="20.0" layoutY="615.0" text="Record Type:"/>
-        <ComboBox fx:id="recordTypeCombo" layoutX="130.0" layoutY="611.0" prefWidth="180.0"
-                  promptText="Select Type"/>
+            <TableView fx:id="recordsTable" layoutX="20.0" layoutY="388.0" prefHeight="180.0" prefWidth="1010.0">
+                <columns>
+                    <TableColumn fx:id="recordDetailIdColumn" prefWidth="110.0" text="Record Detail ID"/>
+                    <TableColumn fx:id="recordTypeColumn" prefWidth="150.0" text="Type"/>
+                    <TableColumn fx:id="recordIdColumn" prefWidth="100.0" text="Record ID"/>
+                    <TableColumn fx:id="recordContentColumn" prefWidth="640.0" text="Content"/>
+                </columns>
+            </TableView>
 
-        <Label layoutX="20.0" layoutY="650.0" text="Notes:"/>
-        <TextArea fx:id="notesArea" layoutX="130.0" layoutY="646.0" prefWidth="600.0" prefHeight="70.0"
-                  promptText="Enter clinical notes, vitals, observations, or lab results..." wrapText="true"/>
+            <!-- Add New Record -->
+            <Label layoutX="20.0" layoutY="582.0" text="Add New Record Entry"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-        <Button fx:id="addRecordButton" layoutX="130.0" layoutY="730.0" mnemonicParsing="false"
-                onAction="#onAddRecordClick" prefHeight="30.0" prefWidth="140.0" text="Add Record Entry"/>
-        <Button fx:id="viewDetailsButton" layoutX="285.0" layoutY="730.0" mnemonicParsing="false"
-                onAction="#onViewRecordDetailsClick" prefHeight="30.0" prefWidth="140.0" text="View Details"/>
+            <Label layoutX="20.0" layoutY="615.0" text="Record Type:"/>
+            <ComboBox fx:id="recordTypeCombo" layoutX="130.0" layoutY="611.0" prefWidth="180.0"
+                      promptText="Select Type"/>
 
-        <Label fx:id="statusLabel" layoutX="20.0" layoutY="760.0"/>
+            <Label layoutX="20.0" layoutY="650.0" text="Content:"/>
+            <TextArea fx:id="notesArea" layoutX="130.0" layoutY="646.0" prefWidth="600.0" prefHeight="70.0"
+                      promptText="Enter clinical notes, vitals, observations, lab results, or discharge summary..." wrapText="true"/>
 
-        <Button fx:id="logoutButton" layoutX="955.0" layoutY="755.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
+            <Button fx:id="addRecordButton" layoutX="130.0" layoutY="730.0" mnemonicParsing="false"
+                    onAction="#onAddRecordClick" prefHeight="30.0" prefWidth="140.0" text="Add Record Entry"/>
 
-    </AnchorPane>
+            <Label fx:id="statusLabel" layoutX="20.0" layoutY="770.0"/>
+
+            <Button fx:id="logoutButton" layoutX="955.0" layoutY="765.0" mnemonicParsing="false"
+                    onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
+
+        </AnchorPane>
+    </ScrollPane>
+
 </VBox>

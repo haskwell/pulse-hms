@@ -2,6 +2,7 @@ package com.pulsehms.doctor.repository;
 
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.DoctorRecurringSchedule;
+import com.pulsehms.shared.model.PatientTableRow;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
@@ -206,6 +207,52 @@ public class DoctorRepository {
             int rows = stmt.executeUpdate();
             if (rows > 0) return new Response<>(true, "Slot removed", null);
             else return new Response<>(false, "Slot not found", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<List<PatientTableRow>> getPatients(int doctorID) {
+        String sql = """
+        SELECT
+            p.PATIENT_ID,
+            CONCAT(u.FIRST_NAME, ' ', u.LAST_NAME)        AS PATIENT_NAME,
+            TIMESTAMPDIFF(YEAR, p.DOB, CURDATE())          AS AGE,
+            u.GENDER,
+            u.PHONE_NUMBER,
+            ds.DATE                                         AS DAY,
+            CONCAT(ds.START_TIME, ' - ', ds.END_TIME)      AS SLOT
+        FROM PATIENT p
+        JOIN USERS u         ON p.USER_ID     = u.USER_ID
+        JOIN APPOINTMENT a   ON p.PATIENT_ID  = a.PATIENT_ID
+        JOIN DOCTOR_SLOTS ds ON a.SLOT_ID     = ds.SLOT_ID
+        WHERE a.DOCTOR_ID = ?
+        ORDER BY ds.START_TIME ASC
+        """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, doctorID);
+            ResultSet rs = stmt.executeQuery();
+
+            List<PatientTableRow> patients = new ArrayList<>();
+
+            while (rs.next()) {
+                PatientTableRow row = new PatientTableRow(
+                        rs.getInt("PATIENT_ID"),
+                        rs.getString("PATIENT_NAME"),
+                        rs.getInt("AGE"),
+                        rs.getString("GENDER"),
+                        rs.getString("PHONE_NUMBER"),
+                        rs.getString("DAY"),
+                        rs.getString("SLOT")
+                );
+                patients.add(row);
+            }
+
+            return new Response<>(true, "Patients fetched successfully", patients);
+
         } catch (Exception e) {
             e.printStackTrace();
             return new Response<>(false, "Database error: " + e.getMessage(), null);

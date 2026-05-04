@@ -3,6 +3,7 @@ package com.pulsehms.doctor.controller;
 import com.pulsehms.doctor.service.DoctorService;
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.DoctorRecurringSchedule;
+import com.pulsehms.shared.model.PatientTableRow;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -71,4 +72,9 @@ public class DoctorController {
     public Response<Void> removeRecurringSlot(int scheduleId) {
         return doctorService.removeRecurringSlot(scheduleId);
     }
+
+    public Response<List<PatientTableRow>> getPatients() {
+        return doctorService.getPatients();
+    }
+
 }
