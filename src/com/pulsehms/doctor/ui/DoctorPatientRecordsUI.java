@@ -1,7 +1,8 @@
 package com.pulsehms.doctor.ui;
 
 import com.pulsehms.doctor.controller.DoctorController;
-import com.pulsehms.shared.model.PatientTableRow;
+import com.pulsehms.shared.model.Appointment;
+import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -25,19 +26,24 @@ public class DoctorPatientRecordsUI {
     @FXML private TextField searchPatientField;
 
     // Patients table
-    @FXML private TableView<PatientTableRow> patientsTable;
-    @FXML private TableColumn<PatientTableRow, Integer> patientIdColumn;
-    @FXML private TableColumn<PatientTableRow, String>  patientNameColumn;
-    @FXML private TableColumn<PatientTableRow, Integer> patientAgeColumn;
-    @FXML private TableColumn<PatientTableRow, String>  patientGenderColumn;
-    @FXML private TableColumn<PatientTableRow, String>  patientPhoneColumn;
-    @FXML private TableColumn<PatientTableRow, String>  patientDayColumn;
-    @FXML private TableColumn<PatientTableRow, String>  patientSlotColumn;
+    @FXML private TableView<Patient> patientsTable;
+    @FXML private TableColumn<Patient, Integer> patientIdColumn;
+    @FXML private TableColumn<Patient, String>  patientNameColumn;
+    @FXML private TableColumn<Patient, Integer> patientAgeColumn;
+    @FXML private TableColumn<Patient, String>  patientGenderColumn;
+    @FXML private TableColumn<Patient, String>  patientPhoneColumn;
 
     // Selected patient info
     @FXML private Label selectedPatientNameLabel;
     @FXML private Label selectedPatientIdLabel;
-    @FXML private Label selectedPatientStatusLabel;
+
+    // Appointments table
+    @FXML private TableView<Appointment> appointmentsTable;
+    @FXML private TableColumn<Appointment, Integer> appointmentIdColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentDateColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentSlotColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentTypeColumn;
+    @FXML private TableColumn<Appointment, String>  appointmentStatusColumn;
 
     // Medical Record Details table
     @FXML private TableView recordsTable;
@@ -52,50 +58,79 @@ public class DoctorPatientRecordsUI {
 
     @FXML private Label statusLabel;
 
-    private PatientTableRow selectedPatient;
+    private Patient selectedPatient;
 
     private final DoctorController doctorController = new DoctorController();
 
     @FXML
     public void initialize() {
+
         // Wire patient table columns
-        patientIdColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getPatientID()).asObject());
-        patientNameColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPatientName()));
-        patientAgeColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getAge()).asObject());
-        patientGenderColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getGender()));
-        patientPhoneColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhone()));
-        patientDayColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDay()));
-        patientSlotColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSlot()));
+        patientIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getPatientID()).asObject());
+        patientNameColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getFirstName() + " " + data.getValue().getLastName()));
+        patientAgeColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(
+                        java.time.Period.between(data.getValue().getDob(), java.time.LocalDate.now()).getYears()
+                ).asObject());
+        patientGenderColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getGender()));
+        patientPhoneColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getPhoneNumber()));
 
-        // Sort slot column ascending by default
-        patientSlotColumn.setSortType(TableColumn.SortType.ASCENDING);
-        patientsTable.getSortOrder().add(patientSlotColumn);
+        // Wire appointment table columns
+        appointmentIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getAppointmentID()).asObject());
+        appointmentDateColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getDate()));
+        appointmentSlotColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getTime()));
+        appointmentTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getType()));
+        appointmentStatusColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getStatus()));
 
-        // Track selected patient
+        // Sort appointments by slot time ascending
+        appointmentSlotColumn.setSortType(TableColumn.SortType.ASCENDING);
+        appointmentsTable.getSortOrder().add(appointmentSlotColumn);
+
+        // On patient row selection — update labels and load appointments
         patientsTable.getSelectionModel().selectedItemProperty().addListener(
                 (obs, oldVal, newVal) -> {
                     selectedPatient = newVal;
                     if (newVal != null) {
-                        selectedPatientNameLabel.setText(newVal.getPatientName());
+                        selectedPatientNameLabel.setText(newVal.getFirstName() + " " + newVal.getLastName());
                         selectedPatientIdLabel.setText(String.valueOf(newVal.getPatientID()));
+                        loadAppointmentsForPatient(newVal.getPatientID());
+                        recordsTable.getItems().clear();
                     }
                 }
         );
 
-        // Wire record type combo
+        // Populate record type combo from schema enum
         recordTypeCombo.setItems(FXCollections.observableArrayList(
                 "Consultation", "Lab", "Radiology", "Discharge", "Other"
         ));
 
-        // Load patients on open
+        // Load all patients on open
         loadAllPatients();
     }
 
     private void loadAllPatients() {
-        Response<List<PatientTableRow>> res = doctorController.getPatients();
+        Response<List<Patient>> res = doctorController.getPatients();
         if (res.success()) {
             patientsTable.setItems(FXCollections.observableArrayList(res.data()));
-            patientsTable.sort();
+        } else {
+            statusLabel.setText(res.message());
+        }
+    }
+
+    private void loadAppointmentsForPatient(int patientId) {
+        Response<List<Appointment>> res = doctorController.getAppointmentsForPatient(patientId);
+        if (res.success()) {
+            appointmentsTable.setItems(FXCollections.observableArrayList(res.data()));
+            appointmentsTable.sort();
         } else {
             statusLabel.setText(res.message());
         }
@@ -106,8 +141,8 @@ public class DoctorPatientRecordsUI {
         String query = searchPatientField.getText().trim();
         if (query.isEmpty()) return;
 
-        List<PatientTableRow> filtered = patientsTable.getItems().filtered(p ->
-                p.getPatientName().toLowerCase().contains(query.toLowerCase()) ||
+        List<Patient> filtered = patientsTable.getItems().filtered(p ->
+                (p.getFirstName() + " " + p.getLastName()).toLowerCase().contains(query.toLowerCase()) ||
                         String.valueOf(p.getPatientID()).contains(query)
         );
 
@@ -118,6 +153,10 @@ public class DoctorPatientRecordsUI {
     @FXML
     void onClearSearchClick(ActionEvent event) {
         searchPatientField.clear();
+        appointmentsTable.getItems().clear();
+        recordsTable.getItems().clear();
+        selectedPatientNameLabel.setText("-");
+        selectedPatientIdLabel.setText("-");
         loadAllPatients();
         statusLabel.setText("");
     }

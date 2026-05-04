@@ -1,9 +1,10 @@
 package com.pulsehms.doctor.controller;
 
 import com.pulsehms.doctor.service.DoctorService;
+import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.DoctorRecurringSchedule;
-import com.pulsehms.shared.model.PatientTableRow;
+import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -17,30 +18,20 @@ public class DoctorController {
 
     public Response<Void> sendProfileUpdateRequest(Doctor updatedDoctor) {
 
-        // Validate input
-        if (updatedDoctor.getSpecialization() == null || updatedDoctor.getSpecialization().isEmpty()) {
+        if (updatedDoctor.getSpecialization() == null || updatedDoctor.getSpecialization().isEmpty())
             return new Response<>(false, "Specialization cannot be empty", null);
-        }
-        if (updatedDoctor.getQualification() == null || updatedDoctor.getQualification().isEmpty()) {
+        if (updatedDoctor.getQualification() == null || updatedDoctor.getQualification().isEmpty())
             return new Response<>(false, "Qualifications cannot be empty", null);
-        }
-        if (updatedDoctor.getConsultationFee() < 0) {
+        if (updatedDoctor.getConsultationFee() < 0)
             return new Response<>(false, "Consultation fee cannot be negative", null);
-        }
 
-        // Send update request to service
         return doctorService.updateDoctorProfile(updatedDoctor);
     }
 
     public Response<List<VerificationRequest>> getUnseenVerificationDecisions(int doctorID) {
-
         Response<List<VerificationRequest>> res = doctorService.showUnseenVerificationRequests();
-        if(res.success()){
-            return res;
-        }
-        else{
-            return new Response<>(false, res.message(), null);
-        }
+        if (res.success()) return res;
+        else return new Response<>(false, res.message(), null);
     }
 
     public Response<Void> addRecurringSlot(String dayOfWeek, LocalTime startTime, LocalTime endTime) {
@@ -73,8 +64,11 @@ public class DoctorController {
         return doctorService.removeRecurringSlot(scheduleId);
     }
 
-    public Response<List<PatientTableRow>> getPatients() {
+    public Response<List<Patient>> getPatients() {
         return doctorService.getPatients();
     }
 
+    public Response<List<Appointment>> getAppointmentsForPatient(int patientId) {
+        return doctorService.getAppointmentsForPatient(patientId);
+    }
 }
