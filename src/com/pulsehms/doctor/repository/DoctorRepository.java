@@ -1,16 +1,21 @@
 package com.pulsehms.doctor.repository;
 
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.DoctorRecurringSchedule;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class DoctorRepository {
 
@@ -103,6 +108,107 @@ public class DoctorRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         } finally {
             try { conn.setAutoCommit(true); } catch (Exception e) { e.printStackTrace(); }
+        }
+    }
+
+    public Response<Void> addRecurringSlot(DoctorRecurringSchedule schedule) {
+        String sql = """
+        INSERT INTO DOCTOR_RECURRING_SCHEDULE (DOCTOR_ID, DAY_OF_WEEK, START_TIME, END_TIME)
+        VALUES (?, ?, ?, ?)
+        """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, schedule.getDoctorId());
+            stmt.setString(2, schedule.getDayOfWeek());
+            stmt.setString(3, schedule.getStartTime().toString());
+            stmt.setString(4, schedule.getEndTime().toString());
+            int rows = stmt.executeUpdate();
+            if (rows > 0) return new Response<>(true, "Recurring slot added", null);
+            else return new Response<>(false, "Failed to add recurring slot", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<List<DoctorRecurringSchedule>> getRecurringSlots(int doctorId) {
+        String sql = "SELECT * FROM DOCTOR_RECURRING_SCHEDULE WHERE DOCTOR_ID = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, doctorId);
+            ResultSet rs = stmt.executeQuery();
+            List<DoctorRecurringSchedule> slots = new ArrayList<>();
+            while (rs.next()) {
+                DoctorRecurringSchedule s = new DoctorRecurringSchedule();
+                s.setScheduleId(rs.getInt("SCHEDULE_ID"));
+                s.setDoctorId(rs.getInt("DOCTOR_ID"));
+                s.setDayOfWeek(rs.getString("DAY_OF_WEEK"));
+                s.setStartTime(rs.getTime("START_TIME").toLocalTime());
+                s.setEndTime(rs.getTime("END_TIME").toLocalTime());
+                slots.add(s);
+            }
+            return new Response<>(true, "Fetched recurring slots", slots);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<Void> generateSlotsForNextFourWeeks(int doctorId) {
+        String fetchSchedule = "SELECT * FROM DOCTOR_RECURRING_SCHEDULE WHERE DOCTOR_ID = ?";
+        String insertSlot = """
+        INSERT IGNORE INTO DOCTOR_SLOTS (DOCTOR_ID, START_TIME, END_TIME, DATE)
+        VALUES (?, ?, ?, ?)
+        """;
+        try (PreparedStatement fetchStmt = conn.prepareStatement(fetchSchedule);
+             PreparedStatement insertStmt = conn.prepareStatement(insertSlot)) {
+
+            fetchStmt.setInt(1, doctorId);
+            ResultSet rs = fetchStmt.executeQuery();
+
+            List<DoctorRecurringSchedule> schedules = new ArrayList<>();
+            while (rs.next()) {
+                DoctorRecurringSchedule s = new DoctorRecurringSchedule();
+                s.setDayOfWeek(rs.getString("DAY_OF_WEEK"));
+                s.setStartTime(rs.getTime("START_TIME").toLocalTime());
+                s.setEndTime(rs.getTime("END_TIME").toLocalTime());
+                schedules.add(s);
+            }
+
+            LocalDate today = LocalDate.now();
+            for (int i = 0; i < 28; i++) {
+                LocalDate date = today.plusDays(i);
+                String dayName = date.getDayOfWeek()
+                        .getDisplayName(TextStyle.FULL, Locale.ENGLISH); // e.g. "Monday"
+
+                for (DoctorRecurringSchedule s : schedules) {
+                    if (s.getDayOfWeek().equalsIgnoreCase(dayName)) {
+                        insertStmt.setInt(1, doctorId);
+                        insertStmt.setString(2, s.getStartTime().toString());
+                        insertStmt.setString(3, s.getEndTime().toString());
+                        insertStmt.setDate(4, Date.valueOf(date));
+                        insertStmt.addBatch();
+                    }
+                }
+            }
+
+            insertStmt.executeBatch();
+            return new Response<>(true, "Slots generated", null);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<Void> removeRecurringSlot(int scheduleId) {
+        String sql = "DELETE FROM DOCTOR_RECURRING_SCHEDULE WHERE SCHEDULE_ID = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, scheduleId);
+            int rows = stmt.executeUpdate();
+            if (rows > 0) return new Response<>(true, "Slot removed", null);
+            else return new Response<>(false, "Slot not found", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
 }

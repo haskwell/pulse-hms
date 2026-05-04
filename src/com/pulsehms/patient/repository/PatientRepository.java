@@ -258,18 +258,18 @@ public class PatientRepository {
         int userID = Session.getCurrentUser().getUserID();
         List<Appointment> appointments = new ArrayList<>();
         String query = """
-        SELECT A.APPOINTMENT_ID, A.SLOT_ID, A.DOCTOR_ID, A.STATUS,
-               CONCAT(U.FIRST_NAME, ' ', U.LAST_NAME) AS DOCTOR_NAME,
-               D.SPECIALIZATION AS SPECIALITY,
-               DATE_FORMAT(DS.DATE, '%Y-%m-%d') AS DATE,
-               DATE_FORMAT(DS.START_TIME, '%H:%i:%s') AS TIME
-        FROM APPOINTMENT A
-        JOIN USERS U ON A.DOCTOR_ID = U.USER_ID
-        JOIN DOCTOR D ON A.DOCTOR_ID = D.USER_ID
-        JOIN DOCTOR_SLOTS DS ON A.SLOT_ID = DS.SLOT_ID
-        WHERE A.PATIENT_ID = (SELECT PATIENT_ID FROM PATIENT WHERE USER_ID = ?)
-        ORDER BY A.APPOINTMENT_ID DESC
-        """;
+            SELECT A.APPOINTMENT_ID, A.SLOT_ID, A.DOCTOR_ID, A.STATUS,
+                   CONCAT(U.FIRST_NAME, ' ', U.LAST_NAME) AS DOCTOR_NAME,
+                   D.SPECIALIZATION AS SPECIALITY,
+                   DATE_FORMAT(DS.DATE, '%Y-%m-%d') AS DATE,
+                   DATE_FORMAT(DS.START_TIME, '%H:%i:%s') AS TIME
+            FROM APPOINTMENT A
+            JOIN DOCTOR D ON A.DOCTOR_ID = D.DOCTOR_ID
+            JOIN USERS U ON D.USER_ID = U.USER_ID
+            JOIN DOCTOR_SLOTS DS ON A.SLOT_ID = DS.SLOT_ID
+            WHERE A.PATIENT_ID = (SELECT PATIENT_ID FROM PATIENT WHERE USER_ID = ?)
+            ORDER BY A.APPOINTMENT_ID DESC
+            """;
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, userID);

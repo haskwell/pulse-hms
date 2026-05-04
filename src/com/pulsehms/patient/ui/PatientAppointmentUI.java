@@ -1,6 +1,7 @@
 package com.pulsehms.patient.ui;
 
 import com.pulsehms.shared.util.SceneNavigator;
+import com.pulsehms.shared.util.Session;
 import javafx.collections.FXCollections;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -74,12 +75,10 @@ public class PatientAppointmentUI {
     @FXML private Button refreshButton;
     @FXML private Label statusLabel;
 
-
-    // --- Handlers ---
-
     @FXML
     void onLogoutClick(ActionEvent event) {
-        System.out.println("logoutButton has been pressed");
+        Session.logout();
+        SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
     }
     @FXML
     void initialize() {

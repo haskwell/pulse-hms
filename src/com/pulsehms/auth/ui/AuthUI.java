@@ -39,7 +39,7 @@ public class AuthUI {
                 SceneNavigator.switchTo(SceneNavigator.DOCTOR_DASHBOARD, event);
             }
             else if(response.data().getRole().equals("Patient")) {
-
+                SceneNavigator.switchTo(SceneNavigator.PATIENT_DASHBOARD, event);
             }
             else if(response.data().getRole().equals("Staff")) {
                 SceneNavigator.switchTo(SceneNavigator.STAFF_DASHBOARD, event);

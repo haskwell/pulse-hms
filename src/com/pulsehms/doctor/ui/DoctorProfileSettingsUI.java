@@ -2,11 +2,13 @@ package com.pulsehms.doctor.ui;
 
 import com.pulsehms.doctor.controller.DoctorController;
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.DoctorRecurringSchedule;
 import com.pulsehms.shared.model.User;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,6 +21,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.time.LocalTime;
 import java.util.List;
 
 public class DoctorProfileSettingsUI {
@@ -37,6 +40,16 @@ public class DoctorProfileSettingsUI {
     @FXML private TextArea aboutMeArea;
     @FXML private Label statusLabel;
 
+    // add these FXML fields
+    @FXML private ComboBox<String> dayOfWeekCombo;
+    @FXML private TextField startTimeField;
+    @FXML private TextField endTimeField;
+    @FXML private Label scheduleStatusLabel;
+    @FXML private TableView<DoctorRecurringSchedule> recurringScheduleTable;
+    @FXML private TableColumn<DoctorRecurringSchedule, String> dayColumn;
+    @FXML private TableColumn<DoctorRecurringSchedule, String> startColumn;
+    @FXML private TableColumn<DoctorRecurringSchedule, String> endColumn;
+
     @FXML
     public void initialize() {
         Doctor doctor = Session.getCurrentDoctor();
@@ -53,6 +66,16 @@ public class DoctorProfileSettingsUI {
         if (response.success() && response.data() != null && !response.data().isEmpty()) {
             Platform.runLater(() -> showVerificationDialog(response.data()));
         }
+
+        dayOfWeekCombo.setItems(FXCollections.observableArrayList(
+                "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        ));
+
+        dayColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDayOfWeek()));
+        startColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStartTime().toString()));
+        endColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEndTime().toString()));
+
+        loadRecurringSlots();
     }
 
     @FXML
@@ -123,5 +146,73 @@ public class DoctorProfileSettingsUI {
 
         dialog.setScene(new Scene(scrollPane, 350, 400));
         dialog.showAndWait();
+    }
+
+    // new methods
+    private void loadRecurringSlots() {
+        Response<List<DoctorRecurringSchedule>> response = doctorController.getRecurringSlots();
+        if (response.success()) {
+            recurringScheduleTable.setItems(FXCollections.observableArrayList(response.data()));
+        }
+    }
+
+    @FXML
+    void addSlots() {
+        String day = dayOfWeekCombo.getValue();
+        String startRaw = startTimeField.getText().trim();
+        String endRaw = endTimeField.getText().trim();
+
+        LocalTime startTime;
+        LocalTime endTime;
+        try {
+            startTime = LocalTime.parse(startRaw);
+            endTime = LocalTime.parse(endRaw);
+        } catch (Exception e) {
+            scheduleStatusLabel.setText("Invalid time format. Use HH:mm (e.g. 09:00)");
+            return;
+        }
+
+        Response<Void> response = doctorController.addRecurringSlot(day, startTime, endTime);
+        if (response.success()) {
+            scheduleStatusLabel.setStyle("-fx-text-fill: green;");
+            scheduleStatusLabel.setText("Slot added successfully.");
+            dayOfWeekCombo.setValue(null);
+            startTimeField.clear();
+            endTimeField.clear();
+            loadRecurringSlots();
+        } else {
+            scheduleStatusLabel.setStyle("-fx-text-fill: red;");
+            scheduleStatusLabel.setText("Error: " + response.message());
+        }
+    }
+
+    @FXML
+    void onRemoveSlotClick(ActionEvent event) {
+        DoctorRecurringSchedule selected = recurringScheduleTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            scheduleStatusLabel.setText("Please select a slot to remove.");
+            return;
+        }
+        Response<Void> response = doctorController.removeRecurringSlot(selected.getScheduleId());
+        if (response.success()) {
+            scheduleStatusLabel.setStyle("-fx-text-fill: green;");
+            scheduleStatusLabel.setText("Slot removed.");
+            loadRecurringSlots();
+        } else {
+            scheduleStatusLabel.setStyle("-fx-text-fill: red;");
+            scheduleStatusLabel.setText("Error: " + response.message());
+        }
+    }
+    
+    @FXML
+    void onGenerateSlotsClick(ActionEvent event) {
+        Response<Void> response = doctorController.generateSlotsForNextFourWeeks();
+        if (response.success()) {
+            scheduleStatusLabel.setStyle("-fx-text-fill: green;");
+            scheduleStatusLabel.setText("Slots generated successfully for the next 4 weeks!");
+        } else {
+            scheduleStatusLabel.setStyle("-fx-text-fill: red;");
+            scheduleStatusLabel.setText("Error generating slots: " + response.message());
+        }
     }
 }

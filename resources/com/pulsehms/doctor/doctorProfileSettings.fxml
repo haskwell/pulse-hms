@@ -6,6 +6,10 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+
 
 <VBox prefHeight="680.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.doctor.ui.DoctorProfileSettingsUI">
@@ -57,6 +61,35 @@
 
         <Button fx:id="logoutButton" layoutX="700.0" layoutY="520.0" mnemonicParsing="false"
                 onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
+
+        <!-- Recurring Schedule Section -->
+        <Label layoutX="20.0" layoutY="560.0" text="Recurring Schedule"
+               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+        <ComboBox fx:id="dayOfWeekCombo" layoutX="20.0" layoutY="590.0" prefWidth="140.0"
+                  promptText="Day of Week"/>
+        <TextField fx:id="startTimeField" layoutX="170.0" layoutY="590.0" prefWidth="100.0"
+                   promptText="Start (HH:mm)"/>
+        <TextField fx:id="endTimeField" layoutX="280.0" layoutY="590.0" prefWidth="100.0"
+                   promptText="End (HH:mm)"/>
+        <Button layoutX="390.0" layoutY="590.0" prefWidth="100.0" prefHeight="30.0"
+                text="Add Slot" onAction="#addSlots"/>
+        <Label fx:id="scheduleStatusLabel" layoutX="20.0" layoutY="630.0"/>
+
+        <TableView fx:id="recurringScheduleTable" layoutX="20.0" layoutY="660.0"
+                   prefWidth="560.0" prefHeight="150.0">
+            <columns>
+                <TableColumn fx:id="dayColumn" text="Day" prefWidth="120.0"/>
+                <TableColumn fx:id="startColumn" text="Start Time" prefWidth="120.0"/>
+                <TableColumn fx:id="endColumn" text="End Time" prefWidth="120.0"/>
+            </columns>
+        </TableView>
+
+        <Button layoutX="590.0" layoutY="660.0" prefWidth="120.0" prefHeight="30.0"
+                text="Remove Slot" onAction="#onRemoveSlotClick"/>
+        
+        <Button layoutX="590.0" layoutY="700.0" prefWidth="120.0" prefHeight="30.0"
+                text="Generate Slots" onAction="#onGenerateSlotsClick"/>
 
     </AnchorPane>
 </VBox>

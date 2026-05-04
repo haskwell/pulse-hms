@@ -2,9 +2,12 @@ package com.pulsehms.doctor.controller;
 
 import com.pulsehms.doctor.service.DoctorService;
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.DoctorRecurringSchedule;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.Session;
 
+import java.time.LocalTime;
 import java.util.List;
 
 public class DoctorController {
@@ -37,5 +40,35 @@ public class DoctorController {
         else{
             return new Response<>(false, res.message(), null);
         }
+    }
+
+    public Response<Void> addRecurringSlot(String dayOfWeek, LocalTime startTime, LocalTime endTime) {
+        if (dayOfWeek == null || dayOfWeek.isEmpty())
+            return new Response<>(false, "Day of week cannot be empty", null);
+        if (startTime == null || endTime == null)
+            return new Response<>(false, "Start and end time cannot be empty", null);
+        if (!endTime.isAfter(startTime))
+            return new Response<>(false, "End time must be after start time", null);
+
+        DoctorRecurringSchedule schedule = new DoctorRecurringSchedule();
+        assert Session.getCurrentDoctor() != null;
+        schedule.setDoctorId(Session.getCurrentDoctor().getDoctorID());
+        schedule.setDayOfWeek(dayOfWeek);
+        schedule.setStartTime(startTime);
+        schedule.setEndTime(endTime);
+
+        return doctorService.addRecurringSlot(schedule);
+    }
+
+    public Response<List<DoctorRecurringSchedule>> getRecurringSlots() {
+        return doctorService.getRecurringSlots();
+    }
+
+    public Response<Void> generateSlotsForNextFourWeeks() {
+        return doctorService.generateSlotsForNextFourWeeks();
+    }
+
+    public Response<Void> removeRecurringSlot(int scheduleId) {
+        return doctorService.removeRecurringSlot(scheduleId);
     }
 }

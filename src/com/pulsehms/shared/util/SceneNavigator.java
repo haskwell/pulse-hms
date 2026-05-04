@@ -28,6 +28,7 @@ public class SceneNavigator {
 
     public static final String NURSE_DASHBOARD     = "/com/pulsehms/nurse/nurseDashboard.fxml";
 
+    public static final String PATIENT_DASHBOARD   = "/com/pulsehms/patient/patientDashboard.fxml";
     public static final String PATIENT_APPOINTMENT = "/com/pulsehms/patient/patientAppointment.fxml";
     public static final String PATIENT_REGISTER    = "/com/pulsehms/patient/patientRegister.fxml";
 
@@ -96,6 +97,7 @@ public class SceneNavigator {
             case DOCTOR_PRESCRIPTION -> "Doctor Portal - Prescription Generator";
             case DOCTOR_PROFILE      -> "Doctor Portal - Profile Settings";
             case NURSE_DASHBOARD     -> "Nurse Portal - Dashboard";
+            case PATIENT_DASHBOARD   -> "Patient Portal - Dashboard";
             case PATIENT_APPOINTMENT -> "Patient Portal - Appointments";
             case PATIENT_REGISTER    -> "Patient Registration";
             case STAFF_DASHBOARD     -> "Staff Portal - Dashboard";

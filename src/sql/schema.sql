@@ -36,6 +36,30 @@ CREATE TABLE DOCTOR (
     CONSTRAINT FK_DOCTOR_DEPT FOREIGN KEY (DEPARTMENT_ID)
         REFERENCES DEPARTMENT(DEPARTMENT_ID)
 );
+
+-- 1. Insert into the USERS table
+INSERT INTO USERS (
+    USERNAME, FIRST_NAME, LAST_NAME, CNIC,
+    EMAIL_ADDRESS, PHONE_NUMBER, PASSWORD_HASH,
+    GENDER, ROLE, IS_ACTIVE
+) VALUES (
+             'patient', 'John', 'Doe', '42101-1234567-1',
+             'patient@example.com', '0300-1234567', '12345678',
+             'Male', 'Patient', 1
+         );
+
+-- 2. Insert into the PATIENT table using the ID from the previous insert
+INSERT INTO PATIENT (
+    USER_ID, DOB, BLOOD_GROUP, ADDRESS,
+    CITY, EMERGENCY_NAME, EMERGENCY_PHONE,
+    HEIGHT_CM, WEIGHT_KG, ALLERGIES,
+    DISEASES, MEDICATIONS
+) VALUES (
+             LAST_INSERT_ID(), '1990-05-15', 'O+', '123 Health Street, Garden Town',
+             'Karachi', 'Jane Doe', '0300-7654321',
+             175.5, 70.0, 'Peanuts, Penicillin',
+             'None', 'Vitamin D Supplements'
+         );
 select * from USERS;
 CREATE TABLE NURSE (
     NURSE_ID INT AUTO_INCREMENT PRIMARY KEY,
@@ -111,6 +135,11 @@ CREATE TABLE DOCTOR_SLOTS (
     CONSTRAINT FK_SLOT_DOCTOR FOREIGN KEY (DOCTOR_ID)
       REFERENCES DOCTOR(DOCTOR_ID) ON DELETE CASCADE
 );
+
+select * from DOCTOR_SLOTS WHERE DOCTOR_ID = 5;
+select * from DOCTOR
+
+select * from APPOINTMENT
 
 CREATE TABLE VERIFICATION_REQUEST (
     REQUEST_ID INT AUTO_INCREMENT PRIMARY KEY,
