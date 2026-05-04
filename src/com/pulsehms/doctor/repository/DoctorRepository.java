@@ -345,4 +345,104 @@ public class DoctorRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
+
+    public Response<List<Medicine>> getAllMedicines() {
+        String sql = "SELECT * FROM MEDICINE ORDER BY NAME ASC";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            List<Medicine> medicines = new ArrayList<>();
+            while (rs.next()) {
+                Medicine m = new Medicine();
+                m.setMedicineID(rs.getInt("MEDICINE_ID"));
+                m.setName(rs.getString("NAME"));
+                m.setBrandName(rs.getString("BRAND_NAME"));
+                m.setUnit(rs.getString("UNIT"));
+                m.setPotency(rs.getString("POTENCY"));
+                m.setStockQuantity(rs.getInt("STOCK_QUANTITY"));
+                medicines.add(m);
+            }
+            return new Response<>(true, "Medicines fetched successfully", medicines);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<String> getPatientName(int patientId) {
+        String sql = """
+            SELECT CONCAT(u.FIRST_NAME, ' ', u.LAST_NAME) AS FULL_NAME
+            FROM USERS u
+            JOIN PATIENT p ON u.USER_ID = p.USER_ID
+            WHERE p.PATIENT_ID = ?
+            """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, patientId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return new Response<>(true, "Patient name fetched", rs.getString("FULL_NAME"));
+            } else {
+                return new Response<>(false, "Patient not found", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
+        String insertPrescriptionSql = """
+            INSERT INTO PRESCRIPTION (APPOINTMENT_ID, NOTES)
+            VALUES (?, ?)
+            """;
+        String insertDetailSql = """
+            INSERT INTO PRESCRIPTION_DETAIL (PRES_ID, MEDICINE_ID, DOSAGE, FREQUENCY, DATE_START, DATE_END)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """;
+        
+        try {
+            conn.setAutoCommit(false);
+            
+            int prescriptionId;
+            try (PreparedStatement stmt = conn.prepareStatement(insertPrescriptionSql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+                stmt.setInt(1, appointmentId);
+                stmt.setString(2, notes);
+                int rows = stmt.executeUpdate();
+                if (rows > 0) {
+                    ResultSet rs = stmt.getGeneratedKeys();
+                    if (rs.next()) {
+                        prescriptionId = rs.getInt(1);
+                    } else {
+                        conn.rollback();
+                        return new Response<>(false, "Failed to create prescription header", null);
+                    }
+                } else {
+                    conn.rollback();
+                    return new Response<>(false, "Failed to create prescription", null);
+                }
+            }
+
+            try (PreparedStatement stmt = conn.prepareStatement(insertDetailSql)) {
+                for (PrescriptionDetail detail : prescriptionDetails) {
+                    stmt.setInt(1, prescriptionId);
+                    stmt.setInt(2, detail.getMedicineID());
+                    stmt.setString(3, detail.getDosage());
+                    stmt.setString(4, detail.getFrequency());
+                    stmt.setDate(5, Date.valueOf(detail.getDateStart()));
+                    stmt.setDate(6, Date.valueOf(detail.getDateEnd()));
+                    stmt.addBatch();
+                }
+                stmt.executeBatch();
+            }
+
+            conn.commit();
+            return new Response<>(true, "Prescription created successfully", null);
+            
+        } catch (Exception e) {
+            try { conn.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        } finally {
+            try { conn.setAutoCommit(true); } catch (Exception e) { e.printStackTrace(); }
+        }
+    }
 }

@@ -22,6 +22,7 @@ public class DoctorPatientRecordsUI {
     @FXML private Button searchPatientButton;
     @FXML private Button clearSearchButton;
     @FXML private Button addRecordButton;
+    @FXML private Button makePrescriptionButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
 
@@ -206,6 +207,17 @@ public class DoctorPatientRecordsUI {
         } else {
             statusLabel.setText("Failed to add record: " + res.message());
         }
+    }
+
+    @FXML
+    void onMakePrescriptionClick(ActionEvent event) {
+        Appointment selectedAppointment = appointmentsTable.getSelectionModel().getSelectedItem();
+        if (selectedAppointment == null) {
+            statusLabel.setText("Please select an appointment first.");
+            return;
+        }
+        // TODO: Open prescription window
+        statusLabel.setText("Opening prescription window for appointment " + selectedAppointment.getAppointmentID());
     }
 
     @FXML
