@@ -2,7 +2,10 @@ package com.pulsehms.doctor.controller;
 
 import com.pulsehms.doctor.service.DoctorService;
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.util.Response;
+
+import java.util.List;
 
 public class DoctorController {
 
@@ -23,5 +26,16 @@ public class DoctorController {
 
         // Send update request to service
         return doctorService.updateDoctorProfile(updatedDoctor);
+    }
+
+    public Response<List<VerificationRequest>> getUnseenVerificationDecisions(int doctorID) {
+
+        Response<List<VerificationRequest>> res = doctorService.showUnseenVerificationRequests();
+        if(res.success()){
+            return res;
+        }
+        else{
+            return new Response<>(false, res.message(), null);
+        }
     }
 }
