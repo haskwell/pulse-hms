@@ -345,4 +345,80 @@ public class DoctorRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
+
+    public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
+        int doctorId = Session.getCurrentDoctor().getDoctorID();
+        String sql = """
+            INSERT INTO ADMISSION_DISCHARGE_REQUEST (PATIENT_ID, DOCTOR_ID, ORDER_TYPE, ORDER_STATUS)
+            VALUES (?, ?, ?, 'Pending')
+            """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, patientId);
+            stmt.setInt(2, doctorId);
+            stmt.setString(3, orderType);
+            int rows = stmt.executeUpdate();
+            if (rows > 0) return new Response<>(true, "Request submitted successfully", null);
+            else return new Response<>(false, "Failed to submit request", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
+        int doctorId = Session.getCurrentDoctor().getDoctorID();
+        List<AdmissionDischargeRequest> requests = new ArrayList<>();
+        String sql = """
+            SELECT ORDER_ID, PATIENT_ID, DOCTOR_ID, ORDER_TYPE, ORDER_STATUS, REQUESTED_AT
+            FROM ADMISSION_DISCHARGE_REQUEST
+            WHERE DOCTOR_ID = ?
+            ORDER BY REQUESTED_AT DESC
+            """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, doctorId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                AdmissionDischargeRequest request = new AdmissionDischargeRequest(
+                    rs.getInt("ORDER_ID"),
+                    rs.getInt("PATIENT_ID"),
+                    rs.getInt("DOCTOR_ID"),
+                    rs.getString("ORDER_TYPE"),
+                    rs.getString("ORDER_STATUS"),
+                    rs.getTimestamp("REQUESTED_AT").toLocalDateTime()
+                );
+                requests.add(request);
+            }
+            return new Response<>(true, "Requests retrieved successfully", requests);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    public Response<String> getPatientBedAssignment(int patientId) {
+        String sql = """
+            SELECT b.LOCATION
+            FROM BED b
+            JOIN ADMISSION_DISCHARGE_REQUEST adr ON b.BED_ID = adr.BED_ID
+            WHERE adr.PATIENT_ID = ? 
+              AND adr.ORDER_STATUS = 'Approved'
+              AND adr.ORDER_TYPE = 'Admission'
+              AND b.STATUS = 'Occupied'
+            ORDER BY adr.PROCESSED_AT DESC
+            LIMIT 1
+            """;
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, patientId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                String bedLocation = rs.getString("LOCATION");
+                return new Response<>(true, "Bed assignment found", bedLocation);
+            } else {
+                return new Response<>(true, "No bed assignment found", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
 }

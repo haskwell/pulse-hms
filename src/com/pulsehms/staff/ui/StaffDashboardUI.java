@@ -2,6 +2,7 @@ package com.pulsehms.staff.ui;
 
 import com.pulsehms.shared.util.Session;
 import com.pulsehms.shared.model.Staff;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -28,12 +29,7 @@ public class StaffDashboardUI {
     public void initialize() {
         Staff currentStaff = Session.getCurrentStaff();
         if (currentStaff != null) {
-            // Use staff-specific fields
             staffNameLabel.setText(currentStaff.getFirstName() + " " + currentStaff.getLastName());
-            // You can now access staff-specific fields like:
-            // currentStaff.getStaffID()
-            // currentStaff.getDepartmentID()
-            // currentStaff.getShift()
         } else {
             staffNameLabel.setText("Staff");
         }
@@ -41,12 +37,12 @@ public class StaffDashboardUI {
 
     @FXML
     void onAdmissionDischargeClick(ActionEvent event) {
-        System.out.println("admissionDischargeButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.STAFF_ADMISSION, event);
     }
 
     @FXML
     void onAssignNurseClick(ActionEvent event) {
-        System.out.println("assignNurseButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.STAFF_ASSIGN_NURSE, event);
     }
 
     @FXML
