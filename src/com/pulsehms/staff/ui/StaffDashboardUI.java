@@ -51,7 +51,7 @@ public class StaffDashboardUI {
 
     @FXML
     void onWalkInAppointmentClick(ActionEvent event) {
-        System.out.println("walkInAppointmentButton has been pressed");
+        SceneNavigator.switchTo(SceneNavigator.STAFF_WALKIN, event);
     }
 
     @FXML
@@ -61,7 +61,8 @@ public class StaffDashboardUI {
 
     @FXML
     void onLogoutClick(ActionEvent event) {
-        System.out.println("logoutButton has been pressed");
+        Session.logout();
+        SceneNavigator.switchTo(SceneNavigator.LOGIN, event);
     }
 
     @FXML

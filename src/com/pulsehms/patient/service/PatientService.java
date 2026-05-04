@@ -75,10 +75,18 @@ public class PatientService {
     public Response<Void> bookAppointment(int doctorID, int slotID) {
         return patientRepository.bookAppointment(doctorID, slotID);
     }
+
+    public Response<Void> bookAppointment(int doctorID, int slotID, int patientID, int bookedByUserID) {
+        return patientRepository.bookAppointment(doctorID, slotID, patientID, bookedByUserID);
+    }
     public Response<Void> cancelAppointment(int appointmentID) {
         return patientRepository.cancelAppointment(appointmentID);
     }
     public Response<List<Appointment>> getMyAppointments() {
         return patientRepository.getMyAppointments();
+    }
+
+    public Response<Patient> findPatientByCNIC(String cnic) {
+        return patientRepository.findPatientByCNIC(cnic);
     }
 }
