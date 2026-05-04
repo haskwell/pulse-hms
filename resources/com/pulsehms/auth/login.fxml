@@ -17,6 +17,8 @@
         <TextField fx:id="usernameInput" layoutX="245.0" layoutY="154.0" promptText="Username"/>
         <Button fx:id="loginButton" layoutX="246.0" layoutY="236.0" mnemonicParsing="false"
                 onAction="#onLoginButtonClick" prefHeight="26.0" prefWidth="150.0" text="Login "/>
+        <Button fx:id="registerButton" layoutX="246.0" layoutY="272.0" mnemonicParsing="false"
+                onAction="#onRegisterButtonClick" prefHeight="26.0" prefWidth="150.0" text="Register as Patient"/>
         <Label fx:id="messageLabel" layoutX="306.0" layoutY="312.0"/>
     </AnchorPane>
 </VBox>

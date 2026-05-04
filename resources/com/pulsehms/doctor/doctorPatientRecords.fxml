@@ -78,8 +78,7 @@
                 <columns>
                     <TableColumn fx:id="recordDetailIdColumn" prefWidth="110.0" text="Record Detail ID"/>
                     <TableColumn fx:id="recordTypeColumn"     prefWidth="150.0" text="Type"/>
-                    <TableColumn fx:id="recordIdColumn"       prefWidth="100.0" text="Record ID"/>
-                    <TableColumn fx:id="recordContentColumn"  prefWidth="640.0" text="Content"/>
+                    <TableColumn fx:id="recordContentColumn"  prefWidth="740.0" text="Content"/>
                 </columns>
             </TableView>
 

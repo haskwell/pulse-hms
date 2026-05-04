@@ -1,10 +1,6 @@
 package com.pulsehms.doctor.repository;
 
-import com.pulsehms.shared.model.Appointment;
-import com.pulsehms.shared.model.Doctor;
-import com.pulsehms.shared.model.DoctorRecurringSchedule;
-import com.pulsehms.shared.model.Patient;
-import com.pulsehms.shared.model.VerificationRequest;
+import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -257,6 +253,93 @@ public class DoctorRepository {
                 appointments.add(a);
             }
             return new Response<>(true, "Appointments fetched successfully", appointments);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    // Fetches the single medical record header + all its details for a patient
+    public Response<MedicalRecord> getMedicalRecord(int patientID) {
+        String recordSql = """
+            SELECT RECORD_ID, PATIENT_ID, TITLE, CREATED_AT
+            FROM MEDICAL_RECORD
+            WHERE PATIENT_ID = ?
+            """;
+        String detailSql = """
+            SELECT RECORD_DETAIL_ID, TYPE, RECORD_ID, CONTENT
+            FROM MEDICAL_RECORD_DETAIL
+            WHERE RECORD_ID = ?
+            """;
+        try {
+            MedicalRecord record = null;
+
+            try (PreparedStatement stmt = conn.prepareStatement(recordSql)) {
+                stmt.setInt(1, patientID);
+                ResultSet rs = stmt.executeQuery();
+                if (rs.next()) {
+                    record = new MedicalRecord();
+                    record.setRecordId(rs.getInt("RECORD_ID"));
+                    record.setPatientId(rs.getInt("PATIENT_ID"));
+                    record.setTitle(rs.getString("TITLE"));
+                    record.setCreatedAt(rs.getTimestamp("CREATED_AT").toLocalDateTime());
+                }
+            }
+
+            if (record == null) {
+                return new Response<>(false, "No medical record found for this patient", null);
+            }
+
+            try (PreparedStatement stmt = conn.prepareStatement(detailSql)) {
+                stmt.setInt(1, record.getRecordId());
+                ResultSet rs = stmt.executeQuery();
+                List<MedicalRecordDetail> details = new ArrayList<>();
+                while (rs.next()) {
+                    MedicalRecordDetail detail = new MedicalRecordDetail();
+                    detail.setRecordDetailId(rs.getInt("RECORD_DETAIL_ID"));
+                    detail.setType(MedicalRecordDetail.RecordType.valueOf(rs.getString("TYPE")));
+                    detail.setRecordId(rs.getInt("RECORD_ID"));
+                    detail.setContent(rs.getString("CONTENT"));
+                    details.add(detail);
+                }
+                record.setDetails(details);
+            }
+
+            return new Response<>(true, "Medical record fetched successfully", record);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
+    // Looks up the patient's RECORD_ID then inserts a new detail row
+    public Response<Void> addMedicalRecordDetail(int patientID, String type, String content) {
+        String getRecordIdSql = "SELECT RECORD_ID FROM MEDICAL_RECORD WHERE PATIENT_ID = ?";
+        String insertDetailSql = """
+            INSERT INTO MEDICAL_RECORD_DETAIL (TYPE, RECORD_ID, CONTENT)
+            VALUES (?, ?, ?)
+            """;
+        try {
+            int recordId;
+            try (PreparedStatement stmt = conn.prepareStatement(getRecordIdSql)) {
+                stmt.setInt(1, patientID);
+                ResultSet rs = stmt.executeQuery();
+                if (!rs.next()) {
+                    return new Response<>(false, "No medical record found for patient ID " + patientID, null);
+                }
+                recordId = rs.getInt("RECORD_ID");
+            }
+
+            try (PreparedStatement stmt = conn.prepareStatement(insertDetailSql)) {
+                stmt.setString(1, type);
+                stmt.setInt(2, recordId);
+                stmt.setString(3, content);
+                int rows = stmt.executeUpdate();
+                if (rows > 0) return new Response<>(true, "Record detail added successfully", null);
+                else return new Response<>(false, "Failed to add record detail", null);
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
             return new Response<>(false, "Database error: " + e.getMessage(), null);

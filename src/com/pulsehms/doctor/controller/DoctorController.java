@@ -1,11 +1,7 @@
 package com.pulsehms.doctor.controller;
 
 import com.pulsehms.doctor.service.DoctorService;
-import com.pulsehms.shared.model.Appointment;
-import com.pulsehms.shared.model.Doctor;
-import com.pulsehms.shared.model.DoctorRecurringSchedule;
-import com.pulsehms.shared.model.Patient;
-import com.pulsehms.shared.model.VerificationRequest;
+import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -17,14 +13,12 @@ public class DoctorController {
     DoctorService doctorService = new DoctorService();
 
     public Response<Void> sendProfileUpdateRequest(Doctor updatedDoctor) {
-
         if (updatedDoctor.getSpecialization() == null || updatedDoctor.getSpecialization().isEmpty())
             return new Response<>(false, "Specialization cannot be empty", null);
         if (updatedDoctor.getQualification() == null || updatedDoctor.getQualification().isEmpty())
             return new Response<>(false, "Qualifications cannot be empty", null);
         if (updatedDoctor.getConsultationFee() < 0)
             return new Response<>(false, "Consultation fee cannot be negative", null);
-
         return doctorService.updateDoctorProfile(updatedDoctor);
     }
 
@@ -43,12 +37,10 @@ public class DoctorController {
             return new Response<>(false, "End time must be after start time", null);
 
         DoctorRecurringSchedule schedule = new DoctorRecurringSchedule();
-        assert Session.getCurrentDoctor() != null;
         schedule.setDoctorId(Session.getCurrentDoctor().getDoctorID());
         schedule.setDayOfWeek(dayOfWeek);
         schedule.setStartTime(startTime);
         schedule.setEndTime(endTime);
-
         return doctorService.addRecurringSlot(schedule);
     }
 
@@ -70,5 +62,17 @@ public class DoctorController {
 
     public Response<List<Appointment>> getAppointmentsForPatient(int patientId) {
         return doctorService.getAppointmentsForPatient(patientId);
+    }
+
+    public Response<MedicalRecord> getMedicalRecord(int patientID) {
+        return doctorService.getMedicalRecord(patientID);
+    }
+
+    public Response<Void> addMedicalRecord(int patientID, String type, String content) {
+        if (type == null || type.isEmpty())
+            return new Response<>(false, "Record type cannot be empty", null);
+        if (content == null || content.trim().isEmpty())
+            return new Response<>(false, "Content cannot be empty", null);
+        return doctorService.addMedicalRecordDetail(patientID, type, content);
     }
 }

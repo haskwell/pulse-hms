@@ -2,6 +2,8 @@ package com.pulsehms.doctor.ui;
 
 import com.pulsehms.doctor.controller.DoctorController;
 import com.pulsehms.shared.model.Appointment;
+import com.pulsehms.shared.model.MedicalRecord;
+import com.pulsehms.shared.model.MedicalRecordDetail;
 import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
@@ -45,15 +47,14 @@ public class DoctorPatientRecordsUI {
     @FXML private TableColumn<Appointment, String>  appointmentTypeColumn;
     @FXML private TableColumn<Appointment, String>  appointmentStatusColumn;
 
-    // Medical Record Details table
-    @FXML private TableView recordsTable;
-    @FXML private TableColumn recordDetailIdColumn;
-    @FXML private TableColumn recordTypeColumn;
-    @FXML private TableColumn recordIdColumn;
-    @FXML private TableColumn recordContentColumn;
+    // Medical Record Details table — typed to MedicalRecordDetail
+    @FXML private TableView<MedicalRecordDetail> recordsTable;
+    @FXML private TableColumn<MedicalRecordDetail, Integer> recordDetailIdColumn;
+    @FXML private TableColumn<MedicalRecordDetail, String>  recordTypeColumn;
+    @FXML private TableColumn<MedicalRecordDetail, String>  recordContentColumn;
 
     // Add new record entry
-    @FXML private ComboBox recordTypeCombo;
+    @FXML private ComboBox<String> recordTypeCombo;
     @FXML private TextArea notesArea;
 
     @FXML private Label statusLabel;
@@ -91,11 +92,18 @@ public class DoctorPatientRecordsUI {
         appointmentStatusColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().getStatus()));
 
-        // Sort appointments by slot time ascending
         appointmentSlotColumn.setSortType(TableColumn.SortType.ASCENDING);
         appointmentsTable.getSortOrder().add(appointmentSlotColumn);
 
-        // On patient row selection — update labels and load appointments
+        // Wire medical record details columns
+        recordDetailIdColumn.setCellValueFactory(data ->
+                new SimpleIntegerProperty(data.getValue().getRecordDetailId()).asObject());
+        recordTypeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getType().name()));
+        recordContentColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getContent()));
+
+        // On patient row selection — update labels, load appointments, clear old records
         patientsTable.getSelectionModel().selectedItemProperty().addListener(
                 (obs, oldVal, newVal) -> {
                     selectedPatient = newVal;
@@ -103,17 +111,15 @@ public class DoctorPatientRecordsUI {
                         selectedPatientNameLabel.setText(newVal.getFirstName() + " " + newVal.getLastName());
                         selectedPatientIdLabel.setText(String.valueOf(newVal.getPatientID()));
                         loadAppointmentsForPatient(newVal.getPatientID());
-                        recordsTable.getItems().clear();
+                        loadMedicalRecords(newVal.getPatientID());
                     }
                 }
         );
 
-        // Populate record type combo from schema enum
         recordTypeCombo.setItems(FXCollections.observableArrayList(
                 "Consultation", "Lab", "Radiology", "Discharge", "Other"
         ));
 
-        // Load all patients on open
         loadAllPatients();
     }
 
@@ -123,6 +129,17 @@ public class DoctorPatientRecordsUI {
             patientsTable.setItems(FXCollections.observableArrayList(res.data()));
         } else {
             statusLabel.setText(res.message());
+        }
+    }
+
+    // Fetches the single MedicalRecord and populates the details table from its details list
+    private void loadMedicalRecords(int patientID) {
+        recordsTable.getItems().clear();
+        Response<MedicalRecord> res = doctorController.getMedicalRecord(patientID);
+        if (res.success() && res.data().getDetails() != null) {
+            recordsTable.setItems(FXCollections.observableArrayList(res.data().getDetails()));
+        } else {
+            statusLabel.setText(res.success() ? "No record entries yet." : res.message());
         }
     }
 
@@ -157,6 +174,7 @@ public class DoctorPatientRecordsUI {
         recordsTable.getItems().clear();
         selectedPatientNameLabel.setText("-");
         selectedPatientIdLabel.setText("-");
+        selectedPatient = null;
         loadAllPatients();
         statusLabel.setText("");
     }
@@ -167,7 +185,7 @@ public class DoctorPatientRecordsUI {
             statusLabel.setText("Please select a patient first.");
             return;
         }
-        String type = (String) recordTypeCombo.getValue();
+        String type = recordTypeCombo.getValue();
         String content = notesArea.getText().trim();
 
         if (type == null || type.isEmpty()) {
@@ -179,12 +197,15 @@ public class DoctorPatientRecordsUI {
             return;
         }
 
-        // TODO: wire to addMedicalRecord in controller once implemented
-        System.out.println("Adding record for patient: " + selectedPatient.getPatientID());
-        System.out.println("Type: " + type + " | Content: " + content);
-        statusLabel.setText("Record added successfully.");
-        notesArea.clear();
-        recordTypeCombo.setValue(null);
+        Response<Void> res = doctorController.addMedicalRecord(selectedPatient.getPatientID(), type, content);
+        if (res.success()) {
+            statusLabel.setText("Record added successfully.");
+            notesArea.clear();
+            recordTypeCombo.setValue(null);
+            loadMedicalRecords(selectedPatient.getPatientID()); // refresh table
+        } else {
+            statusLabel.setText("Failed to add record: " + res.message());
+        }
     }
 
     @FXML

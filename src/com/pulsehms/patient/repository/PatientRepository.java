@@ -30,23 +30,28 @@ public class PatientRepository {
     public Response<Void> addPatient(Patient patient) {
 
         String insertUserQuery = """
-            INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS,
-                               PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Patient')
-            """;
+        INSERT INTO USERS (USERNAME, FIRST_NAME, LAST_NAME, CNIC, EMAIL_ADDRESS,
+                           PHONE_NUMBER, PASSWORD_HASH, GENDER, ROLE)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Patient')
+        """;
 
         String insertPatientQuery = """
-            INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY,
-                                 EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG,
-                                 ALLERGIES, DISEASES, MEDICATIONS)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+        INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY,
+                             EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG,
+                             ALLERGIES, DISEASES, MEDICATIONS)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
+
+        // NEW: auto-create the medical record
+        String insertMedicalRecordQuery = """
+        INSERT INTO MEDICAL_RECORD (PATIENT_ID, TITLE)
+        VALUES (?, ?)
+        """;
 
         try {
             conn.setAutoCommit(false);
 
-            System.out.println("DEBUG: Inserting user - " + patient.getUsername());
-
+            // --- Step 1: Insert into USERS ---
             PreparedStatement userStmt = conn.prepareStatement(
                     insertUserQuery, Statement.RETURN_GENERATED_KEYS);
             userStmt.setString(1, patient.getUsername());
@@ -57,21 +62,18 @@ public class PatientRepository {
             userStmt.setString(6, patient.getPhoneNumber());
             userStmt.setString(7, patient.getPasswordHash());
             userStmt.setString(8, patient.getGender());
-
-            int userRows = userStmt.executeUpdate();
-            System.out.println("DEBUG: USERS rows inserted = " + userRows);
+            userStmt.executeUpdate();
 
             ResultSet keys = userStmt.getGeneratedKeys();
-            int userId = -1;
-            if (keys.next()) userId = keys.getInt(1);
-            System.out.println("DEBUG: Generated USER_ID = " + userId);
-
-            if (userId == -1) {
+            if (!keys.next()) {
                 conn.rollback();
                 return new Response<>(false, "Failed to retrieve generated user ID.", null);
             }
+            int userId = keys.getInt(1);
 
-            PreparedStatement patientStmt = conn.prepareStatement(insertPatientQuery);
+            // --- Step 2: Insert into PATIENT ---
+            PreparedStatement patientStmt = conn.prepareStatement(
+                    insertPatientQuery, Statement.RETURN_GENERATED_KEYS);
             patientStmt.setInt   (1,  userId);
             patientStmt.setDate  (2,  Date.valueOf(patient.getDob()));
             patientStmt.setString(3,  patient.getBloodGroup());
@@ -84,16 +86,25 @@ public class PatientRepository {
             patientStmt.setString(10, patient.getAllergies());
             patientStmt.setString(11, patient.getDiseases());
             patientStmt.setString(12, patient.getMedications());
+            patientStmt.executeUpdate();
 
-            int patientRows = patientStmt.executeUpdate();
-            System.out.println("DEBUG: PATIENT rows inserted = " + patientRows);
+            ResultSet patientKeys = patientStmt.getGeneratedKeys();
+            if (!patientKeys.next()) {
+                conn.rollback();
+                return new Response<>(false, "Failed to retrieve generated patient ID.", null);
+            }
+            int patientId = patientKeys.getInt(1);
+
+            // --- Step 3: Auto-create Medical Record ---
+            PreparedStatement mrStmt = conn.prepareStatement(insertMedicalRecordQuery);
+            mrStmt.setInt   (1, patientId);
+            mrStmt.setString(2, patient.getFirstName() + " " + patient.getLastName() + "'s Medical Record");
+            mrStmt.executeUpdate();
 
             conn.commit();
-            System.out.println("DEBUG: Transaction committed successfully.");
-            return new Response<>(true, "Patient added successfully.", null);
+            return new Response<>(true, "Patient registered successfully.", null);
 
         } catch (Exception e) {
-            System.out.println("DEBUG: Exception caught - " + e.getMessage());
             e.printStackTrace();
             try { conn.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
             return new Response<>(false, e.getMessage(), null);
@@ -101,7 +112,6 @@ public class PatientRepository {
             try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
-
     public Response<List<Doctor>> searchDoctors(String speciality, String name) {
         List<Doctor> doctors = new ArrayList<>();
         StringBuilder query = new StringBuilder("""
