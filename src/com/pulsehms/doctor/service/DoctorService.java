@@ -80,6 +80,23 @@ public class DoctorService {
         return doctorRepository.createPrescription(appointmentId, prescriptionDetails, notes);
     }
 
+    public Response<Prescription> getPrescriptionByAppointment(int appointmentId) {
+        return doctorRepository.getPrescriptionByAppointment(appointmentId);
+    }
+
+    public Response<List<PrescriptionDetail>> getPrescriptionDetails(int prescriptionId) {
+        return doctorRepository.getPrescriptionDetails(prescriptionId);
+    }
+
+    public Response<Void> updatePrescription(int prescriptionId, List<PrescriptionDetail> prescriptionDetails, String notes) {
+        if (prescriptionId <= 0)
+            return new Response<>(false, "Invalid prescription ID", null);
+        if (prescriptionDetails == null || prescriptionDetails.isEmpty())
+            return new Response<>(false, "Prescription details cannot be empty", null);
+        
+        return doctorRepository.updatePrescription(prescriptionId, prescriptionDetails, notes);
+    }
+
     public Response<Void> completeAppointment(int appointmentId) {
         if (appointmentId <= 0)
             return new Response<>(false, "Invalid appointment ID", null);

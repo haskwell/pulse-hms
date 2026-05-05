@@ -97,6 +97,18 @@ public class DoctorController {
         return doctorService.getPatientBedAssignment(patientId);
     }
 
+    public Response<Prescription> getPrescriptionByAppointment(int appointmentId) {
+        return doctorService.getPrescriptionByAppointment(appointmentId);
+    }
+
+    public Response<List<PrescriptionDetail>> getPrescriptionDetails(int prescriptionId) {
+        return doctorService.getPrescriptionDetails(prescriptionId);
+    }
+
+    public Response<Void> updatePrescription(int prescriptionId, List<PrescriptionDetail> prescriptionDetails, String notes) {
+        return doctorService.updatePrescription(prescriptionId, prescriptionDetails, notes);
+    }
+
     public Response<List<Medicine>> getAllMedicines() {
         return doctorService.getAllMedicines();
     }

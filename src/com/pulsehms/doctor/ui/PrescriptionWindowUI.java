@@ -3,6 +3,7 @@ package com.pulsehms.doctor.ui;
 import com.pulsehms.doctor.controller.DoctorController;
 import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.Medicine;
+import com.pulsehms.shared.model.Prescription;
 import com.pulsehms.shared.model.PrescriptionDetail;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
@@ -58,6 +59,7 @@ public class PrescriptionWindowUI {
 
     private Appointment selectedAppointment;
     private Medicine selectedMedicine;
+    private Prescription existingPrescription;
     private final DoctorController doctorController = new DoctorController();
 
     @FXML
@@ -153,11 +155,34 @@ public class PrescriptionWindowUI {
         appointmentIdLabel.setText(String.valueOf(appointment.getAppointmentID()));
         patientNameLabel.setText("Loading...");
         
-        Response<String> res = doctorController.getPatientName(appointment.getPatientID());
-        if (res.success()) {
-            patientNameLabel.setText(res.data());
+        Response<String> patientRes = doctorController.getPatientName(appointment.getPatientID());
+        if (patientRes.success()) {
+            patientNameLabel.setText(patientRes.data());
         } else {
             patientNameLabel.setText("Unknown Patient");
+        }
+        
+        // Check for existing prescription
+        loadExistingPrescription();
+    }
+
+    private void loadExistingPrescription() {
+        Response<Prescription> presRes = doctorController.getPrescriptionByAppointment(selectedAppointment.getAppointmentID());
+        if (presRes.success()) {
+            existingPrescription = presRes.data();
+            notesArea.setText(existingPrescription.getNotes() != null ? existingPrescription.getNotes() : "");
+            
+            // Load prescription details
+            Response<List<PrescriptionDetail>> detailsRes = doctorController.getPrescriptionDetails(existingPrescription.getPresID());
+            if (detailsRes.success()) {
+                prescriptionItemsTable.setItems(FXCollections.observableArrayList(detailsRes.data()));
+                statusLabel.setText("Existing prescription loaded for editing");
+            }
+        } else {
+            existingPrescription = null;
+            prescriptionItemsTable.getItems().clear();
+            notesArea.clear();
+            statusLabel.setText("Creating new prescription");
         }
     }
 
@@ -248,18 +273,35 @@ public class PrescriptionWindowUI {
         }
 
         String notes = notesArea.getText().trim();
-        Response<Void> res = doctorController.createPrescription(
-                selectedAppointment.getAppointmentID(),
-                prescriptionItemsTable.getItems(),
-                notes.isEmpty() ? null : notes
-        );
+        Response<Void> res;
+
+        if (existingPrescription != null) {
+            // Update existing prescription
+            res = doctorController.updatePrescription(
+                    existingPrescription.getPresID(),
+                    prescriptionItemsTable.getItems(),
+                    notes.isEmpty() ? null : notes
+            );
+        } else {
+            // Create new prescription
+            res = doctorController.createPrescription(
+                    selectedAppointment.getAppointmentID(),
+                    prescriptionItemsTable.getItems(),
+                    notes.isEmpty() ? null : notes
+            );
+        }
 
         if (res.success()) {
-            statusLabel.setText("Prescription created successfully!");
-            prescriptionItemsTable.getItems().clear();
-            notesArea.clear();
+            String action = existingPrescription != null ? "updated" : "created";
+            statusLabel.setText("Prescription " + action + " successfully!");
+            
+            // If creating new prescription, reload to set existingPrescription
+            if (existingPrescription == null) {
+                loadExistingPrescription();
+            }
         } else {
-            statusLabel.setText("Failed to create prescription: " + res.message());
+            String action = existingPrescription != null ? "update" : "create";
+            statusLabel.setText("Failed to " + action + " prescription: " + res.message());
         }
     }
 
