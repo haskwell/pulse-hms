@@ -1,0 +1,276 @@
+/* ════════════════════════════════════════════════════════════════
+   PulseHMS  ·  auth.css
+   Theme: Dark Luxury Medical  ·  Deep Navy · Teal Glow · Gold Type
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   ROOT
+   ───────────────────────────────────────── */
+.root-pane {
+    -fx-background-color: #07101C;
+}
+
+/* ─────────────────────────────────────────
+   BACKGROUND ORBS
+   ───────────────────────────────────────── */
+.orb-teal-large {
+    -fx-fill:   #00C8B418;
+    -fx-effect: dropshadow(gaussian, #00C8B450, 120, 0.35, 0, 0);
+}
+
+.orb-blue-medium {
+    -fx-fill:   #0059FF15;
+    -fx-effect: dropshadow(gaussian, #0059FF45, 90, 0.28, 0, 0);
+}
+
+.orb-teal-small {
+    -fx-fill:   #00C8B420;
+    -fx-effect: dropshadow(gaussian, #00C8B460, 50, 0.4, 0, 0);
+}
+
+.orb-blue-small {
+    -fx-fill:   #0059FF1A;
+    -fx-effect: dropshadow(gaussian, #0059FF55, 35, 0.3, 0, 0);
+}
+
+/* Subtle grid overlay — nearly invisible texture */
+.grid-overlay {
+    -fx-fill: transparent;
+}
+
+/* ─────────────────────────────────────────
+   CARD SHELL
+   ───────────────────────────────────────── */
+.card {
+    -fx-background-color:
+            linear-gradient(to bottom,
+            rgba(14, 28, 46, 0.96) 0%,
+            rgba(8,  16, 28, 0.98) 100%);
+    -fx-background-radius: 22;
+    -fx-border-color:
+            linear-gradient(to bottom,
+            rgba(0, 200, 180, 0.40),
+            rgba(0, 200, 180, 0.08));
+    -fx-border-radius: 22;
+    -fx-border-width: 1.2;
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,0,0,0.75), 70, 0.15, 0, 24),
+            dropshadow(gaussian, rgba(0,200,180,0.12), 40, 0, 0, 0);
+}
+
+/* ─────────────────────────────────────────
+   CARD HEADER
+   ───────────────────────────────────────── */
+.card-header {
+    -fx-background-color:
+            linear-gradient(to bottom right,
+            rgba(0, 200, 180, 0.09),
+            rgba(0,  90, 255, 0.05));
+    -fx-background-radius: 22 22 0 0;
+    -fx-padding: 40 44 30 44;
+}
+
+.logo-glyph {
+    -fx-font-size:   46;
+    -fx-text-fill:   #00D4B8;
+    -fx-font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    -fx-effect:
+            dropshadow(gaussian, #00D4B8, 28, 0.55, 0, 0),
+            dropshadow(gaussian, #00D4B8, 12, 0.80, 0, 0);
+}
+
+.brand-title {
+    -fx-font-size:   30;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", "Palatino Linotype", serif;
+    -fx-text-fill:   #F0F8FF;
+    -fx-effect:      dropshadow(gaussian, rgba(0,0,0,0.6), 6, 0, 0, 2);
+}
+
+.brand-subtitle {
+    -fx-font-size:   9.5;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill:   #3D6080;
+    -fx-font-weight: normal;
+}
+
+/* ─────────────────────────────────────────
+   ACCENT DIVIDER BAR
+   ───────────────────────────────────────── */
+.accent-bar {
+    -fx-min-height:       2;
+    -fx-pref-height:      2;
+    -fx-background-color:
+            linear-gradient(to right,
+            transparent 0%,
+            #00C8B4     35%,
+            #00A0FF     65%,
+            transparent 100%);
+    -fx-opacity: 0.55;
+}
+
+/* ─────────────────────────────────────────
+   CARD BODY
+   ───────────────────────────────────────── */
+.card-body {
+    -fx-padding: 30 40 20 40;
+}
+
+.form-title {
+    -fx-font-size:   18;
+    -fx-font-weight: bold;
+    -fx-font-family: "Georgia", serif;
+    -fx-text-fill:   #D8EBF8;
+    -fx-padding:     0 0 2 0;
+}
+
+.form-caption {
+    -fx-font-size:   12;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill:   #3D6080;
+    -fx-padding:     0 0 22 0;
+}
+
+/* ─────────────────────────────────────────
+   FIELDS GROUP
+   ───────────────────────────────────────── */
+.fields-group {
+    -fx-spacing:     13;
+    -fx-padding:     0 0 20 0;
+}
+
+/* ─────────────────────────────────────────
+   INPUT FIELDS  (TextField + PasswordField)
+   ───────────────────────────────────────── */
+.input-field {
+    -fx-background-color: #0C1B2B;
+    -fx-background-radius: 11;
+    -fx-border-color:     #1B3452;
+    -fx-border-radius:    11;
+    -fx-border-width:     1.4;
+    -fx-text-fill:        #E8F4FF;
+    -fx-prompt-text-fill: #2C4D68;
+    -fx-font-size:        14;
+    -fx-font-family:      "Arial", sans-serif;
+    -fx-padding:          13 16 13 16;
+    -fx-pref-height:      48;
+}
+
+.input-field:hover {
+    -fx-border-color:     #274B6E;
+    -fx-background-color: #0D1F30;
+}
+
+.input-field:focused {
+    -fx-background-color: #0E2135;
+    -fx-border-color:     #00C8B4;
+    -fx-border-width:     1.8;
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,200,180,0.35), 14, 0, 0, 0);
+}
+
+/* ─────────────────────────────────────────
+   BUTTONS GROUP
+   ───────────────────────────────────────── */
+.buttons-group {
+    -fx-spacing:     11;
+    -fx-padding:     0 0 18 0;
+}
+
+/* ─── Primary button ─── */
+.btn-primary {
+    -fx-background-color:
+            linear-gradient(to bottom, #00D4BC, #009E8E);
+    -fx-background-radius: 11;
+    -fx-border-width:   0;
+    -fx-text-fill:      #06111D;
+    -fx-font-size:      12.5;
+    -fx-font-weight:    bold;
+    -fx-font-family:    "Arial", sans-serif;
+    -fx-pref-height:    48;
+    -fx-padding:        12 24 12 24;
+    -fx-cursor:         hand;
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,200,180,0.50), 18, 0.3, 0, 5);
+}
+
+.btn-primary:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #00E0C8, #00AE9C);
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,200,180,0.70), 24, 0.40, 0, 7);
+}
+
+.btn-primary:pressed {
+    -fx-background-color:
+            linear-gradient(to bottom, #009E8E, #007A6C);
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,200,180,0.30), 8, 0.15, 0, 2);
+}
+
+/* ─── Secondary / ghost button ─── */
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-background-radius: 11;
+    -fx-border-color:     #1B3452;
+    -fx-border-radius:    11;
+    -fx-border-width:     1.4;
+    -fx-text-fill:        #5B7A9A;
+    -fx-font-size:        13;
+    -fx-font-family:      "Arial", sans-serif;
+    -fx-pref-height:      48;
+    -fx-padding:          12 24 12 24;
+    -fx-cursor:           hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: rgba(0, 200, 180, 0.06);
+    -fx-border-color:     rgba(0, 200, 180, 0.45);
+    -fx-text-fill:        #00C8B4;
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,200,180,0.18), 10, 0, 0, 0);
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: rgba(0, 200, 180, 0.10);
+    -fx-border-color:     rgba(0, 200, 180, 0.60);
+    -fx-text-fill:        #00DECA;
+}
+
+/* ─────────────────────────────────────────
+   FEEDBACK MESSAGE LABEL
+   ───────────────────────────────────────── */
+.message-label {
+    -fx-font-size:   12;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill:   #FF5E5E;
+    -fx-alignment:   center;
+    -fx-padding:     2 0 4 0;
+    -fx-min-height:  18;
+}
+
+/* Add .message-success in Java for green feedback */
+.message-success {
+    -fx-text-fill: #00C8B4;
+}
+
+/* ─────────────────────────────────────────
+   CARD FOOTER
+   ───────────────────────────────────────── */
+.card-footer {
+    -fx-background-color:
+            linear-gradient(to right,
+            rgba(0,200,180,0.00),
+            rgba(0,200,180,0.04),
+            rgba(0,200,180,0.00));
+    -fx-background-radius: 0 0 22 22;
+    -fx-border-color:      rgba(0, 200, 180, 0.10) transparent transparent transparent;
+    -fx-border-width:      1 0 0 0;
+    -fx-padding:           14 44 18 44;
+}
+
+.footer-text {
+    -fx-font-size:   9.5;
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill:   #1E3A52;
+}
