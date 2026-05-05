@@ -56,6 +56,16 @@ public class DoctorService {
         return doctorRepository.addMedicalRecordDetail(patientID, type, content);
     }
 
+    public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
+        return doctorRepository.submitAdmissionDischargeRequest(patientId, orderType, reason);
+    }
+
+    public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
+        return doctorRepository.getMyAdmissionDischargeRequests();
+    }
+
+    public Response<String> getPatientBedAssignment(int patientId) {
+        return doctorRepository.getPatientBedAssignment(patientId);
     public Response<List<Medicine>> getAllMedicines() {
         return doctorRepository.getAllMedicines();
     }

@@ -35,9 +35,7 @@
             <columns>
                 <TableColumn fx:id="pIdColumn" text="Patient ID"/>
                 <TableColumn fx:id="pNameColumn" prefWidth="200.0" text="Patient Name"/>
-                <TableColumn fx:id="pCnicColumn" prefWidth="150.0" text="CNIC"/>
                 <TableColumn fx:id="pAgeColumn" prefWidth="60.0" text="Age"/>
-                <TableColumn fx:id="pStatusColumn" prefWidth="120.0" text="Current Status"/>
                 <TableColumn fx:id="pBedColumn" prefWidth="120.0" text="Bed No."/>
             </columns>
         </TableView>

@@ -76,6 +76,25 @@ public class DoctorController {
         return doctorService.addMedicalRecordDetail(patientID, type, content);
     }
 
+    public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
+        if (patientId <= 0)
+            return new Response<>(false, "Invalid patient ID", null);
+        if (orderType == null || orderType.isEmpty())
+            return new Response<>(false, "Order type cannot be empty", null);
+        if (!orderType.equals("Admission") && !orderType.equals("Discharge"))
+            return new Response<>(false, "Order type must be 'Admission' or 'Discharge'", null);
+        if (reason == null || reason.trim().isEmpty())
+            return new Response<>(false, "Reason cannot be empty", null);
+        
+        return doctorService.submitAdmissionDischargeRequest(patientId, orderType, reason);
+    }
+
+    public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
+        return doctorService.getMyAdmissionDischargeRequests();
+    }
+
+    public Response<String> getPatientBedAssignment(int patientId) {
+        return doctorService.getPatientBedAssignment(patientId);
     public Response<List<Medicine>> getAllMedicines() {
         return doctorService.getAllMedicines();
     }
