@@ -1,6 +1,7 @@
-package com.pulsehms.nurse.repository;
+package com.pulsehms.shared.repository;
 
-import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.model.NursePatientAssignment;
+import com.pulsehms.shared.model.PatientWithBed;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -8,27 +9,18 @@ import com.pulsehms.shared.util.Session;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NurseRepository {
+public class NurseAssignmentRepository extends BaseRepository {
 
-    private final Connection conn;
-
-    public NurseRepository() {
-        try {
-            conn = DBConnection.getConnection();
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Database connection failed", e);
-        }
+    public NurseAssignmentRepository() {
+        super();
     }
 
-    public Response<List<NursePatientAssignment>> getMyAssignedPatients() {
-        int nurseId = Session.getCurrentNurse().getNurseID();
+    public Response<List<NursePatientAssignment>> getMyAssignedPatients(int nurseId) {
         List<NursePatientAssignment> assignments = new ArrayList<>();
-        
+
         String sql = """
             SELECT 
                 npa.ASSIGNMENT_ID,
@@ -50,7 +42,7 @@ public class NurseRepository {
             WHERE npa.NURSE_ID = ? AND npa.IS_ACTIVE = 1
             ORDER BY npa.START_DATE DESC
             """;
-        
+
         try {
             PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, nurseId);
@@ -76,41 +68,6 @@ public class NurseRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-
-    public Response<List<Nurse>> getAvailableNurses() {
-        List<Nurse> nurses = new ArrayList<>();
-        String sql = """
-            SELECT n.NURSE_ID, n.USER_ID, n.DEPARTMENT_ID, n.SHIFT,
-                   u.FIRST_NAME, u.LAST_NAME, u.EMAIL_ADDRESS, u.PHONE_NUMBER
-            FROM NURSE n
-            JOIN USERS u ON n.USER_ID = u.USER_ID
-            WHERE u.IS_ACTIVE = 1
-            ORDER BY u.FIRST_NAME ASC
-            """;
-        
-        try {
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                Nurse nurse = new Nurse();
-                nurse.setNurseID(rs.getInt("NURSE_ID"));
-                nurse.setUserID(rs.getInt("USER_ID"));
-                nurse.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
-                nurse.setShift(rs.getString("SHIFT"));
-                // Use inherited User fields
-                nurse.setFirstName(rs.getString("FIRST_NAME"));
-                nurse.setLastName(rs.getString("LAST_NAME"));
-                nurse.setEmail(rs.getString("EMAIL_ADDRESS"));
-                nurse.setPhoneNumber(rs.getString("PHONE_NUMBER"));
-                nurses.add(nurse);
-            }
-            return new Response<>(true, "Available nurses retrieved successfully", nurses);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return new Response<>(false, "Database error: " + e.getMessage(), null);
-        }
-    }
-
     public Response<List<PatientWithBed>> getAdmittedPatientsWithoutNurse() {
         List<PatientWithBed> patients = new ArrayList<>();
         String sql = """
@@ -130,7 +87,7 @@ public class NurseRepository {
               )
             ORDER BY adr.PROCESSED_AT DESC
             """;
-        
+
         try {
             PreparedStatement stmt = conn.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery();
@@ -150,9 +107,7 @@ public class NurseRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-
-    public Response<List<PatientWithBed>> getMyAssignedPatientsAsPatient() {
-        int nurseId = Session.getCurrentNurse().getNurseID();
+    public Response<List<PatientWithBed>> getMyAssignedPatientsAsPatient(int nurseId) {
         List<PatientWithBed> patients = new ArrayList<>();
         String sql = """
             SELECT p.PATIENT_ID, p.USER_ID, p.DOB, p.BLOOD_GROUP, 
@@ -165,7 +120,7 @@ public class NurseRepository {
             WHERE npa.NURSE_ID = ? AND npa.IS_ACTIVE = 1
             ORDER BY npa.START_DATE DESC
             """;
-        
+
         try {
             Connection conn = DBConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -191,32 +146,31 @@ public class NurseRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-
     public Response<Void> assignNurseToPatient(int nurseId, int patientId, int bedId) {
         int staffId = Session.getCurrentStaff().getStaffID();
-        
+
         // First, deactivate any existing assignments for this patient
         String deactivateSql = """
             UPDATE NURSE_PATIENT_ASSIGNMENT 
             SET IS_ACTIVE = 0, END_DATE = CURDATE()
             WHERE PATIENT_ID = ? AND IS_ACTIVE = 1
             """;
-        
+
         // Then insert new assignment
         String insertSql = """
             INSERT INTO NURSE_PATIENT_ASSIGNMENT 
             (ASSIGNED_BY, NURSE_ID, PATIENT_ID, BED_ID, IS_ACTIVE, START_DATE)
             VALUES (?, ?, ?, ?, 1, CURDATE())
             """;
-        
+
         try {
             conn.setAutoCommit(false);
-            
+
             // Deactivate existing assignments
             PreparedStatement deactivateStmt = conn.prepareStatement(deactivateSql);
             deactivateStmt.setInt(1, patientId);
             deactivateStmt.executeUpdate();
-            
+
             // Insert new assignment
             PreparedStatement insertStmt = conn.prepareStatement(insertSql);
             insertStmt.setInt(1, staffId);
@@ -231,7 +185,7 @@ public class NurseRepository {
                 conn.rollback();
                 return new Response<>(false, "Failed to assign nurse to patient", null);
             }
-            
+
         } catch (Exception e) {
             try { conn.rollback(); } catch (Exception ex) { ex.printStackTrace(); }
             e.printStackTrace();
@@ -240,14 +194,13 @@ public class NurseRepository {
             try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
-
     public Response<Void> removeNurseAssignment(int assignmentId) {
         String sql = """
             UPDATE NURSE_PATIENT_ASSIGNMENT 
             SET IS_ACTIVE = 0, END_DATE = CURDATE()
             WHERE ASSIGNMENT_ID = ?
             """;
-        
+
         try {
             PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, assignmentId);
@@ -262,4 +215,5 @@ public class NurseRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
+
 }

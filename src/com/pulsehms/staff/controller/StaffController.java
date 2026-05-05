@@ -29,4 +29,29 @@ public class StaffController {
     public Response<Void> rejectAdmissionDischargeRequest(int orderId) {
         return staffService.rejectAdmissionDischargeRequest(orderId);
     }
+
+    public Response<List<Nurse>> getAvailableNurses() {
+        return staffService.getAvailableNurses();
+    }
+
+    public Response<List<PatientWithBed>> getAdmittedPatientsWithoutNurse() {
+        return staffService.getAdmittedPatientsWithoutNurse();
+    }
+    public Response<Void> assignNurseToPatient(int nurseId, int patientId, int bedId) {
+        if (nurseId <= 0)
+            return new Response<>(false, "Invalid nurse ID", null);
+        if (patientId <= 0)
+            return new Response<>(false, "Invalid patient ID", null);
+        if (bedId <= 0)
+            return new Response<>(false, "Invalid bed ID", null);
+
+        return staffService.assignNurseToPatient(nurseId, patientId, bedId);
+    }
+
+    public Response<Void> removeNurseAssignment(int assignmentId) {
+        if (assignmentId <= 0)
+            return new Response<>(false, "Invalid assignment ID", null);
+
+        return staffService.removeNurseAssignment(assignmentId);
+    }
 }

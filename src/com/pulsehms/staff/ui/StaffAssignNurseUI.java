@@ -5,6 +5,7 @@ import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
+import com.pulsehms.staff.controller.StaffController;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -43,8 +44,8 @@ public class StaffAssignNurseUI {
     @FXML private TableColumn<Nurse, String> nurseNameColumn;
     @FXML private TableColumn<Nurse, String> nurseDepartmentColumn;
     @FXML private TableColumn<Nurse, String> nurseShiftColumn;
-    
-    private final NurseController nurseController = new NurseController();
+
+    private final StaffController staffController = new StaffController();
     private PatientWithBed selectedPatient;
     private Nurse selectedNurse;
     
@@ -110,7 +111,7 @@ public class StaffAssignNurseUI {
     }
     
     private void loadPatientsWithoutNurse() {
-        Response<List<PatientWithBed>> response = nurseController.getAdmittedPatientsWithoutNurse();
+        Response<List<PatientWithBed>> response = staffController.getAdmittedPatientsWithoutNurse();
         if (response.success()) {
             patientsWithoutNurseTable.setItems(FXCollections.observableArrayList(response.data()));
         } else {
@@ -119,7 +120,7 @@ public class StaffAssignNurseUI {
     }
     
     private void loadAvailableNurses() {
-        Response<List<Nurse>> response = nurseController.getAvailableNurses();
+        Response<List<Nurse>> response = staffController.getAvailableNurses();
         if (response.success()) {
             availableNursesTable.setItems(FXCollections.observableArrayList(response.data()));
         } else {
@@ -141,7 +142,7 @@ public class StaffAssignNurseUI {
             return;
         }
         
-        Response<Void> response = nurseController.assignNurseToPatient(
+        Response<Void> response = staffController.assignNurseToPatient(
                 selectedNurse.getNurseID(), 
                 selectedPatient.getPatientId(), 
                 bedId);
@@ -162,7 +163,7 @@ public class StaffAssignNurseUI {
             return;
         }
 
-        Response<List<PatientWithBed>> response = nurseController.getAdmittedPatientsWithoutNurse();
+        Response<List<PatientWithBed>> response = staffController.getAdmittedPatientsWithoutNurse();
         if (response.success()) {
             List<PatientWithBed> filtered = response.data().stream()
                 .filter(p -> p.getFullName().toLowerCase().contains(query.toLowerCase()) ||
@@ -183,7 +184,7 @@ public class StaffAssignNurseUI {
             return;
         }
 
-        Response<List<Nurse>> response = nurseController.getAvailableNurses();
+        Response<List<Nurse>> response = staffController.getAvailableNurses();
         if (response.success()) {
             List<Nurse> filtered = response.data().stream()
                 .filter(n -> (n.getFirstName() + " " + n.getLastName()).toLowerCase().contains(query.toLowerCase()) ||

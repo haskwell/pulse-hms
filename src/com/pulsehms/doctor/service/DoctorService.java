@@ -1,6 +1,6 @@
 package com.pulsehms.doctor.service;
 
-import com.pulsehms.doctor.repository.DoctorRepository;
+import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
@@ -10,82 +10,88 @@ import java.util.List;
 public class DoctorService {
 
     DoctorRepository doctorRepository = new DoctorRepository();
+    VerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
+    DoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
+    AppointmentRepository appointmentRepository = new AppointmentRepository();
+    PatientRepository patientRepository = new PatientRepository();
+    AdmissionDischargeRepository  admissionDischargeRepository = new AdmissionDischargeRepository();
+    PrescriptionRepository prescriptionRepository = new PrescriptionRepository();
 
     public Response<Void> updateDoctorProfile(Doctor updatedDoctor) {
         Doctor currentDoctor = Session.getCurrentDoctor();
-        return doctorRepository.sendVerificationRequest(updatedDoctor, currentDoctor);
+        return verificationRequestRepository.sendVerificationRequest(updatedDoctor, currentDoctor);
     }
 
     public Response<List<VerificationRequest>> showUnseenVerificationRequests() {
-        return doctorRepository.getUnseenVerificationRequests();
+        return verificationRequestRepository.getUnseenVerificationRequests();
     }
 
     public Response<Void> addRecurringSlot(DoctorRecurringSchedule schedule) {
-        return doctorRepository.addRecurringSlot(schedule);
+        return doctorSlotRepository.addRecurringSlot(schedule);
     }
 
     public Response<List<DoctorRecurringSchedule>> getRecurringSlots() {
         int doctorId = Session.getCurrentDoctor().getDoctorID();
-        return doctorRepository.getRecurringSlots(doctorId);
+        return doctorSlotRepository.getRecurringSlots(doctorId);
     }
 
     public Response<Void> generateSlotsForNextFourWeeks() {
         int doctorId = Session.getCurrentDoctor().getDoctorID();
-        return doctorRepository.generateSlotsForNextFourWeeks(doctorId);
+        return doctorSlotRepository.generateSlotsForNextFourWeeks(doctorId);
     }
 
     public Response<Void> removeRecurringSlot(int scheduleId) {
-        return doctorRepository.removeRecurringSlot(scheduleId);
+        return doctorSlotRepository.removeRecurringSlot(scheduleId);
     }
 
     public Response<List<Patient>> getPatients() {
         int doctorId = Session.getCurrentDoctor().getDoctorID();
-        return doctorRepository.getPatients(doctorId);
+        return patientRepository.getPatients(doctorId);
     }
 
     public Response<List<Appointment>> getAppointmentsForPatient(int patientId) {
         int doctorId = Session.getCurrentDoctor().getDoctorID();
-        return doctorRepository.getAppointmentsForPatient(patientId, doctorId);
+        return appointmentRepository.getAppointmentsForPatient(patientId, doctorId);
     }
 
     public Response<MedicalRecord> getMedicalRecord(int patientID) {
-        return doctorRepository.getMedicalRecord(patientID);
+        return patientRepository.getMedicalRecord(patientID);
     }
 
     public Response<Void> addMedicalRecordDetail(int patientID, String type, String content) {
-        return doctorRepository.addMedicalRecordDetail(patientID, type, content);
+        return patientRepository.addMedicalRecordDetail(patientID, type, content);
     }
 
     public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
-        return doctorRepository.submitAdmissionDischargeRequest(patientId, orderType, reason);
+        return admissionDischargeRepository.submitAdmissionDischargeRequest(patientId, orderType, reason);
     }
 
     public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
-        return doctorRepository.getMyAdmissionDischargeRequests();
+        return admissionDischargeRepository.getMyAdmissionDischargeRequests();
     }
 
     public Response<String> getPatientBedAssignment(int patientId) {
-        return doctorRepository.getPatientBedAssignment(patientId);
+        return admissionDischargeRepository.getPatientBedAssignment(patientId);
     }
 
     public Response<List<Medicine>> getAllMedicines() {
-        return doctorRepository.getAllMedicines();
+        return prescriptionRepository.getAllMedicines();
     }
 
     public Response<String> getPatientName(int patientId) {
-        return doctorRepository.getPatientName(patientId);
+        return patientRepository.getPatientName(patientId);
     }
 
     public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
-        return doctorRepository.createPrescription(appointmentId, prescriptionDetails, notes);
+        return prescriptionRepository.createPrescription(appointmentId, prescriptionDetails, notes);
     }
 
     public Response<Prescription> getPrescriptionByAppointment(int appointmentId) {
-        return doctorRepository.getPrescriptionByAppointment(appointmentId);
+        return prescriptionRepository.getPrescriptionByAppointment(appointmentId);
     }
 
     public Response<List<PrescriptionDetail>> getPrescriptionDetails(int prescriptionId) {
-        return doctorRepository.getPrescriptionDetails(prescriptionId);
+        return prescriptionRepository.getPrescriptionDetails(prescriptionId);
     }
 
     public Response<Void> updatePrescription(int prescriptionId, List<PrescriptionDetail> prescriptionDetails, String notes) {
@@ -94,13 +100,13 @@ public class DoctorService {
         if (prescriptionDetails == null || prescriptionDetails.isEmpty())
             return new Response<>(false, "Prescription details cannot be empty", null);
         
-        return doctorRepository.updatePrescription(prescriptionId, prescriptionDetails, notes);
+        return prescriptionRepository.updatePrescription(prescriptionId, prescriptionDetails, notes);
     }
 
     public Response<Void> completeAppointment(int appointmentId) {
         if (appointmentId <= 0)
             return new Response<>(false, "Invalid appointment ID", null);
         
-        return doctorRepository.completeAppointment(appointmentId);
+        return appointmentRepository.completeAppointment(appointmentId);
     }
 }

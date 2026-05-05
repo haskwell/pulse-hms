@@ -1,6 +1,6 @@
 package com.pulsehms.patient.service;
 
-import com.pulsehms.patient.repository.PatientRepository;
+import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
 
@@ -10,6 +10,9 @@ import java.util.List;
 public class PatientService {
 
     PatientRepository patientRepository = new PatientRepository();
+    DoctorRepository doctorRepository = new DoctorRepository();
+    AppointmentRepository appointmentRepository = new AppointmentRepository();
+    DoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
 
     public Response<Void> registerPatient(
             String firstname, String lastname, String username, String cnic, String email, String phone,
@@ -64,28 +67,27 @@ public class PatientService {
         return new Response<>(true, "Patient registered successfully.", repoResponse.data());
     }
     public Response<List<Doctor>> searchDoctors(String speciality, String name) {
-        return patientRepository.searchDoctors(speciality, name);
+        return doctorRepository.searchDoctors(speciality, name);
     }
     public Response<List<String>> getSpecialities() {
-        return patientRepository.getSpecialities();
+        return doctorRepository.getSpecialities();
     }
     public Response<List<DoctorSlot>> getAvailableSlots(int doctorID, String date) {
-        return patientRepository.getAvailableSlots(doctorID, date);
+        return doctorSlotRepository.getAvailableSlots(doctorID, date);
     }
     public Response<Void> bookAppointment(int doctorID, int slotID) {
-        return patientRepository.bookAppointment(doctorID, slotID);
+        return appointmentRepository.bookAppointment(doctorID, slotID);
     }
 
     public Response<Void> bookAppointment(int doctorID, int slotID, int patientID, int bookedByUserID) {
-        return patientRepository.bookAppointment(doctorID, slotID, patientID, bookedByUserID);
+        return appointmentRepository.bookAppointment(doctorID, slotID, patientID, bookedByUserID);
     }
     public Response<Void> cancelAppointment(int appointmentID) {
-        return patientRepository.cancelAppointment(appointmentID);
+        return appointmentRepository.cancelAppointment(appointmentID);
     }
     public Response<List<Appointment>> getMyAppointments() {
-        return patientRepository.getMyAppointments();
+        return appointmentRepository.getMyAppointments();
     }
-
     public Response<Patient> findPatientByCNIC(String cnic) {
         return patientRepository.findPatientByCNIC(cnic);
     }

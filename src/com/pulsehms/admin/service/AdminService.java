@@ -1,8 +1,7 @@
 package com.pulsehms.admin.service;
 
-import com.pulsehms.admin.repository.AdminRepository;
-import com.pulsehms.patient.repository.PatientRepository;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -12,21 +11,26 @@ import java.util.List;
 public class AdminService {
 
     private final AdminRepository adminRepository = new AdminRepository();
+    private final NurseRepository nurseRepository = new NurseRepository();
+    private final StaffRepository staffRepository = new StaffRepository();
+    private final DoctorRepository doctorRepository = new DoctorRepository();
+    private final VerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
+
     private final PatientRepository patientRepository = new PatientRepository();
 
     public Response<Void> approveRequest(int requestID, int doctorID) {
         int adminID = Session.getCurrentUser().getUserID();
-        Response<Void> res = adminRepository.approveRequest(requestID, adminID, doctorID);
+        Response<Void> res = verificationRequestRepository.approveRequest(requestID, adminID, doctorID);
         if (res.success()) {
-            VerificationRequest vr = adminRepository.getRequestByID(requestID).data();
-            Doctor doctor = adminRepository.getDoctorByID(doctorID).data();
+            VerificationRequest vr = verificationRequestRepository.getRequestByID(requestID).data();
+            Doctor doctor = doctorRepository.getDoctorByID(doctorID).data();
 
             doctor.setSpecialization(vr.getSpecialization());
             doctor.setAboutMe(vr.getAboutMe());
             doctor.setQualification(vr.getQualification());
             doctor.setConsultationFee(vr.getConsultationFee());
 
-            Response<Doctor> updateRes = adminRepository.updateDoctor(doctor);
+            Response<Doctor> updateRes = doctorRepository.updateDoctor(doctor);
             if (!updateRes.success()) {
                 return new Response<>(false, "Approved but failed to update doctor: " + updateRes.message(), null);
             }
@@ -37,7 +41,7 @@ public class AdminService {
     }
 
     public Response<List<Doctor>> getAllDoctors() {
-        Response<List<Doctor>> res = adminRepository.getAllDoctors();
+        Response<List<Doctor>> res = doctorRepository.getAllDoctors();
         if(res.success()){
             return res;
         }
@@ -47,7 +51,7 @@ public class AdminService {
     }
 
     public Response<List<Nurse>> getAllNurses() {
-        Response<List<Nurse>> res = adminRepository.getAllNurses();
+        Response<List<Nurse>> res = nurseRepository.getAllNurses();
         if(res.success()){
             return res;
         }
@@ -57,7 +61,7 @@ public class AdminService {
     }
 
     public Response<List<Staff>> getAllStaff() {
-        Response<List<Staff>> res = adminRepository.getAllStaff();
+        Response<List<Staff>> res = staffRepository.getAllStaff();
         if(res.success()){
             return res;
         }
@@ -67,7 +71,7 @@ public class AdminService {
     }
 
     public Response<List<Patient>> getAllPatients() {
-        Response<List<Patient>> res = adminRepository.getAllPatients();
+        Response<List<Patient>> res = patientRepository.getAllPatients();
         if(res.success()){
             return res;
         }
@@ -77,7 +81,7 @@ public class AdminService {
     }
 
     public Response<List<Doctor>> searchDoctors(String query) {
-        Response<List<Doctor>> res = adminRepository.searchDoctors(query);
+        Response<List<Doctor>> res = doctorRepository.searchDoctors(query);
         if(res.success()){
             return res;
         }
@@ -87,7 +91,7 @@ public class AdminService {
     }
 
     public Response<List<Nurse>> searchNurses(String query) {
-        Response<List<Nurse>> res = adminRepository.searchNurses(query);
+        Response<List<Nurse>> res = nurseRepository.searchNurses(query);
         if(res.success()){
             return res;
         }
@@ -97,7 +101,7 @@ public class AdminService {
     }
 
     public Response<List<Staff>> searchStaff(String query) {
-        Response<List<Staff>> res = adminRepository.searchStaff(query);
+        Response<List<Staff>> res = staffRepository.searchStaff(query);
         if(res.success()){
             return res;
         }
@@ -107,7 +111,7 @@ public class AdminService {
     }
 
     public Response<List<Patient>> searchPatients(String query) {
-        Response<List<Patient>> res = adminRepository.searchPatients(query);
+        Response<List<Patient>> res = patientRepository.searchPatients(query);
         if(res.success()){
             return res;
         }
@@ -148,7 +152,7 @@ public class AdminService {
             doctor.setConsultationFee(Double.parseDouble(consultationFee));
             doctor.setRating(0.0); // Default rating
 
-            Response<Doctor> res = adminRepository.addDoctor(doctor);
+            Response<Doctor> res = doctorRepository.addDoctor(doctor);
             if (res.success()) {
                 return res;
             } else {
@@ -186,7 +190,7 @@ public class AdminService {
             nurse.setDepartmentID(Integer.parseInt(departmentId));
             nurse.setShift(shift);
 
-            Response<Nurse> res = adminRepository.addNurse(nurse);
+            Response<Nurse> res = nurseRepository.addNurse(nurse);
             if (res.success()) {
                 return res;
             } else {
@@ -224,7 +228,7 @@ public class AdminService {
             staff.setDepartmentID(Integer.parseInt(departmentId));
             staff.setShift(shift);
 
-            Response<Staff> res = adminRepository.addStaff(staff);
+            Response<Staff> res = staffRepository.addStaff(staff);
             if (res.success()) {
                 return res;
             } else {
@@ -307,7 +311,7 @@ public class AdminService {
             doctor.setAboutMe(aboutMe != null ? aboutMe : "");
             doctor.setConsultationFee(Double.parseDouble(consultationFee));
 
-            Response<Doctor> res = adminRepository.updateDoctor(doctor);
+            Response<Doctor> res = doctorRepository.updateDoctor(doctor);
             if (res.success()) {
                 return res;
             } else {
@@ -336,7 +340,7 @@ public class AdminService {
             nurse.setDepartmentID(Integer.parseInt(departmentId));
             nurse.setShift(shift);
 
-            Response<Nurse> res = adminRepository.updateNurse(nurse);
+            Response<Nurse> res = nurseRepository.updateNurse(nurse);
             if (res.success()) {
                 return res;
             } else {
@@ -365,7 +369,7 @@ public class AdminService {
             staff.setDepartmentID(Integer.parseInt(departmentId));
             staff.setShift(shift);
 
-            Response<Staff> res = adminRepository.updateStaff(staff);
+            Response<Staff> res = staffRepository.updateStaff(staff);
             if (res.success()) {
                 return res;
             } else {
@@ -406,7 +410,7 @@ public class AdminService {
             patient.setDiseases(diseases != null ? diseases : "");
             patient.setMedications(medications != null ? medications : "");
 
-            Response<Void> res = adminRepository.updatePatient(patient);
+            Response<Void> res = patientRepository.updatePatient(patient);
             if (res.success()) {
                 return res;
             } else {
@@ -427,7 +431,7 @@ public class AdminService {
     }
 
     public Response<List<VerificationRequest>> getAllRequests() {
-        Response<List<VerificationRequest>> res = adminRepository.getAllRequests();
+        Response<List<VerificationRequest>> res = verificationRequestRepository.getAllRequests();
         if (res.success()) {
             return res;
         } else {
@@ -437,7 +441,7 @@ public class AdminService {
     }
 
     public Response<List<VerificationRequest>> searchRequests(String query) {
-        Response<List<VerificationRequest>> res = adminRepository.searchRequests(query);
+        Response<List<VerificationRequest>> res = verificationRequestRepository.searchRequests(query);
         if (res.success()) {
             return res;
         } else {
@@ -447,7 +451,7 @@ public class AdminService {
 
     public Response<Void> rejectRequest(int requestID, String reason) {
         int adminID = Session.getCurrentUser().getUserID();
-        Response<Void> res = adminRepository.rejectRequest(requestID, adminID, reason);
+        Response<Void> res = verificationRequestRepository.rejectRequest(requestID, adminID, reason);
         if (res.success()) {
             return new Response<>(true, "Request rejected successfully", null);
         } else {
