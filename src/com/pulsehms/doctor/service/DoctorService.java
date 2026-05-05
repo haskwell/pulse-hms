@@ -66,6 +66,8 @@ public class DoctorService {
 
     public Response<String> getPatientBedAssignment(int patientId) {
         return doctorRepository.getPatientBedAssignment(patientId);
+    }
+
     public Response<List<Medicine>> getAllMedicines() {
         return doctorRepository.getAllMedicines();
     }
@@ -76,5 +78,12 @@ public class DoctorService {
 
     public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
         return doctorRepository.createPrescription(appointmentId, prescriptionDetails, notes);
+    }
+
+    public Response<Void> completeAppointment(int appointmentId) {
+        if (appointmentId <= 0)
+            return new Response<>(false, "Invalid appointment ID", null);
+        
+        return doctorRepository.completeAppointment(appointmentId);
     }
 }

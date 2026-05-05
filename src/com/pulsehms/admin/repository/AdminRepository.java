@@ -861,7 +861,8 @@ public class AdminRepository {
             ORDER BY VR.SUBMITTED_DATE DESC
             """;
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery();
             List<VerificationRequest> requests = new ArrayList<>();
 
@@ -906,7 +907,8 @@ public class AdminRepository {
             ORDER BY VR.SUBMITTED_DATE DESC
             """;
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             String searchPattern = "%" + query + "%";
             stmt.setString(1, searchPattern);
             stmt.setString(2, searchPattern);

@@ -24,19 +24,15 @@
             <columns>
                 <TableColumn fx:id="patientIdColumn" prefWidth="100.0" text="Patient ID"/>
                 <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name"/>
-                <TableColumn fx:id="wardColumn" prefWidth="120.0" text="Ward / Bed"/>
-                <TableColumn fx:id="doctorColumn" prefWidth="180.0" text="Assigned Doctor"/>
-                <TableColumn fx:id="statusColumn" prefWidth="130.0" text="Status"/>
-                <TableColumn fx:id="admissionDateColumn" prefWidth="150.0" text="Admission Date"/>
+                <TableColumn fx:id="bedLocationColumn" prefWidth="150.0" text="Bed Location"/>
+                <TableColumn fx:id="assignedByColumn" prefWidth="180.0" text="Assigned By"/>
+                <TableColumn fx:id="startDateColumn" prefWidth="150.0" text="Assignment Date"/>
             </columns>
         </TableView>
 
-        <Button fx:id="viewPatientRecordButton" layoutX="20.0" layoutY="490.0" mnemonicParsing="false"
-                onAction="#onViewPatientRecordClick" prefHeight="30.0" prefWidth="180.0"
-                text="View Patient Record"/>
-        <Button fx:id="updatePatientHistoryButton" layoutX="215.0" layoutY="490.0" mnemonicParsing="false"
-                onAction="#onUpdatePatientHistoryClick" prefHeight="30.0" prefWidth="180.0"
-                text="Update Patient History"/>
+        <Button fx:id="viewUpdatePatientHistoryButton" layoutX="20.0" layoutY="490.0" mnemonicParsing="false"
+                onAction="#onViewUpdatePatientHistoryClick" prefHeight="30.0" prefWidth="200.0"
+                text="View/Update Patient History"/>
         <Button fx:id="refreshButton" layoutX="410.0" layoutY="490.0" mnemonicParsing="false"
                 onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
 

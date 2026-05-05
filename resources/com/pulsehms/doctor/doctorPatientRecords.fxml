@@ -59,8 +59,10 @@
             <Label layoutX="20.0" layoutY="385.0" text="Appointments"
                    style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-            <Button fx:id="makePrescriptionButton" layoutX="900.0" layoutY="382.0" mnemonicParsing="false"
+            <Button fx:id="makePrescriptionButton" layoutX="760.0" layoutY="382.0" mnemonicParsing="false"
                     onAction="#onMakePrescriptionClick" prefHeight="26.0" prefWidth="130.0" text="Make Prescription"/>
+            <Button fx:id="completeAppointmentButton" layoutX="900.0" layoutY="382.0" mnemonicParsing="false"
+                    onAction="#onCompleteAppointmentClick" prefHeight="26.0" prefWidth="110.0" text="Complete"/>
 
             <TableView fx:id="appointmentsTable" layoutX="20.0" layoutY="408.0" prefHeight="180.0" prefWidth="1010.0">
                 <columns>

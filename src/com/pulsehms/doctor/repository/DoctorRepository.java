@@ -34,7 +34,8 @@ public class DoctorRepository {
                                              OLD_SPECIALIZATION, OLD_ABOUT_ME, OLD_QUALIFICATION, OLD_CONSULTATION_FEE)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, updatedDoctor.getDoctorID());
             stmt.setString(2, updatedDoctor.getSpecialization());
             stmt.setString(3, updatedDoctor.getAboutMe());
@@ -67,21 +68,19 @@ public class DoctorRepository {
         try {
             conn.setAutoCommit(false);
             List<VerificationRequest> requests = new ArrayList<>();
-            try (PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
-                selectStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
-                ResultSet rs = selectStmt.executeQuery();
-                while (rs.next()) {
-                    VerificationRequest vr = new VerificationRequest();
-                    vr.setRequestID(rs.getInt("REQUEST_ID"));
-                    vr.setRequestStatus(rs.getString("REQUEST_STATUS"));
-                    vr.setRejectionReason(rs.getString("REJECTION_REASON"));
-                    requests.add(vr);
-                }
+            PreparedStatement selectStmt = conn.prepareStatement(selectSql);
+            selectStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
+            ResultSet rs = selectStmt.executeQuery();
+            while (rs.next()) {
+                VerificationRequest vr = new VerificationRequest();
+                vr.setRequestID(rs.getInt("REQUEST_ID"));
+                vr.setRequestStatus(rs.getString("REQUEST_STATUS"));
+                vr.setRejectionReason(rs.getString("REJECTION_REASON"));
+                requests.add(vr);
             }
-            try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
-                updateStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
-                updateStmt.executeUpdate();
-            }
+            PreparedStatement updateStmt = conn.prepareStatement(updateSql);
+            updateStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
+            updateStmt.executeUpdate();
             conn.commit();
             return new Response<>(true, "Fetched unseen requests", requests);
         } catch (Exception e) {
@@ -97,7 +96,8 @@ public class DoctorRepository {
         INSERT INTO DOCTOR_RECURRING_SCHEDULE (DOCTOR_ID, DAY_OF_WEEK, START_TIME, END_TIME)
         VALUES (?, ?, ?, ?)
         """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, schedule.getDoctorId());
             stmt.setString(2, schedule.getDayOfWeek());
             stmt.setString(3, schedule.getStartTime().toString());
@@ -113,7 +113,8 @@ public class DoctorRepository {
 
     public Response<List<DoctorRecurringSchedule>> getRecurringSlots(int doctorId) {
         String sql = "SELECT * FROM DOCTOR_RECURRING_SCHEDULE WHERE DOCTOR_ID = ?";
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, doctorId);
             ResultSet rs = stmt.executeQuery();
             List<DoctorRecurringSchedule> slots = new ArrayList<>();
@@ -139,8 +140,9 @@ public class DoctorRepository {
         INSERT IGNORE INTO DOCTOR_SLOTS (DOCTOR_ID, START_TIME, END_TIME, DATE)
         VALUES (?, ?, ?, ?)
         """;
-        try (PreparedStatement fetchStmt = conn.prepareStatement(fetchSchedule);
-             PreparedStatement insertStmt = conn.prepareStatement(insertSlot)) {
+        try {
+            PreparedStatement fetchStmt = conn.prepareStatement(fetchSchedule);
+            PreparedStatement insertStmt = conn.prepareStatement(insertSlot);
 
             fetchStmt.setInt(1, doctorId);
             ResultSet rs = fetchStmt.executeQuery();
@@ -177,7 +179,8 @@ public class DoctorRepository {
 
     public Response<Void> removeRecurringSlot(int scheduleId) {
         String sql = "DELETE FROM DOCTOR_RECURRING_SCHEDULE WHERE SCHEDULE_ID = ?";
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, scheduleId);
             int rows = stmt.executeUpdate();
             if (rows > 0) return new Response<>(true, "Slot removed", null);
@@ -198,13 +201,38 @@ public class DoctorRepository {
                 u.GENDER,
                 u.PHONE_NUMBER
             FROM PATIENT p
-            JOIN USERS u       ON p.USER_ID    = u.USER_ID
-            JOIN APPOINTMENT a ON p.PATIENT_ID = a.PATIENT_ID
-            WHERE a.DOCTOR_ID = ?
+            JOIN USERS u ON p.USER_ID = u.USER_ID
+            WHERE (
+                -- Patient has scheduled appointments with this doctor
+                EXISTS (
+                    SELECT 1 FROM APPOINTMENT a 
+                    WHERE a.PATIENT_ID = p.PATIENT_ID 
+                      AND a.DOCTOR_ID = ? 
+                      AND a.STATUS = 'Scheduled'
+                )
+                OR
+                -- Patient is admitted under this doctor
+                EXISTS (
+                    SELECT 1 FROM ADMISSION_DISCHARGE_REQUEST adr
+                    WHERE adr.PATIENT_ID = p.PATIENT_ID
+                      AND adr.DOCTOR_ID = ?
+                      AND adr.ORDER_STATUS = 'Approved'
+                      AND adr.ORDER_TYPE = 'Admission'
+                      AND NOT EXISTS (
+                          SELECT 1 FROM ADMISSION_DISCHARGE_REQUEST discharge_req
+                          WHERE discharge_req.PATIENT_ID = adr.PATIENT_ID
+                            AND discharge_req.ORDER_STATUS = 'Approved'
+                            AND discharge_req.ORDER_TYPE = 'Discharge'
+                            AND discharge_req.PROCESSED_AT > adr.PROCESSED_AT
+                      )
+                )
+            )
             ORDER BY u.FIRST_NAME ASC
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, doctorId);
+            stmt.setInt(2, doctorId);
             ResultSet rs = stmt.executeQuery();
             List<Patient> patients = new ArrayList<>();
             while (rs.next()) {
@@ -238,7 +266,8 @@ public class DoctorRepository {
               AND a.DOCTOR_ID  = ?
             ORDER BY ds.START_TIME ASC
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, patientId);
             stmt.setInt(2, doctorId);
             ResultSet rs = stmt.executeQuery();
@@ -274,36 +303,34 @@ public class DoctorRepository {
         try {
             MedicalRecord record = null;
 
-            try (PreparedStatement stmt = conn.prepareStatement(recordSql)) {
-                stmt.setInt(1, patientID);
-                ResultSet rs = stmt.executeQuery();
-                if (rs.next()) {
-                    record = new MedicalRecord();
-                    record.setRecordId(rs.getInt("RECORD_ID"));
-                    record.setPatientId(rs.getInt("PATIENT_ID"));
-                    record.setTitle(rs.getString("TITLE"));
-                    record.setCreatedAt(rs.getTimestamp("CREATED_AT").toLocalDateTime());
-                }
+            PreparedStatement recordStmt = conn.prepareStatement(recordSql);
+            recordStmt.setInt(1, patientID);
+            ResultSet rs = recordStmt.executeQuery();
+            if (rs.next()) {
+                record = new MedicalRecord();
+                record.setRecordId(rs.getInt("RECORD_ID"));
+                record.setPatientId(rs.getInt("PATIENT_ID"));
+                record.setTitle(rs.getString("TITLE"));
+                record.setCreatedAt(rs.getTimestamp("CREATED_AT").toLocalDateTime());
             }
 
             if (record == null) {
                 return new Response<>(false, "No medical record found for this patient", null);
             }
 
-            try (PreparedStatement stmt = conn.prepareStatement(detailSql)) {
-                stmt.setInt(1, record.getRecordId());
-                ResultSet rs = stmt.executeQuery();
-                List<MedicalRecordDetail> details = new ArrayList<>();
-                while (rs.next()) {
-                    MedicalRecordDetail detail = new MedicalRecordDetail();
-                    detail.setRecordDetailId(rs.getInt("RECORD_DETAIL_ID"));
-                    detail.setType(MedicalRecordDetail.RecordType.valueOf(rs.getString("TYPE")));
-                    detail.setRecordId(rs.getInt("RECORD_ID"));
-                    detail.setContent(rs.getString("CONTENT"));
-                    details.add(detail);
-                }
-                record.setDetails(details);
+            PreparedStatement detailStmt = conn.prepareStatement(detailSql);
+            detailStmt.setInt(1, record.getRecordId());
+            ResultSet detailRs = detailStmt.executeQuery();
+            List<MedicalRecordDetail> details = new ArrayList<>();
+            while (detailRs.next()) {
+                MedicalRecordDetail detail = new MedicalRecordDetail();
+                detail.setRecordDetailId(detailRs.getInt("RECORD_DETAIL_ID"));
+                detail.setType(MedicalRecordDetail.RecordType.valueOf(detailRs.getString("TYPE")));
+                detail.setRecordId(detailRs.getInt("RECORD_ID"));
+                detail.setContent(detailRs.getString("CONTENT"));
+                details.add(detail);
             }
+            record.setDetails(details);
 
             return new Response<>(true, "Medical record fetched successfully", record);
 
@@ -322,23 +349,21 @@ public class DoctorRepository {
             """;
         try {
             int recordId;
-            try (PreparedStatement stmt = conn.prepareStatement(getRecordIdSql)) {
-                stmt.setInt(1, patientID);
-                ResultSet rs = stmt.executeQuery();
-                if (!rs.next()) {
-                    return new Response<>(false, "No medical record found for patient ID " + patientID, null);
-                }
-                recordId = rs.getInt("RECORD_ID");
+            PreparedStatement getStmt = conn.prepareStatement(getRecordIdSql);
+            getStmt.setInt(1, patientID);
+            ResultSet rs = getStmt.executeQuery();
+            if (!rs.next()) {
+                return new Response<>(false, "No medical record found for patient ID " + patientID, null);
             }
+            recordId = rs.getInt("RECORD_ID");
 
-            try (PreparedStatement stmt = conn.prepareStatement(insertDetailSql)) {
-                stmt.setString(1, type);
-                stmt.setInt(2, recordId);
-                stmt.setString(3, content);
-                int rows = stmt.executeUpdate();
-                if (rows > 0) return new Response<>(true, "Record detail added successfully", null);
-                else return new Response<>(false, "Failed to add record detail", null);
-            }
+            PreparedStatement insertStmt = conn.prepareStatement(insertDetailSql);
+            insertStmt.setString(1, type);
+            insertStmt.setInt(2, recordId);
+            insertStmt.setString(3, content);
+            int rows = insertStmt.executeUpdate();
+            if (rows > 0) return new Response<>(true, "Record detail added successfully", null);
+            else return new Response<>(false, "Failed to add record detail", null);
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -352,16 +377,23 @@ public class DoctorRepository {
             INSERT INTO ADMISSION_DISCHARGE_REQUEST (PATIENT_ID, DOCTOR_ID, ORDER_TYPE, ORDER_STATUS)
             VALUES (?, ?, ?, 'Pending')
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, patientId);
             stmt.setInt(2, doctorId);
             stmt.setString(3, orderType);
             int rows = stmt.executeUpdate();
             if (rows > 0) return new Response<>(true, "Request submitted successfully", null);
             else return new Response<>(false, "Failed to submit request", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
     public Response<List<Medicine>> getAllMedicines() {
         String sql = "SELECT * FROM MEDICINE ORDER BY NAME ASC";
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery();
             List<Medicine> medicines = new ArrayList<>();
             while (rs.next()) {
@@ -390,7 +422,8 @@ public class DoctorRepository {
             WHERE DOCTOR_ID = ?
             ORDER BY REQUESTED_AT DESC
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, doctorId);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
@@ -405,6 +438,12 @@ public class DoctorRepository {
                 requests.add(request);
             }
             return new Response<>(true, "Requests retrieved successfully", requests);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
+
     public Response<String> getPatientName(int patientId) {
         String sql = """
             SELECT CONCAT(u.FIRST_NAME, ' ', u.LAST_NAME) AS FULL_NAME
@@ -412,7 +451,8 @@ public class DoctorRepository {
             JOIN PATIENT p ON u.USER_ID = p.USER_ID
             WHERE p.PATIENT_ID = ?
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, patientId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
@@ -435,10 +475,18 @@ public class DoctorRepository {
               AND adr.ORDER_STATUS = 'Approved'
               AND adr.ORDER_TYPE = 'Admission'
               AND b.STATUS = 'Occupied'
+              AND NOT EXISTS (
+                  SELECT 1 FROM ADMISSION_DISCHARGE_REQUEST discharge_req
+                  WHERE discharge_req.PATIENT_ID = adr.PATIENT_ID
+                    AND discharge_req.ORDER_STATUS = 'Approved'
+                    AND discharge_req.ORDER_TYPE = 'Discharge'
+                    AND discharge_req.PROCESSED_AT > adr.PROCESSED_AT
+              )
             ORDER BY adr.PROCESSED_AT DESC
             LIMIT 1
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, patientId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
@@ -450,6 +498,8 @@ public class DoctorRepository {
         } catch (Exception e) {
             e.printStackTrace();
             return new Response<>(false, "Database error: " + e.getMessage(), null);
+        }
+    }
     public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
         String insertPrescriptionSql = """
             INSERT INTO PRESCRIPTION (APPOINTMENT_ID, NOTES)
@@ -464,36 +514,34 @@ public class DoctorRepository {
             conn.setAutoCommit(false);
             
             int prescriptionId;
-            try (PreparedStatement stmt = conn.prepareStatement(insertPrescriptionSql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-                stmt.setInt(1, appointmentId);
-                stmt.setString(2, notes);
-                int rows = stmt.executeUpdate();
-                if (rows > 0) {
-                    ResultSet rs = stmt.getGeneratedKeys();
-                    if (rs.next()) {
-                        prescriptionId = rs.getInt(1);
-                    } else {
-                        conn.rollback();
-                        return new Response<>(false, "Failed to create prescription header", null);
-                    }
+            PreparedStatement presStmt = conn.prepareStatement(insertPrescriptionSql, PreparedStatement.RETURN_GENERATED_KEYS);
+            presStmt.setInt(1, appointmentId);
+            presStmt.setString(2, notes);
+            int rows = presStmt.executeUpdate();
+            if (rows > 0) {
+                ResultSet rs = presStmt.getGeneratedKeys();
+                if (rs.next()) {
+                    prescriptionId = rs.getInt(1);
                 } else {
                     conn.rollback();
-                    return new Response<>(false, "Failed to create prescription", null);
+                    return new Response<>(false, "Failed to create prescription header", null);
                 }
+            } else {
+                conn.rollback();
+                return new Response<>(false, "Failed to create prescription", null);
             }
 
-            try (PreparedStatement stmt = conn.prepareStatement(insertDetailSql)) {
-                for (PrescriptionDetail detail : prescriptionDetails) {
-                    stmt.setInt(1, prescriptionId);
-                    stmt.setInt(2, detail.getMedicineID());
-                    stmt.setString(3, detail.getDosage());
-                    stmt.setString(4, detail.getFrequency());
-                    stmt.setDate(5, Date.valueOf(detail.getDateStart()));
-                    stmt.setDate(6, Date.valueOf(detail.getDateEnd()));
-                    stmt.addBatch();
-                }
-                stmt.executeBatch();
+            PreparedStatement detailStmt = conn.prepareStatement(insertDetailSql);
+            for (PrescriptionDetail detail : prescriptionDetails) {
+                detailStmt.setInt(1, prescriptionId);
+                detailStmt.setInt(2, detail.getMedicineID());
+                detailStmt.setString(3, detail.getDosage());
+                detailStmt.setString(4, detail.getFrequency());
+                detailStmt.setDate(5, Date.valueOf(detail.getDateStart()));
+                detailStmt.setDate(6, Date.valueOf(detail.getDateEnd()));
+                detailStmt.addBatch();
             }
+            detailStmt.executeBatch();
 
             conn.commit();
             return new Response<>(true, "Prescription created successfully", null);
@@ -504,6 +552,23 @@ public class DoctorRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         } finally {
             try { conn.setAutoCommit(true); } catch (Exception e) { e.printStackTrace(); }
+        }
+    }
+
+    public Response<Void> completeAppointment(int appointmentId) {
+        String sql = "UPDATE APPOINTMENT SET STATUS = 'Completed' WHERE APPOINTMENT_ID = ?";
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, appointmentId);
+            int rows = stmt.executeUpdate();
+            if (rows > 0) {
+                return new Response<>(true, "Appointment marked as completed", null);
+            } else {
+                return new Response<>(false, "Appointment not found", null);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
 }

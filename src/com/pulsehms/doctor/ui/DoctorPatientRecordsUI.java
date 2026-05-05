@@ -23,6 +23,7 @@ public class DoctorPatientRecordsUI {
     @FXML private Button clearSearchButton;
     @FXML private Button addRecordButton;
     @FXML private Button makePrescriptionButton;
+    @FXML private Button completeAppointmentButton;
     @FXML private Button backButton;
     @FXML private Button logoutButton;
 
@@ -220,6 +221,32 @@ public class DoctorPatientRecordsUI {
             PrescriptionWindowUI controller = loader.getController();
             controller.setAppointment(selectedAppointment);
         });
+    }
+
+    @FXML
+    void onCompleteAppointmentClick(ActionEvent event) {
+        Appointment selectedAppointment = appointmentsTable.getSelectionModel().getSelectedItem();
+        if (selectedAppointment == null) {
+            statusLabel.setText("Please select an appointment first.");
+            return;
+        }
+        
+        if (!"Scheduled".equals(selectedAppointment.getStatus())) {
+            statusLabel.setText("Can only complete scheduled appointments.");
+            return;
+        }
+        
+        Response<Void> response = doctorController.completeAppointment(selectedAppointment.getAppointmentID());
+        if (response.success()) {
+            statusLabel.setText("Appointment marked as completed.");
+            // Refresh appointments table if a patient is selected
+            if (selectedPatient != null) {
+                loadAppointmentsForPatient(selectedPatient.getPatientID());
+            }
+            loadAllPatients(); // refresh patients table to remove completed appointments
+        } else {
+            statusLabel.setText("Failed to complete appointment: " + response.message());
+        }
     }
 
     @FXML

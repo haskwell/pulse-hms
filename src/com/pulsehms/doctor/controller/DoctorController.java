@@ -95,6 +95,8 @@ public class DoctorController {
 
     public Response<String> getPatientBedAssignment(int patientId) {
         return doctorService.getPatientBedAssignment(patientId);
+    }
+
     public Response<List<Medicine>> getAllMedicines() {
         return doctorService.getAllMedicines();
     }
@@ -121,5 +123,12 @@ public class DoctorController {
         }
         
         return doctorService.createPrescription(appointmentId, prescriptionDetails, notes);
+    }
+
+    public Response<Void> completeAppointment(int appointmentId) {
+        if (appointmentId <= 0)
+            return new Response<>(false, "Invalid appointment ID", null);
+        
+        return doctorService.completeAppointment(appointmentId);
     }
 }

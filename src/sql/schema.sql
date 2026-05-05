@@ -209,18 +209,6 @@ CREATE TABLE MEDICINE (
     CONSTRAINT UQ_MEDICINE UNIQUE (NAME, BRAND_NAME, POTENCY)
 );
 
-INSERT INTO MEDICINE (NAME, BRAND_NAME, UNIT, POTENCY, STOCK_QUANTITY) VALUES
-   ('Paracetamol', 'Panadol', 'tablet', '500mg', 1000),
-   ('Paracetamol', 'Calpol', 'syrup', '120mg/5ml', 50),
-   ('Ibuprofen', 'Advil', 'capsule', '200mg', 500),
-   ('Amoxicillin', 'Amoxil', 'capsule', '500mg', 250),
-   ('Cetirizine', 'Zyrtec', 'tablet', '10mg', 300),
-   ('Insulin Glargine', 'Lantus', 'injection', '100 units/ml', 20),
-   ('Salbutamol', 'Ventolin', 'drops', '5mg/ml', 15),
-   ('Metformin', 'Glucophage', 'tablet', '850mg', 400),
-   ('Lidocaine', 'Xylocaine', 'patch', '5%', 100),
-   ('Diphenhydramine', 'Benadryl', 'syrup', '12.5mg/5ml', 45);
-
 CREATE TABLE PRESCRIPTION (
     PRES_ID INT AUTO_INCREMENT PRIMARY KEY,
     APPOINTMENT_ID INT NOT NULL UNIQUE,

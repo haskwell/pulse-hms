@@ -28,8 +28,9 @@ public class StaffRepository {
     public Response<List<Bed>> getAvailableBeds() {
         List<Bed> beds = new ArrayList<>();
         String sql = "SELECT BED_ID, LOCATION, STATUS FROM BED WHERE STATUS = 'Available'";
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 Bed bed = new Bed(
                     rs.getInt("BED_ID"),
@@ -53,8 +54,9 @@ public class StaffRepository {
             WHERE ORDER_STATUS = 'Pending'
             ORDER BY REQUESTED_AT ASC
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 AdmissionDischargeRequest request = new AdmissionDischargeRequest(
                     rs.getInt("ORDER_ID"),
@@ -82,23 +84,21 @@ public class StaffRepository {
             // Get the request details
             String getRequestSql = "SELECT PATIENT_ID FROM ADMISSION_DISCHARGE_REQUEST WHERE ORDER_ID = ?";
             int patientId;
-            try (PreparedStatement stmt = conn.prepareStatement(getRequestSql)) {
-                stmt.setInt(1, orderId);
-                ResultSet rs = stmt.executeQuery();
-                if (rs.next()) {
-                    patientId = rs.getInt("PATIENT_ID");
-                } else {
-                    conn.rollback();
-                    return new Response<>(false, "Request not found", null);
-                }
+            PreparedStatement getStmt = conn.prepareStatement(getRequestSql);
+            getStmt.setInt(1, orderId);
+            ResultSet rs = getStmt.executeQuery();
+            if (rs.next()) {
+                patientId = rs.getInt("PATIENT_ID");
+            } else {
+                conn.rollback();
+                return new Response<>(false, "Request not found", null);
             }
             
             // Update bed status to Occupied
             String updateBedSql = "UPDATE BED SET STATUS = 'Occupied' WHERE BED_ID = ?";
-            try (PreparedStatement stmt = conn.prepareStatement(updateBedSql)) {
-                stmt.setInt(1, bedId);
-                stmt.executeUpdate();
-            }
+            PreparedStatement bedStmt = conn.prepareStatement(updateBedSql);
+            bedStmt.setInt(1, bedId);
+            bedStmt.executeUpdate();
             
             // Update request status and bed assignment
             String updateRequestSql = """
@@ -106,12 +106,11 @@ public class StaffRepository {
                 SET ORDER_STATUS = 'Approved', BED_ID = ?, PROCESSED_BY = ?, PROCESSED_AT = NOW()
                 WHERE ORDER_ID = ?
                 """;
-            try (PreparedStatement stmt = conn.prepareStatement(updateRequestSql)) {
-                stmt.setInt(1, bedId);
-                stmt.setInt(2, staffId);
-                stmt.setInt(3, orderId);
-                stmt.executeUpdate();
-            }
+            PreparedStatement reqStmt = conn.prepareStatement(updateRequestSql);
+            reqStmt.setInt(1, bedId);
+            reqStmt.setInt(2, staffId);
+            reqStmt.setInt(3, orderId);
+            reqStmt.executeUpdate();
             
             conn.commit();
             return new Response<>(true, "Admission processed successfully", null);
@@ -135,29 +134,37 @@ public class StaffRepository {
             String getRequestSql = "SELECT PATIENT_ID, BED_ID FROM ADMISSION_DISCHARGE_REQUEST WHERE ORDER_ID = ?";
             int patientId;
             Integer bedId = null;
-            try (PreparedStatement stmt = conn.prepareStatement(getRequestSql)) {
-                stmt.setInt(1, orderId);
-                ResultSet rs = stmt.executeQuery();
-                if (rs.next()) {
-                    patientId = rs.getInt("PATIENT_ID");
-                    bedId = rs.getInt("BED_ID");
-                    if (rs.wasNull()) {
-                        bedId = null;
-                    }
-                } else {
-                    conn.rollback();
-                    return new Response<>(false, "Request not found", null);
+            PreparedStatement getStmt = conn.prepareStatement(getRequestSql);
+            getStmt.setInt(1, orderId);
+            ResultSet rs = getStmt.executeQuery();
+            if (rs.next()) {
+                patientId = rs.getInt("PATIENT_ID");
+                bedId = rs.getInt("BED_ID");
+                if (rs.wasNull()) {
+                    bedId = null;
                 }
+            } else {
+                conn.rollback();
+                return new Response<>(false, "Request not found", null);
             }
             
             // Update bed status to Available if bed was assigned
             if (bedId != null) {
                 String updateBedSql = "UPDATE BED SET STATUS = 'Available' WHERE BED_ID = ?";
-                try (PreparedStatement stmt = conn.prepareStatement(updateBedSql)) {
-                    stmt.setInt(1, bedId);
-                    stmt.executeUpdate();
-                }
+                PreparedStatement bedStmt = conn.prepareStatement(updateBedSql);
+                bedStmt.setInt(1, bedId);
+                bedStmt.executeUpdate();
             }
+            
+            // Deactivate nurse assignment for this patient
+            String deactivateNurseSql = """
+                UPDATE NURSE_PATIENT_ASSIGNMENT 
+                SET IS_ACTIVE = 0, END_DATE = CURDATE()
+                WHERE PATIENT_ID = ? AND IS_ACTIVE = 1
+                """;
+            PreparedStatement nurseStmt = conn.prepareStatement(deactivateNurseSql);
+            nurseStmt.setInt(1, patientId);
+            nurseStmt.executeUpdate();
             
             // Update request status
             String updateRequestSql = """
@@ -165,11 +172,10 @@ public class StaffRepository {
                 SET ORDER_STATUS = 'Approved', PROCESSED_BY = ?, PROCESSED_AT = NOW()
                 WHERE ORDER_ID = ?
                 """;
-            try (PreparedStatement stmt = conn.prepareStatement(updateRequestSql)) {
-                stmt.setInt(1, staffId);
-                stmt.setInt(2, orderId);
-                stmt.executeUpdate();
-            }
+            PreparedStatement reqStmt = conn.prepareStatement(updateRequestSql);
+            reqStmt.setInt(1, staffId);
+            reqStmt.setInt(2, orderId);
+            reqStmt.executeUpdate();
             
             conn.commit();
             return new Response<>(true, "Discharge processed successfully", null);
@@ -190,7 +196,8 @@ public class StaffRepository {
             SET ORDER_STATUS = 'Rejected', PROCESSED_BY = ?, PROCESSED_AT = NOW()
             WHERE ORDER_ID = ?
             """;
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setInt(1, staffId);
             stmt.setInt(2, orderId);
             int rows = stmt.executeUpdate();

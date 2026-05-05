@@ -8,8 +8,8 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.pulsehms.staff.ui.AssignNurseUI">
+<VBox prefHeight="700.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pulsehms.staff.ui.StaffAssignNurseUI">
     <AnchorPane prefHeight="650.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
         <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
                 onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
@@ -25,14 +25,14 @@
         <Button fx:id="searchPatientButton" layoutX="250.0" layoutY="90.0" mnemonicParsing="false"
                 onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
 
-        <TableView fx:id="admittedPatientsTable" layoutX="20.0" layoutY="125.0" prefHeight="200.0"
+        <TableView fx:id="patientsWithoutNurseTable" layoutX="20.0" layoutY="125.0" prefHeight="200.0"
                    prefWidth="910.0">
             <columns>
                 <TableColumn fx:id="patientIdColumn" prefWidth="100.0" text="Patient ID"/>
                 <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name"/>
-                <TableColumn fx:id="wardColumn" prefWidth="120.0" text="Ward / Bed"/>
-                <TableColumn fx:id="currentNurseColumn" prefWidth="180.0" text="Current Nurse"/>
-                <TableColumn fx:id="admissionDateColumn" prefWidth="150.0" text="Admission Date"/>
+                <TableColumn fx:id="patientAgeColumn" prefWidth="80.0" text="Age"/>
+                <TableColumn fx:id="patientPhoneColumn" prefWidth="120.0" text="Phone"/>
+                <TableColumn fx:id="bedLocationColumn" prefWidth="150.0" text="Bed Location"/>
             </columns>
         </TableView>
 
@@ -49,14 +49,14 @@
             <columns>
                 <TableColumn fx:id="nurseIdColumn" prefWidth="100.0" text="Nurse ID"/>
                 <TableColumn fx:id="nurseNameColumn" prefWidth="200.0" text="Nurse Name"/>
-                <TableColumn fx:id="currentPatientsColumn" prefWidth="150.0" text="Current Patients"/>
-                <TableColumn fx:id="nurseStatusColumn" prefWidth="120.0" text="Status"/>
+                <TableColumn fx:id="nurseDepartmentColumn" prefWidth="150.0" text="Department"/>
+                <TableColumn fx:id="nurseShiftColumn" prefWidth="120.0" text="Shift"/>
             </columns>
         </TableView>
 
         <!-- Action Buttons -->
-        <Button fx:id="assignNurseButton" layoutX="20.0" layoutY="580.0" mnemonicParsing="false"
-                onAction="#onAssignNurseClick" prefHeight="30.0" prefWidth="150.0" text="Assign Nurse"/>
+        <Button fx:id="assignButton" layoutX="20.0" layoutY="580.0" mnemonicParsing="false"
+                onAction="#onAssignClick" prefHeight="30.0" prefWidth="150.0" text="Assign Nurse"/>
         <Button fx:id="refreshButton" layoutX="185.0" layoutY="580.0" mnemonicParsing="false"
                 onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
 
