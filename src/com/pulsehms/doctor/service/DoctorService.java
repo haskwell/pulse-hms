@@ -55,4 +55,16 @@ public class DoctorService {
     public Response<Void> addMedicalRecordDetail(int patientID, String type, String content) {
         return doctorRepository.addMedicalRecordDetail(patientID, type, content);
     }
+
+    public Response<List<Medicine>> getAllMedicines() {
+        return doctorRepository.getAllMedicines();
+    }
+
+    public Response<String> getPatientName(int patientId) {
+        return doctorRepository.getPatientName(patientId);
+    }
+
+    public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
+        return doctorRepository.createPrescription(appointmentId, prescriptionDetails, notes);
+    }
 }

@@ -19,9 +19,7 @@
 
         <Button fx:id="viewPatientsButton" layoutX="20.0" layoutY="135.0" mnemonicParsing="false"
                 onAction="#onViewPatientsClick" prefHeight="60.0" prefWidth="200.0" text="View Patient Records"/>
-        <Button fx:id="prescriptionButton" layoutX="240.0" layoutY="135.0" mnemonicParsing="false"
-                onAction="#onPrescriptionClick" prefHeight="60.0" prefWidth="200.0" text="Prescription Generator"/>
-        <Button fx:id="admissionDischargeButton" layoutX="460.0" layoutY="135.0" mnemonicParsing="false"
+                <Button fx:id="admissionDischargeButton" layoutX="460.0" layoutY="135.0" mnemonicParsing="false"
                 onAction="#onAdmissionDischargeClick" prefHeight="60.0" prefWidth="200.0"
                 text="Admission / Discharge"/>
         <Button fx:id="profileSettingsButton" layoutX="680.0" layoutY="135.0" mnemonicParsing="false"
