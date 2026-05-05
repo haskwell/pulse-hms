@@ -95,5 +95,31 @@ public class DoctorController {
 
     public Response<String> getPatientBedAssignment(int patientId) {
         return doctorService.getPatientBedAssignment(patientId);
+    public Response<List<Medicine>> getAllMedicines() {
+        return doctorService.getAllMedicines();
+    }
+
+    public Response<String> getPatientName(int patientId) {
+        return doctorService.getPatientName(patientId);
+    }
+
+    public Response<Void> createPrescription(int appointmentId, List<PrescriptionDetail> prescriptionDetails, String notes) {
+        if (prescriptionDetails == null || prescriptionDetails.isEmpty())
+            return new Response<>(false, "Prescription items cannot be empty", null);
+        
+        for (PrescriptionDetail detail : prescriptionDetails) {
+            if (detail.getMedicineID() <= 0)
+                return new Response<>(false, "Invalid medicine selected", null);
+            if (detail.getDosage() == null || detail.getDosage().isEmpty())
+                return new Response<>(false, "Dosage cannot be empty", null);
+            if (detail.getFrequency() == null || detail.getFrequency().isEmpty())
+                return new Response<>(false, "Frequency cannot be empty", null);
+            if (detail.getDateStart() == null || detail.getDateEnd() == null)
+                return new Response<>(false, "Start and end dates cannot be empty", null);
+            if (detail.getDateEnd().isBefore(detail.getDateStart()))
+                return new Response<>(false, "End date must be after start date", null);
+        }
+        
+        return doctorService.createPrescription(appointmentId, prescriptionDetails, notes);
     }
 }

@@ -12,8 +12,7 @@ public class DoctorDashboardUI {
 
     @FXML private Button backButton;
     @FXML private Button viewPatientsButton;
-    @FXML private Button prescriptionButton;
-    @FXML private Button admissionDischargeButton;
+        @FXML private Button admissionDischargeButton;
     @FXML private Button profileSettingsButton;
     @FXML private Button refreshButton;
     @FXML private Button logoutButton;
@@ -29,11 +28,7 @@ public class DoctorDashboardUI {
         SceneNavigator.switchTo(SceneNavigator.DOCTOR_RECORDS, event);
     }
 
-    @FXML
-    void onPrescriptionClick(ActionEvent event) {
-        SceneNavigator.switchTo(SceneNavigator.DOCTOR_PRESCRIPTION, event);
-    }
-
+    
     @FXML
     void onAdmissionDischargeClick(ActionEvent event) {
         SceneNavigator.switchTo(SceneNavigator.DOCTOR_ADMISSION_DISCHARGE, event);
