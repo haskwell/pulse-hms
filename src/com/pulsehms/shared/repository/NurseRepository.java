@@ -127,7 +127,7 @@ public class NurseRepository extends BaseRepository{
     }
     public Response<Nurse> updateNurse(Nurse nurse) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
-                "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
+                "PHONE_NUMBER = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String nurseSql = "UPDATE NURSE SET DEPARTMENT_ID = ?, SHIFT = ? WHERE USER_ID IN " +
                 "(SELECT USER_ID FROM USERS WHERE CNIC = ?)";
@@ -144,10 +144,9 @@ public class NurseRepository extends BaseRepository{
             userStmt.setString(4, nurse.getCnic());
             userStmt.setString(5, nurse.getEmail());
             userStmt.setString(6, nurse.getPhoneNumber());
-            userStmt.setString(7, nurse.getPasswordHash());
-            userStmt.setString(8, nurse.getGender());
-            userStmt.setBoolean(9, nurse.isActive());
-            userStmt.setString(10, nurse.getCnic()); // WHERE clause
+            userStmt.setString(7, nurse.getGender());
+            userStmt.setBoolean(8, nurse.isActive());
+            userStmt.setString(9, nurse.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {

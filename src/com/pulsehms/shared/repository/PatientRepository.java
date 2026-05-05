@@ -59,7 +59,7 @@ public class PatientRepository extends BaseRepository{
     }
     public Response<Void> updatePatient(Patient patient) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
-                "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
+                "PHONE_NUMBER = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String patientSql = "UPDATE PATIENT SET DOB = ?, BLOOD_GROUP = ?, ADDRESS = ?, CITY = ?, " +
                 "EMERGENCY_NAME = ?, EMERGENCY_PHONE = ?, HEIGHT_CM = ?, WEIGHT_KG = ?, " +
@@ -78,10 +78,9 @@ public class PatientRepository extends BaseRepository{
             userStmt.setString(4, patient.getCnic());
             userStmt.setString(5, patient.getEmail());
             userStmt.setString(6, patient.getPhoneNumber());
-            userStmt.setString(7, patient.getPasswordHash());
-            userStmt.setString(8, patient.getGender());
-            userStmt.setBoolean(9, patient.isActive());
-            userStmt.setString(10, patient.getCnic()); // WHERE clause
+            userStmt.setString(7, patient.getGender());
+            userStmt.setBoolean(8, patient.isActive());
+            userStmt.setString(9, patient.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {

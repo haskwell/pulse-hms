@@ -150,7 +150,7 @@ public class DoctorRepository extends BaseRepository {
     }
     public Response<Doctor> updateDoctor(Doctor doctor) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
-                "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
+                "PHONE_NUMBER = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String doctorSql = "UPDATE DOCTOR SET DEPARTMENT_ID = ?, SPECIALIZATION = ?, QUALIFICATION = ?, " +
                 "ABOUT_ME = ?, CONSULTATION_FEE = ? WHERE USER_ID IN " +
@@ -168,10 +168,9 @@ public class DoctorRepository extends BaseRepository {
             userStmt.setString(4, doctor.getCnic());
             userStmt.setString(5, doctor.getEmail());
             userStmt.setString(6, doctor.getPhoneNumber());
-            userStmt.setString(7, doctor.getPasswordHash());
-            userStmt.setString(8, doctor.getGender());
-            userStmt.setBoolean(9, doctor.isActive());
-            userStmt.setString(10, doctor.getCnic()); // WHERE clause
+            userStmt.setString(7, doctor.getGender());
+            userStmt.setBoolean(8, doctor.isActive());
+            userStmt.setString(9, doctor.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {

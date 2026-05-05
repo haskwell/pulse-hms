@@ -133,7 +133,7 @@ public class StaffRepository extends BaseRepository{
     }
     public Response<Staff> updateStaff(Staff staff) {
         String userSql = "UPDATE USERS SET USERNAME = ?, FIRST_NAME = ?, LAST_NAME = ?, CNIC = ?, EMAIL_ADDRESS = ?, " +
-                "PHONE_NUMBER = ?, PASSWORD_HASH = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
+                "PHONE_NUMBER = ?, GENDER = ?, IS_ACTIVE = ? WHERE CNIC = ?";
 
         String staffSql = "UPDATE STAFF SET DEPARTMENT_ID = ?, SHIFT = ? WHERE USER_ID IN " +
                 "(SELECT USER_ID FROM USERS WHERE CNIC = ?)";
@@ -150,10 +150,9 @@ public class StaffRepository extends BaseRepository{
             userStmt.setString(4, staff.getCnic());
             userStmt.setString(5, staff.getEmail());
             userStmt.setString(6, staff.getPhoneNumber());
-            userStmt.setString(7, staff.getPasswordHash());
-            userStmt.setString(8, staff.getGender());
-            userStmt.setBoolean(9, staff.isActive());
-            userStmt.setString(10, staff.getCnic()); // WHERE clause
+            userStmt.setString(7, staff.getGender());
+            userStmt.setBoolean(8, staff.isActive());
+            userStmt.setString(9, staff.getCnic()); // WHERE clause
 
             int userRowsAffected = userStmt.executeUpdate();
             if (userRowsAffected == 0) {
