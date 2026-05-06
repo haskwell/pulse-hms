@@ -1,138 +1,161 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="700.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.pulsehms.admin.ui.AdminManageUsersUI">
+<?import javafx.geometry.Insets?>
+<VBox prefHeight="800.0" prefWidth="1200.0" stylesheets="@adminManageUsers.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pulsehms.admin.ui.AdminManageUsersUI">
     <!-- Header -->
-    <AnchorPane prefHeight="80.0" prefWidth="950.0">
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label fx:id="titleLabel" layoutX="120.0" layoutY="20.0" text="Manage Users"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <AnchorPane prefHeight="80.0" prefWidth="1200.0" styleClass="header-pane">
+        <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="40.0" prefWidth="100.0" styleClass="utility-button" text="Back" />
+        <Label fx:id="titleLabel" layoutX="140.0" layoutY="20.0" styleClass="title-label" text="Manage Users" />
+        <Region layoutX="1100.0" layoutY="20.0" prefWidth="50.0" />
     </AnchorPane>
 
     <!-- Scrollable Content -->
-    <ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
-        <AnchorPane prefHeight="1400.0" prefWidth="950.0">
+    <ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="1200.0" styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+        <VBox spacing="20.0">
+            <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
 
             <!-- Doctors Table -->
-            <Label layoutX="20.0" layoutY="60.0" text="Doctors" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-            <TextField fx:id="searchDoctorsField" layoutX="20.0" layoutY="85.0" prefWidth="200.0"
-                       promptText="Search doctors..."/>
-            <Button fx:id="searchDoctorsButton" layoutX="230.0" layoutY="85.0" mnemonicParsing="false"
-                    onAction="#onSearchDoctorsClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-            <Button fx:id="clearDoctorsSearchButton" layoutX="320.0" layoutY="85.0" mnemonicParsing="false"
-                    onAction="#onClearDoctorsSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
-            <TableView fx:id="doctorsTable" layoutX="20.0" layoutY="120.0" prefHeight="200.0" prefWidth="900.0">
-                <columns>
-                    <TableColumn fx:id="doctorIdColumn" prefWidth="90.0" text="Doctor ID"/>
-                    <TableColumn fx:id="doctorUsernameColumn" prefWidth="120.0" text="Username"/>
-                    <TableColumn fx:id="doctorNameColumn" prefWidth="150.0" text="Full Name"/>
-                    <TableColumn fx:id="doctorCnicColumn" prefWidth="130.0" text="CNIC"/>
-                    <TableColumn fx:id="doctorEmailColumn" prefWidth="150.0" text="Email"/>
-                    <TableColumn fx:id="doctorPhoneColumn" prefWidth="120.0" text="Phone"/>
-                    <TableColumn fx:id="doctorSpecializationColumn" prefWidth="150.0" text="Specialization"/>
-                    <TableColumn fx:id="doctorQualificationColumn" prefWidth="150.0" text="Qualification"/>
-                    <TableColumn fx:id="doctorRatingColumn" prefWidth="80.0" text="Rating"/>
-                    <TableColumn fx:id="doctorFeeColumn" prefWidth="100.0" text="Fee"/>
-                </columns>
-            </TableView>
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Doctors"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchDoctorsField" prefWidth="250.0" promptText="Search doctors..." styleClass="search-field"/>
+                        <Button fx:id="searchDoctorsButton" mnemonicParsing="false" onAction="#onSearchDoctorsClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearDoctorsSearchButton" mnemonicParsing="false" onAction="#onClearDoctorsSearchClick" prefHeight="35.0" prefWidth="80.0" styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="doctorsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="doctorIdColumn"             prefWidth="90.0"  text="Doctor ID"/>
+                            <TableColumn fx:id="doctorUsernameColumn"       prefWidth="120.0" text="Username"/>
+                            <TableColumn fx:id="doctorNameColumn"           prefWidth="150.0" text="Full Name"/>
+                            <TableColumn fx:id="doctorCnicColumn"           prefWidth="130.0" text="CNIC"/>
+                            <TableColumn fx:id="doctorEmailColumn"          prefWidth="150.0" text="Email"/>
+                            <TableColumn fx:id="doctorPhoneColumn"          prefWidth="120.0" text="Phone"/>
+                            <TableColumn fx:id="doctorSpecializationColumn" prefWidth="150.0" text="Specialization"/>
+                            <TableColumn fx:id="doctorQualificationColumn"  prefWidth="150.0" text="Qualification"/>
+                            <TableColumn fx:id="doctorRatingColumn"         prefWidth="80.0"  text="Rating"/>
+                            <TableColumn fx:id="doctorFeeColumn"            prefWidth="100.0" text="Fee"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Nurses Table -->
-            <Label layoutX="20.0" layoutY="340.0" text="Nurses" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-            <TextField fx:id="searchNursesField" layoutX="20.0" layoutY="365.0" prefWidth="200.0"
-                       promptText="Search nurses..."/>
-            <Button fx:id="searchNursesButton" layoutX="230.0" layoutY="365.0" mnemonicParsing="false"
-                    onAction="#onSearchNursesClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-            <Button fx:id="clearNursesSearchButton" layoutX="320.0" layoutY="365.0" mnemonicParsing="false"
-                    onAction="#onClearNursesSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
-            <TableView fx:id="nursesTable" layoutX="20.0" layoutY="400.0" prefHeight="200.0" prefWidth="900.0">
-                <columns>
-                    <TableColumn fx:id="nurseIdColumn" prefWidth="90.0" text="Nurse ID"/>
-                    <TableColumn fx:id="nurseUsernameColumn" prefWidth="120.0" text="Username"/>
-                    <TableColumn fx:id="nurseNameColumn" prefWidth="150.0" text="Full Name"/>
-                    <TableColumn fx:id="nurseCnicColumn" prefWidth="130.0" text="CNIC"/>
-                    <TableColumn fx:id="nurseEmailColumn" prefWidth="150.0" text="Email"/>
-                    <TableColumn fx:id="nursePhoneColumn" prefWidth="120.0" text="Phone"/>
-                    <TableColumn fx:id="nurseDepartmentColumn" prefWidth="100.0" text="Dept ID"/>
-                    <TableColumn fx:id="nurseShiftColumn" prefWidth="100.0" text="Shift"/>
-                </columns>
-            </TableView>
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Nurses"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchNursesField" prefWidth="250.0" promptText="Search nurses..." styleClass="search-field"/>
+                        <Button fx:id="searchNursesButton" mnemonicParsing="false" onAction="#onSearchNursesClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearNursesSearchButton" mnemonicParsing="false" onAction="#onClearNursesSearchClick" prefHeight="35.0" prefWidth="80.0" styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="nursesTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="nurseIdColumn"         prefWidth="90.0"  text="Nurse ID"/>
+                            <TableColumn fx:id="nurseUsernameColumn"   prefWidth="120.0" text="Username"/>
+                            <TableColumn fx:id="nurseNameColumn"       prefWidth="150.0" text="Full Name"/>
+                            <TableColumn fx:id="nurseCnicColumn"       prefWidth="130.0" text="CNIC"/>
+                            <TableColumn fx:id="nurseEmailColumn"      prefWidth="150.0" text="Email"/>
+                            <TableColumn fx:id="nursePhoneColumn"      prefWidth="120.0" text="Phone"/>
+                            <TableColumn fx:id="nurseDepartmentColumn" prefWidth="100.0" text="Dept ID"/>
+                            <TableColumn fx:id="nurseShiftColumn"      prefWidth="100.0" text="Shift"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Staff Table -->
-            <Label layoutX="20.0" layoutY="620.0" text="Staff" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-            <TextField fx:id="searchStaffField" layoutX="20.0" layoutY="645.0" prefWidth="200.0"
-                       promptText="Search staff..."/>
-            <Button fx:id="searchStaffButton" layoutX="230.0" layoutY="645.0" mnemonicParsing="false"
-                    onAction="#onSearchStaffClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-            <Button fx:id="clearStaffSearchButton" layoutX="320.0" layoutY="645.0" mnemonicParsing="false"
-                    onAction="#onClearStaffSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
-            <TableView fx:id="staffTable" layoutX="20.0" layoutY="680.0" prefHeight="200.0" prefWidth="900.0">
-                <columns>
-                    <TableColumn fx:id="staffIdColumn" prefWidth="90.0" text="Staff ID"/>
-                    <TableColumn fx:id="staffUsernameColumn" prefWidth="120.0" text="Username"/>
-                    <TableColumn fx:id="staffNameColumn" prefWidth="150.0" text="Full Name"/>
-                    <TableColumn fx:id="staffCnicColumn" prefWidth="130.0" text="CNIC"/>
-                    <TableColumn fx:id="staffEmailColumn" prefWidth="150.0" text="Email"/>
-                    <TableColumn fx:id="staffPhoneColumn" prefWidth="120.0" text="Phone"/>
-                    <TableColumn fx:id="staffDepartmentColumn" prefWidth="100.0" text="Dept ID"/>
-                    <TableColumn fx:id="staffShiftColumn" prefWidth="100.0" text="Shift"/>
-                </columns>
-            </TableView>
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Staff"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchStaffField" prefWidth="250.0" promptText="Search staff..." styleClass="search-field"/>
+                        <Button fx:id="searchStaffButton" mnemonicParsing="false" onAction="#onSearchStaffClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearStaffSearchButton" mnemonicParsing="false" onAction="#onClearStaffSearchClick" prefHeight="35.0" prefWidth="80.0" styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="staffTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="staffIdColumn"         prefWidth="90.0"  text="Staff ID"/>
+                            <TableColumn fx:id="staffUsernameColumn"   prefWidth="120.0" text="Username"/>
+                            <TableColumn fx:id="staffNameColumn"       prefWidth="150.0" text="Full Name"/>
+                            <TableColumn fx:id="staffCnicColumn"       prefWidth="130.0" text="CNIC"/>
+                            <TableColumn fx:id="staffEmailColumn"      prefWidth="150.0" text="Email"/>
+                            <TableColumn fx:id="staffPhoneColumn"      prefWidth="120.0" text="Phone"/>
+                            <TableColumn fx:id="staffDepartmentColumn" prefWidth="100.0" text="Dept ID"/>
+                            <TableColumn fx:id="staffShiftColumn"      prefWidth="100.0" text="Shift"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Patients Table -->
-            <Label layoutX="20.0" layoutY="900.0" text="Patients" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-            <TextField fx:id="searchPatientsField" layoutX="20.0" layoutY="925.0" prefWidth="200.0"
-                       promptText="Search patients..."/>
-            <Button fx:id="searchPatientsButton" layoutX="230.0" layoutY="925.0" mnemonicParsing="false"
-                    onAction="#onSearchPatientsClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-            <Button fx:id="clearPatientsSearchButton" layoutX="320.0" layoutY="925.0" mnemonicParsing="false"
-                    onAction="#onClearPatientsSearchClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
-            <TableView fx:id="patientsTable" layoutX="20.0" layoutY="960.0" prefHeight="200.0" prefWidth="900.0">
-                <columns>
-                    <TableColumn fx:id="patientIdColumn" prefWidth="90.0" text="Patient ID"/>
-                    <TableColumn fx:id="patientUsernameColumn" prefWidth="120.0" text="Username"/>
-                    <TableColumn fx:id="patientNameColumn" prefWidth="150.0" text="Full Name"/>
-                    <TableColumn fx:id="patientCnicColumn" prefWidth="130.0" text="CNIC"/>
-                    <TableColumn fx:id="patientEmailColumn" prefWidth="150.0" text="Email"/>
-                    <TableColumn fx:id="patientPhoneColumn" prefWidth="120.0" text="Phone"/>
-                    <TableColumn fx:id="patientDobColumn" prefWidth="100.0" text="DOB"/>
-                    <TableColumn fx:id="patientBloodGroupColumn" prefWidth="80.0" text="Blood Group"/>
-                    <TableColumn fx:id="patientAddressColumn" prefWidth="150.0" text="Address"/>
-                    <TableColumn fx:id="patientCityColumn" prefWidth="100.0" text="City"/>
-                </columns>
-            </TableView>
-
-            <!-- Add / Edit User Form -->
-            <Label fx:id="formTitleLabel" layoutX="20.0" layoutY="1180.0" text="Add / Edit User"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Patients"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchPatientsField" prefWidth="250.0" promptText="Search patients..." styleClass="search-field"/>
+                        <Button fx:id="searchPatientsButton" mnemonicParsing="false" onAction="#onSearchPatientsClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearPatientsSearchButton" mnemonicParsing="false" onAction="#onClearPatientsSearchClick" prefHeight="35.0" prefWidth="80.0" styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="patientsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="patientIdColumn"         prefWidth="90.0"  text="Patient ID"/>
+                            <TableColumn fx:id="patientUsernameColumn"   prefWidth="120.0" text="Username"/>
+                            <TableColumn fx:id="patientNameColumn"       prefWidth="150.0" text="Full Name"/>
+                            <TableColumn fx:id="patientCnicColumn"       prefWidth="130.0" text="CNIC"/>
+                            <TableColumn fx:id="patientEmailColumn"      prefWidth="150.0" text="Email"/>
+                            <TableColumn fx:id="patientPhoneColumn"      prefWidth="120.0" text="Phone"/>
+                            <TableColumn fx:id="patientDobColumn"        prefWidth="100.0" text="DOB"/>
+                            <TableColumn fx:id="patientBloodGroupColumn" prefWidth="80.0"  text="Blood Group"/>
+                            <TableColumn fx:id="patientAddressColumn"    prefWidth="150.0" text="Address"/>
+                            <TableColumn fx:id="patientCityColumn"       prefWidth="100.0" text="City"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Action Buttons -->
-            <Button fx:id="addDoctorButton" layoutX="20.0" layoutY="1260.0" mnemonicParsing="false"
-                    onAction="#onAddDoctorClick" prefHeight="30.0" prefWidth="120.0" text="Add Doctor"/>
-            <Button fx:id="addNurseButton" layoutX="150.0" layoutY="1260.0" mnemonicParsing="false"
-                    onAction="#onAddNurseClick" prefHeight="30.0" prefWidth="120.0" text="Add Nurse"/>
-            <Button fx:id="addStaffButton" layoutX="280.0" layoutY="1260.0" mnemonicParsing="false"
-                    onAction="#onAddStaffClick" prefHeight="30.0" prefWidth="120.0" text="Add Staff"/>
-            <Button fx:id="addPatientButton" layoutX="410.0" layoutY="1260.0" mnemonicParsing="false"
-                    onAction="#onAddPatientClick" prefHeight="30.0" prefWidth="120.0" text="Add Patient"/>
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <HBox spacing="15.0" alignment="CENTER_LEFT"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+                    <Button fx:id="addDoctorButton"  mnemonicParsing="false" onAction="#onAddDoctorClick"  prefHeight="35.0" prefWidth="120.0" styleClass="action-button" text="Add Doctor"/>
+                    <Button fx:id="addNurseButton"   mnemonicParsing="false" onAction="#onAddNurseClick"   prefHeight="35.0" prefWidth="120.0" styleClass="action-button" text="Add Nurse"/>
+                    <Button fx:id="addStaffButton"   mnemonicParsing="false" onAction="#onAddStaffClick"   prefHeight="35.0" prefWidth="120.0" styleClass="action-button" text="Add Staff"/>
+                    <Button fx:id="addPatientButton" mnemonicParsing="false" onAction="#onAddPatientClick" prefHeight="35.0" prefWidth="120.0" styleClass="action-button" text="Add Patient"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" styleClass="status-label"/>
+                </HBox>
+            </AnchorPane>
 
-            <Label fx:id="statusLabel" layoutX="20.0" layoutY="1310.0"/>
-        </AnchorPane>
+        </VBox>
     </ScrollPane>
 
     <!-- Footer -->
-    <AnchorPane prefHeight="50.0" prefWidth="950.0">
-        <Button fx:id="logoutButton" layoutX="850.0" layoutY="10.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
+    <AnchorPane prefHeight="50.0" prefWidth="1200.0" styleClass="footer-pane">
+        <Button fx:id="logoutButton" layoutX="1100.0" layoutY="10.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" styleClass="logout-button" text="Logout" />
     </AnchorPane>
 </VBox>

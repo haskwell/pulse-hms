@@ -1,104 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.ScrollPane?>
+
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
 
-<VBox prefHeight="820.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox prefHeight="820.0" prefWidth="980.0" stylesheets="@patientAppointment.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.patient.ui.PatientAppointmentUI">
-    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-    <AnchorPane prefHeight="1000.0" prefWidth="980.0">
 
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label layoutX="120.0" layoutY="20.0" text="Appointments"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-        <Label fx:id="patientNameLabel" layoutX="20.0" layoutY="55.0" text="Logged in as: "/>
-
-        <!-- Doctor Search / Filter Row -->
-        <Label layoutX="20.0" layoutY="95.0" text="Find a Doctor"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <Label layoutX="20.0" layoutY="128.0" text="Speciality:"/>
-        <ComboBox fx:id="specialityCombo" layoutX="90.0" layoutY="124.0" prefWidth="160.0"
-                  promptText="All Specialities"/>
-
-        <Label layoutX="265.0" layoutY="128.0" text="Name:"/>
-        <TextField fx:id="doctorSearchField" layoutX="305.0" layoutY="124.0" prefWidth="180.0"
-                   promptText="Search by name"/>
-
-        <Button fx:id="searchDoctorsButton" layoutX="500.0" layoutY="124.0" mnemonicParsing="false"
-                onAction="#onSearchDoctorsClick" prefHeight="26.0" prefWidth="90.0" text="Search"/>
-        <Button fx:id="clearDoctorSearchButton" layoutX="600.0" layoutY="124.0" mnemonicParsing="false"
-                onAction="#onClearDoctorSearchClick" prefHeight="26.0" prefWidth="70.0" text="Clear"/>
-
-        <!-- Doctors Table -->
-        <TableView fx:id="availableDoctorsTable" layoutX="20.0" layoutY="160.0" prefHeight="220.0" prefWidth="940.0">
-            <columns>
-                <TableColumn fx:id="docIdColumn" prefWidth="60.0" text="ID"/>
-                <TableColumn fx:id="docNameColumn" prefWidth="180.0" text="Name"/>
-                <TableColumn fx:id="docSpecialityColumn" prefWidth="150.0" text="Speciality"/>
-                <TableColumn fx:id="docQualificationColumn" prefWidth="160.0" text="Qualification"/>
-                <TableColumn fx:id="docFeeColumn" prefWidth="120.0" text="Fee (PKR)"/>
-                <TableColumn fx:id="docRatingColumn" prefWidth="80.0" text="Rating"/>
-                <TableColumn fx:id="docAboutColumn" prefWidth="180.0" text="About"/>
-            </columns>
-        </TableView>
-
-        <!-- Slots Section -->
-        <Label layoutX="20.0" layoutY="392.0" text="Available Slots"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <Label layoutX="20.0" layoutY="418.0" text="Date:"/>
-        <DatePicker fx:id="appointmentDatePicker" layoutX="60.0" layoutY="414.0" prefWidth="180.0"
-                    promptText="Select Date"/>
-        <Button fx:id="loadSlotsButton" layoutX="250.0" layoutY="414.0" mnemonicParsing="false"
-                onAction="#onLoadSlotsClick" prefHeight="26.0" prefWidth="100.0" text="Load Slots"/>
-
-        <TableView fx:id="slotsTable" layoutX="20.0" layoutY="450.0" prefHeight="150.0" prefWidth="940.0">
-            <columns>
-                <TableColumn fx:id="slotIdColumn" prefWidth="70.0" text="Slot ID"/>
-                <TableColumn fx:id="slotStartColumn" prefWidth="150.0" text="Start Time"/>
-                <TableColumn fx:id="slotEndColumn" prefWidth="150.0" text="End Time"/>
-                <TableColumn fx:id="slotDateColumn" prefWidth="130.0" text="Date"/>
-            </columns>
-        </TableView>
-
-        <Button fx:id="bookButton" layoutX="20.0" layoutY="615.0" mnemonicParsing="false"
-                onAction="#onBookAppointmentClick" prefHeight="30.0" prefWidth="160.0" text="Book Appointment"/>
-        <Label fx:id="bookingStatusLabel" layoutX="195.0" layoutY="622.0"/>
-
-        <!-- My Appointments Section -->
-        <Label layoutX="20.0" layoutY="660.0" text="My Appointments"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <TableView fx:id="myAppointmentsTable" layoutX="20.0" layoutY="685.0" prefHeight="180.0" prefWidth="940.0">
-            <columns>
-                <TableColumn fx:id="apptIdColumn" prefWidth="70.0" text="Appt ID"/>
-                <TableColumn fx:id="apptDoctorColumn" prefWidth="180.0" text="Doctor"/>
-                <TableColumn fx:id="apptSpecialityColumn" prefWidth="150.0" text="Speciality"/>
-                <TableColumn fx:id="apptDateColumn" prefWidth="120.0" text="Date"/>
-                <TableColumn fx:id="apptTimeColumn" prefWidth="130.0" text="Time"/>
-                <TableColumn fx:id="apptStatusColumn" prefWidth="100.0" text="Status"/>
-            </columns>
-        </TableView>
-
-        <Button fx:id="cancelAppointmentButton" layoutX="20.0" layoutY="875.0" mnemonicParsing="false"
-                onAction="#onCancelAppointmentClick" prefHeight="30.0" prefWidth="160.0" text="Cancel Selected"/>
-        <Button fx:id="refreshButton" layoutX="195.0" layoutY="875.0" mnemonicParsing="false"
-                onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
-
-        <Label fx:id="statusLabel" layoutX="20.0" layoutY="920.0"/>
-
-        <Button fx:id="logoutButton" layoutX="885.0" layoutY="915.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
-
+    <AnchorPane prefHeight="80.0" prefWidth="980.0" styleClass="header-pane">
+        <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="40.0" prefWidth="100.0" styleClass="utility-button" text="Back"/>
+        <Label layoutX="140.0" layoutY="15.0" styleClass="title-label" text="Appointments"/>
+        <Label fx:id="patientNameLabel" layoutX="140.0" layoutY="50.0" styleClass="subtitle-label" text="Logged in as: "/>
     </AnchorPane>
+
+    <ScrollPane fitToWidth="true" styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+        <VBox spacing="20.0">
+            <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <AnchorPane prefWidth="940.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Find a Doctor"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <Label styleClass="field-label" text="Speciality:"/>
+                        <ComboBox fx:id="specialityCombo" prefWidth="160.0" promptText="All Specialities" styleClass="combo-box"/>
+                        <Label styleClass="field-label" text="Name:"/>
+                        <TextField fx:id="doctorSearchField" prefWidth="200.0" promptText="Search by name" styleClass="search-field"/>
+                        <Button fx:id="searchDoctorsButton" mnemonicParsing="false" onAction="#onSearchDoctorsClick" prefHeight="35.0" prefWidth="90.0" styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearDoctorSearchButton" mnemonicParsing="false" onAction="#onClearDoctorSearchClick" prefHeight="35.0" prefWidth="80.0" styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="availableDoctorsTable" prefHeight="220.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="docIdColumn"            prefWidth="60.0"  text="ID"/>
+                            <TableColumn fx:id="docNameColumn"          prefWidth="180.0" text="Name"/>
+                            <TableColumn fx:id="docSpecialityColumn"    prefWidth="150.0" text="Speciality"/>
+                            <TableColumn fx:id="docQualificationColumn" prefWidth="160.0" text="Qualification"/>
+                            <TableColumn fx:id="docFeeColumn"           prefWidth="120.0" text="Fee (PKR)"/>
+                            <TableColumn fx:id="docRatingColumn"        prefWidth="80.0"  text="Rating"/>
+                            <TableColumn fx:id="docAboutColumn"         prefWidth="130.0" text="About"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
+
+            <AnchorPane prefWidth="940.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Available Slots"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <Label styleClass="field-label" text="Date:"/>
+                        <DatePicker fx:id="appointmentDatePicker" prefWidth="180.0" promptText="Select Date" styleClass="date-picker"/>
+                        <Button fx:id="loadSlotsButton" mnemonicParsing="false" onAction="#onLoadSlotsClick" prefHeight="35.0" prefWidth="110.0" styleClass="search-button" text="Load Slots"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="slotsTable" prefHeight="150.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="slotIdColumn"    prefWidth="70.0"  text="Slot ID"/>
+                            <TableColumn fx:id="slotStartColumn" prefWidth="200.0" text="Start Time"/>
+                            <TableColumn fx:id="slotEndColumn"   prefWidth="200.0" text="End Time"/>
+                            <TableColumn fx:id="slotDateColumn"  prefWidth="440.0" text="Date"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="15.0" alignment="CENTER_LEFT">
+                        <Button fx:id="bookButton" mnemonicParsing="false" onAction="#onBookAppointmentClick" prefHeight="35.0" prefWidth="160.0" styleClass="action-button" text="Book Appointment"/>
+                        <Label fx:id="bookingStatusLabel" styleClass="status-label"/>
+                    </HBox>
+                </VBox>
+            </AnchorPane>
+
+            <AnchorPane prefWidth="940.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="My Appointments"/>
+                    <TableView fx:id="myAppointmentsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="apptIdColumn"         prefWidth="70.0"  text="Appt ID"/>
+                            <TableColumn fx:id="apptDoctorColumn"     prefWidth="180.0" text="Doctor"/>
+                            <TableColumn fx:id="apptSpecialityColumn" prefWidth="150.0" text="Speciality"/>
+                            <TableColumn fx:id="apptDateColumn"       prefWidth="120.0" text="Date"/>
+                            <TableColumn fx:id="apptTimeColumn"       prefWidth="130.0" text="Time"/>
+                            <TableColumn fx:id="apptStatusColumn"     prefWidth="250.0" text="Status"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="15.0" alignment="CENTER_LEFT">
+                        <Button fx:id="cancelAppointmentButton" mnemonicParsing="false" onAction="#onCancelAppointmentClick" prefHeight="35.0" prefWidth="160.0" styleClass="clear-button" text="Cancel Selected"/>
+                        <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="35.0" prefWidth="100.0" styleClass="utility-button" text="Refresh"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="statusLabel" styleClass="status-label"/>
+                    </HBox>
+                </VBox>
+            </AnchorPane>
+
+        </VBox>
     </ScrollPane>
+
+    <AnchorPane prefHeight="50.0" prefWidth="980.0" styleClass="footer-pane">
+        <Button fx:id="logoutButton" layoutX="880.0" layoutY="10.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" styleClass="logout-button" text="Logout"/>
+    </AnchorPane>
+
 </VBox>

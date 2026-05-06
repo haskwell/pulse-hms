@@ -6,63 +6,80 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
 
-<VBox prefHeight="700.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox prefHeight="700.0" prefWidth="950.0" stylesheets="@staffAssignNurse.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.staff.ui.StaffAssignNurseUI">
-    <AnchorPane prefHeight="650.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label fx:id="titleLabel" layoutX="120.0" layoutY="20.0" text="Assign Nurse to Patient"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-        <!-- Admitted Patients Table -->
-        <Label layoutX="20.0" layoutY="65.0" text="Step 1: Select Admitted Patient"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <TextField fx:id="searchPatientField" layoutX="20.0" layoutY="90.0" prefWidth="220.0"
-                   promptText="Search Patient Name / ID"/>
-        <Button fx:id="searchPatientButton" layoutX="250.0" layoutY="90.0" mnemonicParsing="false"
-                onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-
-        <TableView fx:id="patientsWithoutNurseTable" layoutX="20.0" layoutY="125.0" prefHeight="200.0"
-                   prefWidth="910.0">
-            <columns>
-                <TableColumn fx:id="patientIdColumn" prefWidth="100.0" text="Patient ID"/>
-                <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name"/>
-                <TableColumn fx:id="patientAgeColumn" prefWidth="80.0" text="Age"/>
-                <TableColumn fx:id="patientPhoneColumn" prefWidth="120.0" text="Phone"/>
-                <TableColumn fx:id="bedLocationColumn" prefWidth="150.0" text="Bed Location"/>
-            </columns>
-        </TableView>
-
-        <!-- Available Nurses Table -->
-        <Label layoutX="20.0" layoutY="345.0" text="Step 2: Select Nurse to Assign"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <TextField fx:id="searchNurseField" layoutX="20.0" layoutY="370.0" prefWidth="220.0"
-                   promptText="Search Nurse Name / ID"/>
-        <Button fx:id="searchNurseButton" layoutX="250.0" layoutY="370.0" mnemonicParsing="false"
-                onAction="#onSearchNurseClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-
-        <TableView fx:id="availableNursesTable" layoutX="20.0" layoutY="405.0" prefHeight="160.0" prefWidth="910.0">
-            <columns>
-                <TableColumn fx:id="nurseIdColumn" prefWidth="100.0" text="Nurse ID"/>
-                <TableColumn fx:id="nurseNameColumn" prefWidth="200.0" text="Nurse Name"/>
-                <TableColumn fx:id="nurseDepartmentColumn" prefWidth="150.0" text="Department"/>
-                <TableColumn fx:id="nurseShiftColumn" prefWidth="120.0" text="Shift"/>
-            </columns>
-        </TableView>
-
-        <!-- Action Buttons -->
-        <Button fx:id="assignButton" layoutX="20.0" layoutY="580.0" mnemonicParsing="false"
-                onAction="#onAssignClick" prefHeight="30.0" prefWidth="150.0" text="Assign Nurse"/>
-        <Button fx:id="refreshButton" layoutX="185.0" layoutY="580.0" mnemonicParsing="false"
-                onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
-
-        <Label fx:id="statusLabel" layoutX="20.0" layoutY="620.0"/>
-
-        <Button fx:id="logoutButton" layoutX="850.0" layoutY="610.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
+    <AnchorPane prefHeight="80.0" prefWidth="950.0" styleClass="header-pane">
+        <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="40.0" prefWidth="100.0" styleClass="utility-button" text="Back"/>
+        <Label fx:id="titleLabel" layoutX="140.0" layoutY="20.0" styleClass="title-label" text="Assign Nurse to Patient"/>
     </AnchorPane>
+
+    <VBox VBox.vgrow="ALWAYS" styleClass="body-pane" spacing="20.0">
+        <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+        <AnchorPane prefWidth="910.0" styleClass="table-section">
+            <VBox spacing="10.0"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                <Label styleClass="section-header" text="Step 1: Select Admitted Patient"/>
+                <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchPatientField" prefWidth="250.0" promptText="Search Patient Name / ID" styleClass="search-field"/>
+                    <Button fx:id="searchPatientButton" mnemonicParsing="false" onAction="#onSearchPatientClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TableView fx:id="patientsWithoutNurseTable" prefHeight="200.0" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="patientIdColumn"   prefWidth="100.0" text="Patient ID"/>
+                        <TableColumn fx:id="patientNameColumn" prefWidth="180.0" text="Patient Name"/>
+                        <TableColumn fx:id="patientAgeColumn"  prefWidth="80.0"  text="Age"/>
+                        <TableColumn fx:id="patientPhoneColumn" prefWidth="120.0" text="Phone"/>
+                        <TableColumn fx:id="bedLocationColumn" prefWidth="380.0" text="Bed Location"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </AnchorPane>
+
+        <AnchorPane prefWidth="910.0" styleClass="table-section">
+            <VBox spacing="10.0"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                <Label styleClass="section-header" text="Step 2: Select Nurse to Assign"/>
+                <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchNurseField" prefWidth="250.0" promptText="Search Nurse Name / ID" styleClass="search-field"/>
+                    <Button fx:id="searchNurseButton" mnemonicParsing="false" onAction="#onSearchNurseClick" prefHeight="35.0" prefWidth="80.0" styleClass="search-button" text="Search"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TableView fx:id="availableNursesTable" prefHeight="160.0" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="nurseIdColumn"         prefWidth="100.0" text="Nurse ID"/>
+                        <TableColumn fx:id="nurseNameColumn"       prefWidth="200.0" text="Nurse Name"/>
+                        <TableColumn fx:id="nurseDepartmentColumn" prefWidth="150.0" text="Department"/>
+                        <TableColumn fx:id="nurseShiftColumn"      prefWidth="410.0" text="Shift"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </AnchorPane>
+
+        <AnchorPane prefWidth="910.0" styleClass="table-section">
+            <HBox spacing="15.0" alignment="CENTER_LEFT"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="15.0" AnchorPane.bottomAnchor="15.0">
+                <Button fx:id="assignButton" mnemonicParsing="false" onAction="#onAssignClick" prefHeight="35.0" prefWidth="150.0" styleClass="action-button" text="Assign Nurse"/>
+                <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="35.0" prefWidth="100.0" styleClass="utility-button" text="Refresh"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="status-label"/>
+            </HBox>
+        </AnchorPane>
+
+    </VBox>
+
+    <AnchorPane prefHeight="50.0" prefWidth="950.0" styleClass="footer-pane">
+        <Button fx:id="logoutButton" layoutX="850.0" layoutY="10.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" styleClass="logout-button" text="Logout"/>
+    </AnchorPane>
+
 </VBox>

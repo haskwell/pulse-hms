@@ -13,17 +13,16 @@ public class AuthController {
         if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
             return new Response<>(false, "Fields cannot be empty", null);
         }
-
         Response<User> response = authService.authenticate(username, password);
         if(response.success()) {
             Session.setCurrentUser(response.data());
         }
+        else{
+            return new Response<>(false, response.message(), null);
+        }
         if(!response.data().isActive()) {
             return new Response<>(false, "You have been banned", null);
         }
-
-
         return response;
     }
-
 }

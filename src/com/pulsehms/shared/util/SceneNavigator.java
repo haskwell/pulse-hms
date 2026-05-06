@@ -39,10 +39,6 @@ public class SceneNavigator {
     public static final String STAFF_ASSIGN_NURSE  = "/com/pulsehms/staff/staffAssignNurse.fxml";
     public static final String STAFF_WALKIN        = "/com/pulsehms/staff/staffWalkinAppointment.fxml";
 
-    public static final String DASHBOARD           = "/com/pulsehms/shared/dashboard.fxml";
-
-    public static final String TESTING           = "/com/pulsehms/testing/testing.fxml";
-
     private static final Stack<String> history = new Stack<>();
 
     private static String currentScene = null;
@@ -107,8 +103,6 @@ public class SceneNavigator {
             case STAFF_ADMISSION     -> "Staff Portal - Admission & Discharge";
             case STAFF_ASSIGN_NURSE  -> "Staff Portal - Assign Nurse";
             case STAFF_WALKIN        -> "Staff Portal - Walk-in Appointment";
-            case DASHBOARD           -> "Pulse HMS - Dashboard";
-            case TESTING             -> "Pulse HMS - Testing";
             case ADMIN_ADD_DOCTOR  -> "Admin Panel - Add Doctor";
             case ADMIN_ADD_NURSE   -> "Admin Panel - Add Nurse";
             case ADMIN_ADD_STAFF   -> "Admin Panel - Add Staff";

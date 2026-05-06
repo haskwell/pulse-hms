@@ -7,12 +7,10 @@ public class Session {
 
     private Session() {}
 
-    // Generic method to get current user as specific type
     public static <T extends User> T getCurrentUser(Class<T> type) {
         return type.isInstance(currentUser) ? type.cast(currentUser) : null;
     }
 
-    // Convenience methods for specific user types
     public static Doctor getCurrentDoctor() {
         return currentUser instanceof Doctor ? (Doctor) currentUser : null;
     }
@@ -29,7 +27,6 @@ public class Session {
         return currentUser instanceof Patient ? (Patient) currentUser : null;
     }
 
-    // Backward compatibility method
     public static User getCurrentUser() {
         return (User) currentUser;
     }

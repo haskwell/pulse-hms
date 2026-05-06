@@ -3,48 +3,74 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
 
-<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox prefHeight="600.0" prefWidth="900.0" stylesheets="@staffDashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.staff.ui.StaffDashboardUI">
-    <AnchorPane prefHeight="600.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label fx:id="welcomeLabel" layoutX="120.0" layoutY="20.0" text="Staff Dashboard"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-        <Label fx:id="staffNameLabel" layoutX="20.0" layoutY="55.0" text="Logged in as: "/>
 
-        <Label layoutX="20.0" layoutY="100.0" text="Quick Actions"
-               style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-
-        <Button fx:id="admissionDischargeButton" layoutX="20.0" layoutY="135.0" mnemonicParsing="false"
-                onAction="#onAdmissionDischargeClick" prefHeight="60.0" prefWidth="200.0"
-                text="Admission / Discharge"/>
-        <Button fx:id="assignNurseButton" layoutX="240.0" layoutY="135.0" mnemonicParsing="false"
-                onAction="#onAssignNurseClick" prefHeight="60.0" prefWidth="200.0" text="Assign Nurse to Patient"/>
-        <Button fx:id="walkInAppointmentButton" layoutX="460.0" layoutY="135.0" mnemonicParsing="false"
-                onAction="#onWalkInAppointmentClick" prefHeight="60.0" prefWidth="200.0"
-                text="Create Walk-In Appointment"/>
-
-        <Label layoutX="20.0" layoutY="230.0" text="Summary" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
-
-        <Label layoutX="20.0" layoutY="265.0" text="Total Admitted Patients:"/>
-        <Label fx:id="totalAdmittedLabel" layoutX="200.0" layoutY="265.0" text="0"/>
-
-        <Label layoutX="20.0" layoutY="295.0" text="Pending Admissions:"/>
-        <Label fx:id="pendingAdmissionsLabel" layoutX="200.0" layoutY="295.0" text="0"/>
-
-        <Label layoutX="20.0" layoutY="325.0" text="Pending Discharges:"/>
-        <Label fx:id="pendingDischargesLabel" layoutX="200.0" layoutY="325.0" text="0"/>
-
-        <Label layoutX="20.0" layoutY="355.0" text="Available Beds:"/>
-        <Label fx:id="availableBedsLabel" layoutX="200.0" layoutY="355.0" text="0"/>
-
-        <Button fx:id="refreshButton" layoutX="20.0" layoutY="410.0" mnemonicParsing="false"
-                onAction="#onRefreshClick" prefHeight="30.0" prefWidth="100.0" text="Refresh"/>
-
-        <Button fx:id="logoutButton" layoutX="800.0" layoutY="555.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
-        <Label fx:id="statusLabel" layoutX="20.0" layoutY="555.0"/>
+    <AnchorPane prefHeight="80.0" prefWidth="900.0" styleClass="header-pane">
+        <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton" prefHeight="40.0" prefWidth="100.0" styleClass="utility-button" text="Back"/>
+        <Label fx:id="welcomeLabel" layoutX="140.0" layoutY="15.0" styleClass="title-label" text="Staff Dashboard"/>
+        <Label fx:id="staffNameLabel" layoutX="140.0" layoutY="50.0" styleClass="subtitle-label" text="Logged in as: "/>
     </AnchorPane>
+
+    <VBox VBox.vgrow="ALWAYS" styleClass="body-pane" spacing="20.0">
+        <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+        <AnchorPane prefWidth="860.0" styleClass="table-section">
+            <VBox spacing="15.0"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                <Label styleClass="section-header" text="Quick Actions"/>
+                <HBox spacing="20.0" alignment="CENTER_LEFT">
+                    <Button fx:id="admissionDischargeButton" mnemonicParsing="false" onAction="#onAdmissionDischargeClick" prefHeight="60.0" prefWidth="220.0" styleClass="action-button" text="Admission / Discharge"/>
+                    <Button fx:id="assignNurseButton" mnemonicParsing="false" onAction="#onAssignNurseClick" prefHeight="60.0" prefWidth="220.0" styleClass="action-button" text="Assign Nurse to Patient"/>
+                    <Button fx:id="walkInAppointmentButton" mnemonicParsing="false" onAction="#onWalkInAppointmentClick" prefHeight="60.0" prefWidth="220.0" styleClass="action-button" text="Create Walk-In Appointment"/>
+                </HBox>
+            </VBox>
+        </AnchorPane>
+
+        <AnchorPane prefWidth="860.0" styleClass="table-section">
+            <VBox spacing="14.0"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                <Label styleClass="section-header" text="Summary"/>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label styleClass="summary-key" text="Total Admitted Patients:"/>
+                    <Label fx:id="totalAdmittedLabel" styleClass="summary-value" text="0"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label styleClass="summary-key" text="Pending Admissions:"/>
+                    <Label fx:id="pendingAdmissionsLabel" styleClass="summary-value" text="0"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label styleClass="summary-key" text="Pending Discharges:"/>
+                    <Label fx:id="pendingDischargesLabel" styleClass="summary-value" text="0"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label styleClass="summary-key" text="Available Beds:"/>
+                    <Label fx:id="availableBedsLabel" styleClass="summary-value" text="0"/>
+                </HBox>
+            </VBox>
+        </AnchorPane>
+
+        <AnchorPane prefWidth="860.0" styleClass="table-section">
+            <HBox spacing="15.0" alignment="CENTER_LEFT"
+                  AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                  AnchorPane.topAnchor="15.0" AnchorPane.bottomAnchor="15.0">
+                <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshClick" prefHeight="35.0" prefWidth="100.0" styleClass="utility-button" text="Refresh"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="status-label"/>
+            </HBox>
+        </AnchorPane>
+
+    </VBox>
+
+    <AnchorPane prefHeight="50.0" prefWidth="900.0" styleClass="footer-pane">
+        <Button fx:id="logoutButton" layoutX="800.0" layoutY="10.0" mnemonicParsing="false" onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" styleClass="logout-button" text="Logout"/>
+    </AnchorPane>
+
 </VBox>

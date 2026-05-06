@@ -10,111 +10,134 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 
-<VBox prefHeight="780.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.pulsehms.admin.ui.AdminVerifyRequestUI">
-    <AnchorPane prefHeight="780.0" prefWidth="950.0" VBox.vgrow="ALWAYS">
-
-        <!-- Header -->
-        <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-        <Label layoutX="120.0" layoutY="20.0" text="Verification Requests"
-               style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-        <Button fx:id="logoutButton" layoutX="850.0" layoutY="20.0" mnemonicParsing="false"
-                onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
-
-        <!-- Filter Row -->
-        <Label layoutX="20.0" layoutY="68.0" text="Status:"/>
-        <ComboBox fx:id="filterStatusCombo" layoutX="68.0" layoutY="64.0" prefWidth="130.0" promptText="All"/>
-        <TextField fx:id="searchDoctorField" layoutX="215.0" layoutY="64.0" prefWidth="200.0"
-                   promptText="Search Doctor Name / ID"/>
-        <Button fx:id="searchButton" layoutX="425.0" layoutY="64.0" mnemonicParsing="false"
-                onAction="#onSearchClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-        <Button fx:id="clearButton" layoutX="515.0" layoutY="64.0" mnemonicParsing="false"
-                onAction="#onClearClick" prefHeight="26.0" prefWidth="80.0" text="Clear"/>
-        <Button fx:id="refreshButton" layoutX="605.0" layoutY="64.0" mnemonicParsing="false"
-                onAction="#onRefreshClick" prefHeight="26.0" prefWidth="80.0" text="Refresh"/>
-
-        <!-- Requests Table -->
-        <Label layoutX="20.0" layoutY="108.0" text="Requests"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-        <TableView fx:id="requestsTable" layoutX="20.0" layoutY="130.0" prefHeight="220.0" prefWidth="910.0"
-                   onMouseClicked="#onRowClick">
-            <columns>
-                <TableColumn fx:id="requestIdColumn"     prefWidth="90.0"  text="Request ID"/>
-                <TableColumn fx:id="doctorIdColumn"      prefWidth="90.0"  text="Doctor ID"/>
-                <TableColumn fx:id="doctorNameColumn"    prefWidth="180.0" text="Doctor Name"/>
-                <TableColumn fx:id="changedFieldsColumn" prefWidth="230.0" text="Fields Changed"/>
-                <TableColumn fx:id="submittedOnColumn"   prefWidth="150.0" text="Submitted On"/>
-                <TableColumn fx:id="requestStatusColumn" prefWidth="100.0" text="Status"/>
-            </columns>
-        </TableView>
-
-        <!-- Before / After Details -->
-        <Label layoutX="20.0" layoutY="368.0" text="Change Details"
-               style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-        <Label layoutX="20.0"  layoutY="395.0" text="Doctor:"/>
-        <Label fx:id="selectedDoctorLabel" layoutX="100.0" layoutY="395.0" text="-"
-               style="-fx-font-weight: bold;"/>
-
-        <!-- Column headers -->
-        <Label layoutX="270.0" layoutY="425.0" text="Before"
-               style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
-        <Label layoutX="590.0" layoutY="425.0" text="After"
-               style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
-
-        <GridPane layoutX="20.0" layoutY="445.0" prefWidth="910.0" hgap="10.0" vgap="10.0">
-            <columnConstraints>
-                <ColumnConstraints prefWidth="160.0"/>
-                <ColumnConstraints prefWidth="340.0"/>
-                <ColumnConstraints prefWidth="340.0"/>
-            </columnConstraints>
-
-            <!-- Specialization -->
-            <Label text="Specialization:" GridPane.columnIndex="0" GridPane.rowIndex="0"
-                   style="-fx-font-weight: bold;"/>
-            <Label fx:id="oldSpecializationLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0"
-                   wrapText="true"/>
-            <Label fx:id="newSpecializationLabel" text="-" GridPane.columnIndex="2" GridPane.rowIndex="0"
-                   wrapText="true"/>
-
-            <!-- Qualification -->
-            <Label text="Qualification:" GridPane.columnIndex="0" GridPane.rowIndex="1"
-                   style="-fx-font-weight: bold;"/>
-            <Label fx:id="oldQualificationLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1"
-                   wrapText="true"/>
-            <Label fx:id="newQualificationLabel" text="-" GridPane.columnIndex="2" GridPane.rowIndex="1"
-                   wrapText="true"/>
-
-            <!-- Consultation Fee -->
-            <Label text="Consultation Fee:" GridPane.columnIndex="0" GridPane.rowIndex="2"
-                   style="-fx-font-weight: bold;"/>
-            <Label fx:id="oldFeeLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-            <Label fx:id="newFeeLabel" text="-" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
-
-            <!-- About Me -->
-            <Label text="About Me:" GridPane.columnIndex="0" GridPane.rowIndex="3"
-                   style="-fx-font-weight: bold;"/>
-            <Label fx:id="oldAboutMeLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3"
-                   wrapText="true"/>
-            <Label fx:id="newAboutMeLabel" text="-" GridPane.columnIndex="2" GridPane.rowIndex="3"
-                   wrapText="true"/>
-        </GridPane>
-
-        <!-- Rejection Reason -->
-        <Label layoutX="20.0" layoutY="660.0" text="Rejection Reason:"/>
-        <TextField fx:id="rejectionReasonField" layoutX="150.0" layoutY="656.0" prefWidth="400.0"
-                   promptText="Required if rejecting"/>
-
-        <!-- Action Buttons -->
-        <Button fx:id="approveButton" layoutX="20.0" layoutY="700.0" mnemonicParsing="false"
-                onAction="#onApproveClick" prefHeight="32.0" prefWidth="120.0" text="Approve"/>
-        <Button fx:id="rejectButton" layoutX="155.0" layoutY="700.0" mnemonicParsing="false"
-                onAction="#onRejectClick" prefHeight="32.0" prefWidth="120.0" text="Reject"/>
-
-        <Label fx:id="statusLabel" layoutX="20.0" layoutY="748.0"
-               style="-fx-font-size: 12px;"/>
-
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.geometry.Insets?>
+<VBox prefHeight="850.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pulsehms.admin.ui.AdminVerifyRequestUI" stylesheets="@adminVerifyRequest.css">
+    
+    <!-- Header -->
+    <AnchorPane prefHeight="80.0" prefWidth="1200.0" styleClass="header-container">
+        <HBox prefWidth="1160.0" spacing="20.0" alignment="CENTER_LEFT" layoutX="20.0" layoutY="20.0">
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton" 
+                    prefHeight="40.0" prefWidth="100.0" text="Back" styleClass="utility-button"/>
+            <Label text="Verification Requests" styleClass="title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#onLogoutClick" 
+                    prefHeight="40.0" prefWidth="100.0" text="Logout" styleClass="logout-button"/>
+        </HBox>
     </AnchorPane>
+
+    <!-- Scrollable Content -->
+    <ScrollPane fitToWidth="true" prefHeight="770.0" prefWidth="1200.0" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+        <VBox spacing="20.0">
+            <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <!-- Filter Section -->
+            <AnchorPane prefWidth="1160.0" styleClass="filter-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label text="Filter Requests" styleClass="section-header"/>
+                    <HBox spacing="15.0" styleClass="filter-container" alignment="CENTER_LEFT">
+                        <Label text="Status:" styleClass="filter-label"/>
+                        <ComboBox fx:id="filterStatusCombo" prefWidth="150.0" promptText="All" styleClass="combo-box"/>
+                        <TextField fx:id="searchDoctorField" prefWidth="300.0" promptText="Search Doctor Name / ID" styleClass="search-field"/>
+                        <Button fx:id="searchButton" mnemonicParsing="false" onAction="#onSearchClick"
+                                prefHeight="35.0" prefWidth="80.0" text="Search" styleClass="search-button"/>
+                        <Button fx:id="clearButton" mnemonicParsing="false" onAction="#onClearClick"
+                                prefHeight="35.0" prefWidth="80.0" text="Clear" styleClass="clear-button"/>
+                        <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#onRefreshClick"
+                                prefHeight="35.0" prefWidth="80.0" text="Refresh" styleClass="refresh-button"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+            </AnchorPane>
+
+            <!-- Requests Table -->
+            <AnchorPane prefWidth="1160.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label text="Pending Requests" styleClass="section-header"/>
+                    <TableView fx:id="requestsTable" prefHeight="230.0"
+                               onMouseClicked="#onRowClick" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="requestIdColumn"     prefWidth="90.0"  text="Request ID"/>
+                            <TableColumn fx:id="doctorIdColumn"      prefWidth="90.0"  text="Doctor ID"/>
+                            <TableColumn fx:id="doctorNameColumn"    prefWidth="180.0" text="Doctor Name"/>
+                            <TableColumn fx:id="changedFieldsColumn" prefWidth="230.0" text="Fields Changed"/>
+                            <TableColumn fx:id="submittedOnColumn"   prefWidth="150.0" text="Submitted On"/>
+                            <TableColumn fx:id="requestStatusColumn" prefWidth="100.0" text="Status"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
+
+            <!-- Before / After Details -->
+            <AnchorPane prefWidth="1160.0" styleClass="details-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label text="Change Details" styleClass="section-header"/>
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Doctor:" styleClass="field-label"/>
+                        <Label fx:id="selectedDoctorLabel" text="-" styleClass="doctor-info"/>
+                    </HBox>
+                    <!-- Column headers -->
+                    <HBox>
+                        <Region prefWidth="200.0"/>
+                        <Label text="Before" prefWidth="320.0" styleClass="comparison-header"/>
+                        <Label text="After"  prefWidth="320.0" styleClass="comparison-header"/>
+                    </HBox>
+                    <GridPane prefWidth="1120.0" hgap="20.0" vgap="15.0" styleClass="grid-pane">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="180.0"/>
+                            <ColumnConstraints prefWidth="320.0"/>
+                            <ColumnConstraints prefWidth="320.0"/>
+                        </columnConstraints>
+                        <Label text="Specialization:"  styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="oldSpecializationLabel" text="-" styleClass="field-value old-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label fx:id="newSpecializationLabel" text="-" styleClass="field-value new-value" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                        <Label text="Qualification:"   styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="oldQualificationLabel" text="-" styleClass="field-value old-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label fx:id="newQualificationLabel" text="-" styleClass="field-value new-value" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                        <Label text="Consultation Fee:" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Label fx:id="oldFeeLabel" text="-" styleClass="field-value old-value" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label fx:id="newFeeLabel" text="-" styleClass="field-value new-value" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+
+                        <Label text="About Me:"        styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <Label fx:id="oldAboutMeLabel" text="-" styleClass="field-value old-value" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label fx:id="newAboutMeLabel" text="-" styleClass="field-value new-value" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                    </GridPane>
+                </VBox>
+            </AnchorPane>
+
+            <!-- Rejection Reason -->
+            <AnchorPane prefWidth="1160.0" styleClass="rejection-section">
+                <VBox spacing="8.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label text="Rejection Reason:" styleClass="field-label"/>
+                    <TextField fx:id="rejectionReasonField" prefWidth="600.0"
+                               promptText="Required if rejecting" styleClass="rejection-field"/>
+                </VBox>
+            </AnchorPane>
+
+            <!-- Action Buttons -->
+            <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="action-section">
+                <Button fx:id="approveButton" mnemonicParsing="false" onAction="#onApproveClick"
+                        prefHeight="40.0" prefWidth="120.0" text="Approve" styleClass="approve-button"/>
+                <Button fx:id="rejectButton" mnemonicParsing="false" onAction="#onRejectClick"
+                        prefHeight="40.0" prefWidth="120.0" text="Reject" styleClass="reject-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="status-label"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
 </VBox>

@@ -17,49 +17,33 @@
            stylesheets="@auth.css"
            styleClass="root-pane">
 
-    <!-- ═══════════════════════════════════════
-         LAYER 1 — Decorative background orbs
-         ═══════════════════════════════════════ -->
     <AnchorPane pickOnBounds="false" prefHeight="660" prefWidth="980" mouseTransparent="true">
-        <!-- Large teal orb, top-left -->
         <Circle radius="280" styleClass="orb-teal-large"
                 AnchorPane.topAnchor="-120" AnchorPane.leftAnchor="-120"/>
-        <!-- Medium blue orb, bottom-right -->
         <Circle radius="200" styleClass="orb-blue-medium"
                 AnchorPane.bottomAnchor="-80" AnchorPane.rightAnchor="-80"/>
-        <!-- Small teal orb, top-right -->
         <Circle radius="90" styleClass="orb-teal-small"
                 AnchorPane.topAnchor="40" AnchorPane.rightAnchor="90"/>
-        <!-- Tiny accent orb, mid-left -->
         <Circle radius="45" styleClass="orb-blue-small"
                 AnchorPane.topAnchor="300" AnchorPane.leftAnchor="60"/>
-        <!-- Grid dot texture suggestion: fine rectangle strips -->
         <Rectangle width="980" height="660" styleClass="grid-overlay"
                    AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"/>
     </AnchorPane>
 
-    <!-- ═══════════════════════════════════════
-         LAYER 2 — The card
-         ═══════════════════════════════════════ -->
     <VBox alignment="CENTER" spacing="0" styleClass="card" maxWidth="430">
 
-        <!-- ─── Card Header ─── -->
         <VBox alignment="CENTER" spacing="8" styleClass="card-header">
             <Label text="⚕" styleClass="logo-glyph"/>
             <Label text="PulseHMS" styleClass="brand-title"/>
             <Label text="HEALTHCARE MANAGEMENT SYSTEM" styleClass="brand-subtitle"/>
         </VBox>
 
-        <!-- Accent divider bar -->
         <HBox styleClass="accent-bar"/>
 
-        <!-- ─── Card Body ─── -->
         <VBox spacing="0" styleClass="card-body" fillWidth="true">
-
             <Label text="Welcome back" styleClass="form-title"/>
             <Label text="Sign in to access your dashboard" styleClass="form-caption"/>
 
-            <!-- Input fields -->
             <VBox styleClass="fields-group" fillWidth="true">
                 <TextField fx:id="usernameInput"
                            promptText="Username"
@@ -71,7 +55,6 @@
                                maxWidth="Infinity"/>
             </VBox>
 
-            <!-- Action buttons -->
             <VBox styleClass="buttons-group" fillWidth="true">
                 <Button fx:id="loginButton"
                         text="SIGN IN"
@@ -87,14 +70,12 @@
                         maxWidth="Infinity"/>
             </VBox>
 
-            <!-- Feedback message -->
             <Label fx:id="messageLabel"
                    styleClass="message-label"
                    wrapText="true"
                    maxWidth="Infinity"/>
         </VBox>
 
-        <!-- ─── Card Footer ─── -->
         <HBox alignment="CENTER" styleClass="card-footer">
             <Label text="🔒  Secure  ·  HIPAA Compliant  ·  End-to-End Encrypted" styleClass="footer-text"/>
         </HBox>

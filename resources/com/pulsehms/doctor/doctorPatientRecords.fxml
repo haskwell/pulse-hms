@@ -9,106 +9,151 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
 
-<VBox prefHeight="800.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox prefHeight="800.0" prefWidth="1050.0" stylesheets="@doctorPatientRecords.css"
+      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.doctor.ui.DoctorPatientRecordsUI">
 
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
-        <AnchorPane prefHeight="1050.0" prefWidth="1030.0">
+    <!-- Header -->
+    <AnchorPane prefHeight="80.0" prefWidth="1050.0" styleClass="header-pane">
+        <Button fx:id="backButton" mnemonicParsing="false" onAction="#onClickBackButton"
+                prefHeight="40.0" prefWidth="100.0" styleClass="utility-button" text="Back"
+                AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0"/>
+        <Label layoutX="140.0" layoutY="25.0" styleClass="title-label"
+               text="View &amp; Update Patient Records"/>
+    </AnchorPane>
 
-            <Button fx:id="backButton" layoutX="20.0" layoutY="20.0" mnemonicParsing="false"
-                    onAction="#onClickBackButton" prefHeight="30.0" prefWidth="80.0" text="Back"/>
-            <Label layoutX="120.0" layoutY="20.0" text="View &amp; Update Patient Records"
-                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <!-- Scrollable Content -->
+    <ScrollPane fitToWidth="true" prefHeight="670.0" prefWidth="1050.0"
+                styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+        <VBox spacing="20.0">
+            <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
 
-            <!-- Patient Search -->
-            <Label layoutX="20.0" layoutY="65.0" text="Search Patient:"/>
-            <TextField fx:id="searchPatientField" layoutX="130.0" layoutY="61.0" prefWidth="220.0"
-                       promptText="Patient Name or ID"/>
-            <Button fx:id="searchPatientButton" layoutX="360.0" layoutY="61.0" mnemonicParsing="false"
-                    onAction="#onSearchPatientClick" prefHeight="26.0" prefWidth="80.0" text="Search"/>
-            <Button fx:id="clearSearchButton" layoutX="450.0" layoutY="61.0" mnemonicParsing="false"
-                    onAction="#onClearSearchClick" prefHeight="26.0" prefWidth="70.0" text="Clear"/>
-
-            <!-- Patient List Table -->
-            <Label layoutX="20.0" layoutY="103.0" text="My Patients"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-            <TableView fx:id="patientsTable" layoutX="20.0" layoutY="125.0" prefHeight="180.0" prefWidth="1010.0">
-                <columns>
-                    <TableColumn fx:id="patientIdColumn"     prefWidth="90.0"  text="Patient ID"/>
-                    <TableColumn fx:id="patientNameColumn"   prefWidth="220.0" text="Patient Name"/>
-                    <TableColumn fx:id="patientAgeColumn"    prefWidth="70.0"  text="Age"/>
-                    <TableColumn fx:id="patientGenderColumn" prefWidth="100.0" text="Gender"/>
-                    <TableColumn fx:id="patientPhoneColumn"  prefWidth="530.0" text="Phone"/>
-                </columns>
-            </TableView>
+            <!-- My Patients Search + Table -->
+            <AnchorPane prefWidth="1010.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="My Patients"/>
+                    <HBox spacing="10.0" styleClass="search-container" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchPatientField" prefWidth="250.0"
+                                   promptText="Patient Name or ID" styleClass="search-field"/>
+                        <Button fx:id="searchPatientButton" mnemonicParsing="false"
+                                onAction="#onSearchPatientClick" prefHeight="35.0" prefWidth="80.0"
+                                styleClass="search-button" text="Search"/>
+                        <Button fx:id="clearSearchButton" mnemonicParsing="false"
+                                onAction="#onClearSearchClick" prefHeight="35.0" prefWidth="80.0"
+                                styleClass="clear-button" text="Clear"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <TableView fx:id="patientsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="patientIdColumn"     prefWidth="90.0"  text="Patient ID"/>
+                            <TableColumn fx:id="patientNameColumn"   prefWidth="220.0" text="Patient Name"/>
+                            <TableColumn fx:id="patientAgeColumn"    prefWidth="70.0"  text="Age"/>
+                            <TableColumn fx:id="patientGenderColumn" prefWidth="100.0" text="Gender"/>
+                            <TableColumn fx:id="patientPhoneColumn"  prefWidth="530.0" text="Phone"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Selected Patient Info -->
-            <Label layoutX="20.0" layoutY="320.0" text="Selected Patient"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-            <Label layoutX="20.0" layoutY="350.0" text="Name:"/>
-            <Label fx:id="selectedPatientNameLabel" layoutX="100.0" layoutY="350.0" text="-"/>
-
-            <Label layoutX="250.0" layoutY="350.0" text="ID:"/>
-            <Label fx:id="selectedPatientIdLabel" layoutX="280.0" layoutY="350.0" text="-"/>
+            <AnchorPane prefWidth="1010.0" styleClass="table-section">
+                <HBox spacing="20.0" alignment="CENTER_LEFT"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="15.0" AnchorPane.bottomAnchor="15.0">
+                    <Label styleClass="section-header" text="Selected Patient"/>
+                    <Label styleClass="info-key" text="Name:"/>
+                    <Label fx:id="selectedPatientNameLabel" styleClass="info-value" text="-"/>
+                    <Label styleClass="info-key" text="ID:"/>
+                    <Label fx:id="selectedPatientIdLabel" styleClass="info-value" text="-"/>
+                </HBox>
+            </AnchorPane>
 
             <!-- Appointments Table -->
-            <Label layoutX="20.0" layoutY="385.0" text="Appointments"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-            <Button fx:id="makePrescriptionButton" layoutX="760.0" layoutY="382.0" mnemonicParsing="false"
-                    onAction="#onMakePrescriptionClick" prefHeight="26.0" prefWidth="130.0" text="Make Prescription"/>
-            <Button fx:id="completeAppointmentButton" layoutX="900.0" layoutY="382.0" mnemonicParsing="false"
-                    onAction="#onCompleteAppointmentClick" prefHeight="26.0" prefWidth="110.0" text="Complete"/>
-
-            <TableView fx:id="appointmentsTable" layoutX="20.0" layoutY="408.0" prefHeight="180.0" prefWidth="1010.0">
-                <columns>
-                    <TableColumn fx:id="appointmentIdColumn"   prefWidth="120.0" text="Appointment ID"/>
-                    <TableColumn fx:id="appointmentDateColumn" prefWidth="160.0" text="Date"/>
-                    <TableColumn fx:id="appointmentSlotColumn" prefWidth="200.0" text="Slot (↑ Time)"
-                                 sortType="ASCENDING"/>
-                    <TableColumn fx:id="appointmentTypeColumn"   prefWidth="120.0" text="Type"/>
-                    <TableColumn fx:id="appointmentStatusColumn" prefWidth="400.0" text="Status"/>
-                </columns>
-            </TableView>
+            <AnchorPane prefWidth="1010.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label styleClass="section-header" text="Appointments"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="makePrescriptionButton" mnemonicParsing="false"
+                                onAction="#onMakePrescriptionClick" prefHeight="35.0" prefWidth="140.0"
+                                styleClass="action-button" text="Make Prescription"/>
+                        <Button fx:id="completeAppointmentButton" mnemonicParsing="false"
+                                onAction="#onCompleteAppointmentClick" prefHeight="35.0" prefWidth="110.0"
+                                styleClass="action-button" text="Complete"/>
+                    </HBox>
+                    <TableView fx:id="appointmentsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="appointmentIdColumn"     prefWidth="120.0" text="Appointment ID"/>
+                            <TableColumn fx:id="appointmentDateColumn"   prefWidth="160.0" text="Date"/>
+                            <TableColumn fx:id="appointmentSlotColumn"   prefWidth="200.0"
+                                         text="Slot (↑ Time)" sortType="ASCENDING"/>
+                            <TableColumn fx:id="appointmentTypeColumn"   prefWidth="120.0" text="Type"/>
+                            <TableColumn fx:id="appointmentStatusColumn" prefWidth="400.0" text="Status"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
             <!-- Medical Record Details Table -->
-            <Label layoutX="20.0" layoutY="600.0" text="Medical Record Details"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <AnchorPane prefWidth="1010.0" styleClass="table-section">
+                <VBox spacing="10.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Medical Record Details"/>
+                    <TableView fx:id="recordsTable" prefHeight="180.0" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="recordDetailIdColumn" prefWidth="110.0" text="Record Detail ID"/>
+                            <TableColumn fx:id="recordTypeColumn"     prefWidth="150.0" text="Type"/>
+                            <TableColumn fx:id="recordContentColumn"  prefWidth="740.0" text="Content"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </AnchorPane>
 
-            <TableView fx:id="recordsTable" layoutX="20.0" layoutY="623.0" prefHeight="180.0" prefWidth="1010.0">
-                <columns>
-                    <TableColumn fx:id="recordDetailIdColumn" prefWidth="110.0" text="Record Detail ID"/>
-                    <TableColumn fx:id="recordTypeColumn"     prefWidth="150.0" text="Type"/>
-                    <TableColumn fx:id="recordContentColumn"  prefWidth="740.0" text="Content"/>
-                </columns>
-            </TableView>
+            <!-- Add New Record Entry -->
+            <AnchorPane prefWidth="1010.0" styleClass="table-section">
+                <VBox spacing="14.0"
+                      AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0"
+                      AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0">
+                    <Label styleClass="section-header" text="Add New Record Entry"/>
+                    <HBox spacing="16.0" alignment="CENTER_LEFT">
+                        <Label styleClass="form-label" text="Record Type:"/>
+                        <ComboBox fx:id="recordTypeCombo" prefWidth="200.0"
+                                  promptText="Select Type" styleClass="form-combo"/>
+                    </HBox>
+                    <HBox spacing="16.0" alignment="TOP_LEFT">
+                        <Label styleClass="form-label" text="Content:"/>
+                        <TextArea fx:id="notesArea" prefWidth="650.0" prefHeight="90.0"
+                                  promptText="Enter clinical notes, vitals, observations, lab results, or discharge summary..."
+                                  wrapText="true" styleClass="notes-area"/>
+                    </HBox>
+                    <HBox>
+                        <Button fx:id="addRecordButton" mnemonicParsing="false"
+                                onAction="#onAddRecordClick" prefHeight="35.0" prefWidth="150.0"
+                                styleClass="action-button" text="Add Record Entry"/>
+                    </HBox>
+                </VBox>
+            </AnchorPane>
 
-            <!-- Add New Record -->
-            <Label layoutX="20.0" layoutY="817.0" text="Add New Record Entry"
-                   style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-            <Label layoutX="20.0" layoutY="850.0" text="Record Type:"/>
-            <ComboBox fx:id="recordTypeCombo" layoutX="130.0" layoutY="846.0" prefWidth="180.0"
-                      promptText="Select Type"/>
-
-            <Label layoutX="20.0" layoutY="885.0" text="Content:"/>
-            <TextArea fx:id="notesArea" layoutX="130.0" layoutY="881.0" prefWidth="600.0" prefHeight="70.0"
-                      promptText="Enter clinical notes, vitals, observations, lab results, or discharge summary..."
-                      wrapText="true"/>
-
-            <Button fx:id="addRecordButton" layoutX="130.0" layoutY="965.0" mnemonicParsing="false"
-                    onAction="#onAddRecordClick" prefHeight="30.0" prefWidth="140.0" text="Add Record Entry"/>
-
-            <Label fx:id="statusLabel" layoutX="20.0" layoutY="1005.0"/>
-
-            <Button fx:id="logoutButton" layoutX="955.0" layoutY="1000.0" mnemonicParsing="false"
-                    onAction="#onLogoutClick" prefHeight="30.0" prefWidth="80.0" text="Logout"/>
-
-        </AnchorPane>
+        </VBox>
     </ScrollPane>
+
+    <!-- Footer -->
+    <AnchorPane prefHeight="50.0" prefWidth="1050.0" styleClass="footer-pane">
+        <Label fx:id="statusLabel" styleClass="status-label"
+               AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="15.0"/>
+        <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#onLogoutClick"
+                prefHeight="30.0" prefWidth="80.0" styleClass="logout-button" text="Logout"
+                AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0"/>
+    </AnchorPane>
 
 </VBox>
