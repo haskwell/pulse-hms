@@ -23,7 +23,9 @@ public class DoctorService {
     }
 
     public Response<List<VerificationRequest>> showUnseenVerificationRequests() {
-        return verificationRequestRepository.getUnseenVerificationRequests();
+        assert Session.getCurrentDoctor() != null;
+        int doctorID = Session.getCurrentDoctor().getDoctorID();
+        return verificationRequestRepository.getUnseenVerificationRequests(doctorID);
     }
 
     public Response<Void> addRecurringSlot(DoctorRecurringSchedule schedule) {
@@ -63,11 +65,15 @@ public class DoctorService {
     }
 
     public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
-        return admissionDischargeRepository.submitAdmissionDischargeRequest(patientId, orderType, reason);
+        assert Session.getCurrentDoctor() != null;
+        int doctorId = Session.getCurrentDoctor().getDoctorID();
+        return admissionDischargeRepository.submitAdmissionDischargeRequest(patientId, orderType, reason, doctorId);
     }
 
     public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
-        return admissionDischargeRepository.getMyAdmissionDischargeRequests();
+        assert Session.getCurrentDoctor() != null;
+        int doctorId = Session.getCurrentDoctor().getDoctorID();
+        return admissionDischargeRepository.getMyAdmissionDischargeRequests(doctorId);
     }
 
     public Response<String> getPatientBedAssignment(int patientId) {

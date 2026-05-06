@@ -10,8 +10,8 @@ public class AuthService {
 
     public Response<User> authenticate(String username, String password) {
         Response<User> res = authRepository.findByUsername(username);
-        if (res.data() == null) {
-            return new Response<>(false, "User does not exist", null);
+        if (!res.success()) {
+            return new Response<>(false, res.message(), null);
         }
         if (checkPassword(password, res.data().getPasswordHash())) {
             return new Response<>(true, "Login successful", res.data());

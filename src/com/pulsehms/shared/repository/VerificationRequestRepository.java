@@ -4,7 +4,6 @@ import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.VerificationRequest;
 import com.pulsehms.shared.repository.mappers.VerificationRequestMapper;
 import com.pulsehms.shared.util.Response;
-import com.pulsehms.shared.util.Session;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -156,8 +155,9 @@ public class VerificationRequestRepository extends BaseRepository{
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-    public Response<List<VerificationRequest>> getUnseenVerificationRequests() {
-        String selectSql = """
+    public Response<List<VerificationRequest>> getUnseenVerificationRequests(int doctorID) {
+
+                String selectSql = """
         SELECT REQUEST_ID, REQUEST_STATUS, REJECTION_REASON
         FROM VERIFICATION_REQUEST
         WHERE DOCTOR_ID = ? AND REQUEST_STATUS != 'Pending' AND IS_SEEN = FALSE
@@ -168,10 +168,11 @@ public class VerificationRequestRepository extends BaseRepository{
         WHERE DOCTOR_ID = ? AND REQUEST_STATUS != 'Pending' AND IS_SEEN = FALSE
         """;
         try {
+
             conn.setAutoCommit(false);
             List<VerificationRequest> requests = new ArrayList<>();
             PreparedStatement selectStmt = conn.prepareStatement(selectSql);
-            selectStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
+            selectStmt.setInt(1, doctorID);
             ResultSet rs = selectStmt.executeQuery();
             while (rs.next()) {
                 VerificationRequest vr = new VerificationRequest();
@@ -181,7 +182,7 @@ public class VerificationRequestRepository extends BaseRepository{
                 requests.add(vr);
             }
             PreparedStatement updateStmt = conn.prepareStatement(updateSql);
-            updateStmt.setInt(1, Session.getCurrentDoctor().getDoctorID());
+            updateStmt.setInt(1, doctorID);
             updateStmt.executeUpdate();
             conn.commit();
             return new Response<>(true, "Fetched unseen requests", requests);

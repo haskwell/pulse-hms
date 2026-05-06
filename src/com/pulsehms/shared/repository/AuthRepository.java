@@ -32,10 +32,10 @@ public class AuthRepository extends BaseRepository{
                 };
             }
         } catch (Exception e) {
-            System.out.println("DB error: " + e.getMessage());
+            return new Response<>(false,"UserName not Valid",null);
         }
 
-        return null;
+        return new Response<>(false,"UserName not Valid",null);
     }
     private void mapUserFields(ResultSet rs, User user) throws Exception {
         user.setUserID(rs.getInt("USER_ID"));

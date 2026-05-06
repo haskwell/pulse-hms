@@ -3,8 +3,6 @@ package com.pulsehms.shared.repository;
 import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.DoctorSlot;
 import com.pulsehms.shared.util.Response;
-import com.pulsehms.shared.util.Session;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -16,8 +14,8 @@ public class AppointmentRepository extends BaseRepository{
         super();
     }
 
-    public Response<Void> bookAppointment(int doctorID, int slotID) {
-        int userID = Session.getCurrentUser().getUserID();
+    public Response<Void> bookAppointment(int doctorID, int slotID, int userID) {
+
         String getPatientID = "SELECT PATIENT_ID FROM PATIENT WHERE USER_ID = ?";
         String insertAppointment = """
         INSERT INTO APPOINTMENT (SLOT_ID, DOCTOR_ID, PATIENT_ID, BOOKED_BY)
@@ -109,8 +107,8 @@ public class AppointmentRepository extends BaseRepository{
             try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
-    public Response<List<Appointment>> getMyAppointments() {
-        int userID = Session.getCurrentUser().getUserID();
+    public Response<List<Appointment>> getMyAppointments(int userID) {
+
         List<Appointment> appointments = new ArrayList<>();
         String query = """
             SELECT A.APPOINTMENT_ID, A.SLOT_ID, A.DOCTOR_ID, A.STATUS,

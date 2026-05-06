@@ -4,7 +4,6 @@ import com.pulsehms.shared.model.NursePatientAssignment;
 import com.pulsehms.shared.model.PatientWithBed;
 import com.pulsehms.shared.util.DBConnection;
 import com.pulsehms.shared.util.Response;
-import com.pulsehms.shared.util.Session;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -146,8 +145,8 @@ public class NurseAssignmentRepository extends BaseRepository {
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-    public Response<Void> assignNurseToPatient(int nurseId, int patientId, int bedId) {
-        int staffId = Session.getCurrentStaff().getStaffID();
+    public Response<Void> assignNurseToPatient(int nurseId, int patientId, int bedId, int staffId) {
+
 
         // First, deactivate any existing assignments for this patient
         String deactivateSql = """

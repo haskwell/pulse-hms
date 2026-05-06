@@ -3,6 +3,7 @@ package com.pulsehms.patient.service;
 import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
+import com.pulsehms.shared.util.Session;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -76,7 +77,8 @@ public class PatientService {
         return doctorSlotRepository.getAvailableSlots(doctorID, date);
     }
     public Response<Void> bookAppointment(int doctorID, int slotID) {
-        return appointmentRepository.bookAppointment(doctorID, slotID);
+        int userID = Session.getCurrentUser().getUserID();
+        return appointmentRepository.bookAppointment(doctorID, slotID,userID);
     }
 
     public Response<Void> bookAppointment(int doctorID, int slotID, int patientID, int bookedByUserID) {
@@ -86,7 +88,8 @@ public class PatientService {
         return appointmentRepository.cancelAppointment(appointmentID);
     }
     public Response<List<Appointment>> getMyAppointments() {
-        return appointmentRepository.getMyAppointments();
+        int userID = Session.getCurrentUser().getUserID();
+        return appointmentRepository.getMyAppointments(userID);
     }
     public Response<Patient> findPatientByCNIC(String cnic) {
         return patientRepository.findPatientByCNIC(cnic);

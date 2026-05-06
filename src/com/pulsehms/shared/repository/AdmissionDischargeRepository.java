@@ -3,7 +3,7 @@ package com.pulsehms.shared.repository;
 import com.pulsehms.shared.model.AdmissionDischargeRequest;
 import com.pulsehms.shared.model.Bed;
 import com.pulsehms.shared.util.Response;
-import com.pulsehms.shared.util.Session;
+
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,8 +16,7 @@ public class AdmissionDischargeRepository extends BaseRepository{
         super();
     }
 
-    public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason) {
-        int doctorId = Session.getCurrentDoctor().getDoctorID();
+    public Response<Void> submitAdmissionDischargeRequest(int patientId, String orderType, String reason, int doctorId) {
         String sql = """
             INSERT INTO ADMISSION_DISCHARGE_REQUEST (PATIENT_ID, DOCTOR_ID, ORDER_TYPE, ORDER_STATUS)
             VALUES (?, ?, ?, 'Pending')
@@ -35,8 +34,8 @@ public class AdmissionDischargeRepository extends BaseRepository{
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-    public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests() {
-        int doctorId = Session.getCurrentDoctor().getDoctorID();
+    public Response<List<AdmissionDischargeRequest>> getMyAdmissionDischargeRequests(int doctorId) {
+
         List<AdmissionDischargeRequest> requests = new ArrayList<>();
         String sql = """
             SELECT ORDER_ID, PATIENT_ID, DOCTOR_ID, ORDER_TYPE, ORDER_STATUS, REQUESTED_AT
@@ -148,8 +147,8 @@ public class AdmissionDischargeRepository extends BaseRepository{
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-    public Response<Void> processAdmissionRequest(int orderId, int bedId) {
-        int staffId = Session.getCurrentStaff().getStaffID();
+    public Response<Void> processAdmissionRequest(int orderId, int bedId, int staffId) {
+
 
         try {
             conn.setAutoCommit(false);
@@ -196,8 +195,7 @@ public class AdmissionDischargeRepository extends BaseRepository{
             try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
-    public Response<Void> processDischargeRequest(int orderId) {
-        int staffId = Session.getCurrentStaff().getStaffID();
+    public Response<Void> processDischargeRequest(int orderId, int staffId) {
 
         try {
             conn.setAutoCommit(false);
@@ -260,8 +258,8 @@ public class AdmissionDischargeRepository extends BaseRepository{
             try { conn.setAutoCommit(true); } catch (Exception ex) { ex.printStackTrace(); }
         }
     }
-    public Response<Void> rejectAdmissionDischargeRequest(int orderId) {
-        int staffId = Session.getCurrentStaff().getStaffID();
+    public Response<Void> rejectAdmissionDischargeRequest(int orderId, int staffId) {
+
         String sql = """
             UPDATE ADMISSION_DISCHARGE_REQUEST 
             SET ORDER_STATUS = 'Rejected', PROCESSED_BY = ?, PROCESSED_AT = NOW()
