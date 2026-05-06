@@ -206,7 +206,6 @@ public class NurseRepository extends BaseRepository{
                 nurse.setUserID(rs.getInt("USER_ID"));
                 nurse.setDepartmentID(rs.getInt("DEPARTMENT_ID"));
                 nurse.setShift(rs.getString("SHIFT"));
-                // Use inherited User fields
                 nurse.setFirstName(rs.getString("FIRST_NAME"));
                 nurse.setLastName(rs.getString("LAST_NAME"));
                 nurse.setEmail(rs.getString("EMAIL_ADDRESS"));
@@ -219,6 +218,5 @@ public class NurseRepository extends BaseRepository{
             return new Response<>(false, "Database error: " + e.getMessage(), null);
         }
     }
-
 
 }
