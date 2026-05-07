@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.Region?>
 
 <?import javafx.scene.layout.ColumnConstraints?>
-<AnchorPane prefHeight="780.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26"
+<AnchorPane prefHeight="700.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.pulsehms.admin.ui.addUserUI.AddPatientUI" stylesheets="@AddPatientUI.css">
 

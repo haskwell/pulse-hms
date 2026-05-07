@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.geometry.Insets?>
 
-<VBox prefHeight="800.0" prefWidth="1050.0" stylesheets="@doctorPatientRecords.css"
+<VBox prefHeight="800.0" prefWidth="1200.0" stylesheets="@doctorPatientRecords.css"
       xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.doctor.ui.DoctorPatientRecordsUI">
 

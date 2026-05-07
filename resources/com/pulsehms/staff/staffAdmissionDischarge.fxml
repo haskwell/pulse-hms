@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.geometry.Insets?>
 
-<VBox prefHeight="750.0" prefWidth="950.0" stylesheets="@staffAdmissionDischarge.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox prefHeight="800.0" prefWidth="1200.0" stylesheets="@staffAdmissionDischarge.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pulsehms.staff.ui.StaffAdmissionDischargeUI">
 
     <AnchorPane prefHeight="80.0" prefWidth="950.0" styleClass="header-pane">
