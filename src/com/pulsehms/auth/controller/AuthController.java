@@ -6,7 +6,11 @@ import com.pulsehms.shared.util.Session;
 
 public class AuthController {
 
-    AuthService authService = new AuthService();
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
 
     public Response<User> login(String username, String password) {
 

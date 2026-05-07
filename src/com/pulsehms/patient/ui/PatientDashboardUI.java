@@ -19,7 +19,6 @@ public class PatientDashboardUI {
     public void initialize() {
         Patient currentPatient = Session.getCurrentPatient();
         if (currentPatient != null) {
-            // Set patient name
             patientNameLabel.setText(currentPatient.getFirstName() + " " + currentPatient.getLastName());
         } else {
             patientNameLabel.setText("Patient");

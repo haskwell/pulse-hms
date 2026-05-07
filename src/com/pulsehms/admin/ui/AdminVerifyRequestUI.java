@@ -2,6 +2,7 @@ package com.pulsehms.admin.ui;
 
 import com.pulsehms.admin.controller.AdminController;
 import com.pulsehms.shared.model.VerificationRequest;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -19,7 +20,7 @@ import java.util.List;
 
 public class AdminVerifyRequestUI {
 
-    AdminController adminController = new AdminController();
+    private final AdminController adminController = AppFactory.createAdminController();
 
     @FXML private Button searchButton;
     @FXML private Button clearButton;

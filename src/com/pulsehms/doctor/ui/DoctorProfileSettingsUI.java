@@ -5,6 +5,7 @@ import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.DoctorRecurringSchedule;
 import com.pulsehms.shared.model.User;
 import com.pulsehms.shared.model.VerificationRequest;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 import javafx.application.Platform;
@@ -26,7 +27,7 @@ import java.util.List;
 
 public class DoctorProfileSettingsUI {
 
-    DoctorController doctorController = new DoctorController();
+    private final DoctorController doctorController = AppFactory.createDoctorController();
 
     @FXML private Button submitChangesButton;
     @FXML private Button backButton;

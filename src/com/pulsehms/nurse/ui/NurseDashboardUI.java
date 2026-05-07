@@ -3,6 +3,7 @@ package com.pulsehms.nurse.ui;
 import com.pulsehms.nurse.controller.NurseController;
 import com.pulsehms.shared.model.NursePatientAssignment;
 import com.pulsehms.shared.model.Nurse;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -34,7 +35,7 @@ public class NurseDashboardUI {
     @FXML private TableColumn<NursePatientAssignment, String> startDateColumn;
     @FXML private Label statusLabel;
     
-    private final NurseController nurseController = new NurseController();
+    private final NurseController nurseController = AppFactory.createNurseController();
 
     @FXML
     public void initialize() {

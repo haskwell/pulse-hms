@@ -11,10 +11,20 @@ import java.util.List;
 
 public class PatientService {
 
-    IPatientRepository patientRepository = new PatientRepository();
-    IDoctorRepository doctorRepository = new DoctorRepository();
-    IAppointmentRepository appointmentRepository = new AppointmentRepository();
-    IDoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
+    private final IPatientRepository patientRepository;
+    private final IDoctorRepository doctorRepository;
+    private final IAppointmentRepository appointmentRepository;
+    private final IDoctorSlotRepository doctorSlotRepository;
+
+    public PatientService(IPatientRepository patientRepository,
+                          IDoctorRepository doctorRepository,
+                          IAppointmentRepository appointmentRepository,
+                          IDoctorSlotRepository doctorSlotRepository) {
+        this.patientRepository = patientRepository;
+        this.doctorRepository = doctorRepository;
+        this.appointmentRepository = appointmentRepository;
+        this.doctorSlotRepository = doctorSlotRepository;
+    }
 
     public Response<Void> registerPatient(
             String firstname, String lastname, String username, String cnic, String email, String phone,

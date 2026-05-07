@@ -3,6 +3,7 @@ package com.pulsehms.admin.service;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.repository.interfaces.*;
 import com.pulsehms.shared.repository.repositories.*;
+import com.pulsehms.shared.util.PasswordUtils;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -11,12 +12,26 @@ import java.util.List;
 
 public class AdminService {
 
-    private final IAdminRepository adminRepository = new AdminRepository();
-    private final INurseRepository nurseRepository = new NurseRepository();
-    private final IStaffRepository staffRepository = new StaffRepository();
-    private final IDoctorRepository doctorRepository = new DoctorRepository();
-    private final IVerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
-    private final IPatientRepository patientRepository = new PatientRepository();
+    private final IAdminRepository adminRepository;
+    private final INurseRepository nurseRepository;
+    private final IStaffRepository staffRepository;
+    private final IDoctorRepository doctorRepository;
+    private final IVerificationRequestRepository verificationRequestRepository;
+    private final IPatientRepository patientRepository;
+
+    public AdminService(IAdminRepository adminRepository,
+                        INurseRepository nurseRepository,
+                        IStaffRepository staffRepository,
+                        IDoctorRepository doctorRepository,
+                        IVerificationRequestRepository verificationRequestRepository,
+                        IPatientRepository patientRepository) {
+        this.adminRepository = adminRepository;
+        this.nurseRepository = nurseRepository;
+        this.staffRepository = staffRepository;
+        this.doctorRepository = doctorRepository;
+        this.verificationRequestRepository = verificationRequestRepository;
+        this.patientRepository = patientRepository;
+    }
 
     public Response<Void> approveRequest(int requestID, int doctorID) {
         int adminID = Session.getCurrentUser().getUserID();
@@ -141,7 +156,7 @@ public class AdminService {
             doctor.setCnic(cnic);
             doctor.setEmail(email);
             doctor.setPhoneNumber(phoneNumber);
-            doctor.setPasswordHash(password); // In real app, this should be hashed
+            doctor.setPasswordHash(PasswordUtils.hash(password));
             doctor.setGender(gender);
             doctor.setRole("Doctor");
             doctor.setActive(isActive);
@@ -183,7 +198,7 @@ public class AdminService {
             nurse.setCnic(cnic);
             nurse.setEmail(email);
             nurse.setPhoneNumber(phoneNumber);
-            nurse.setPasswordHash(password); // In real app, this should be hashed
+            nurse.setPasswordHash(PasswordUtils.hash(password));
             nurse.setGender(gender);
             nurse.setRole("Nurse");
             nurse.setActive(isActive);
@@ -221,7 +236,7 @@ public class AdminService {
             staff.setCnic(cnic);
             staff.setEmail(email);
             staff.setPhoneNumber(phoneNumber);
-            staff.setPasswordHash(password); // In real app, this should be hashed
+            staff.setPasswordHash(PasswordUtils.hash(password));
             staff.setGender(gender);
             staff.setRole("Staff");
             staff.setActive(isActive);
@@ -262,7 +277,7 @@ public class AdminService {
             patient.setCnic(cnic);
             patient.setEmail(email);
             patient.setPhoneNumber(phoneNumber);
-            patient.setPasswordHash(password); // In real app, this should be hashed
+            patient.setPasswordHash(PasswordUtils.hash(password));
             patient.setGender(gender);
             patient.setRole("Patient");
             patient.setActive(isActive);
@@ -302,7 +317,6 @@ public class AdminService {
             doctor.setCnic(cnic);
             doctor.setEmail(email);
             doctor.setPhoneNumber(phoneNumber);
-            doctor.setPasswordHash(password);
             doctor.setGender(gender);
             doctor.setActive(isActive);
             doctor.setDepartmentID(Integer.parseInt(departmentId));
@@ -334,7 +348,6 @@ public class AdminService {
             nurse.setCnic(cnic);
             nurse.setEmail(email);
             nurse.setPhoneNumber(phoneNumber);
-            nurse.setPasswordHash(password);
             nurse.setGender(gender);
             nurse.setActive(isActive);
             nurse.setDepartmentID(Integer.parseInt(departmentId));
@@ -363,7 +376,6 @@ public class AdminService {
             staff.setCnic(cnic);
             staff.setEmail(email);
             staff.setPhoneNumber(phoneNumber);
-            staff.setPasswordHash(password);
             staff.setGender(gender);
             staff.setActive(isActive);
             staff.setDepartmentID(Integer.parseInt(departmentId));
@@ -395,7 +407,6 @@ public class AdminService {
             patient.setCnic(cnic);
             patient.setEmail(email);
             patient.setPhoneNumber(phoneNumber);
-            patient.setPasswordHash(password);
             patient.setGender(gender);
             patient.setActive(isActive);
             patient.setDob(dob);

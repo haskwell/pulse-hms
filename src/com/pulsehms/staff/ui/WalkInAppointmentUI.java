@@ -1,6 +1,7 @@
 package com.pulsehms.staff.ui;
 
 import com.pulsehms.patient.controller.PatientController;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
 import com.pulsehms.shared.util.Response;
@@ -15,7 +16,7 @@ import java.util.List;
 
 public class WalkInAppointmentUI {
 
-    PatientController patientController = new PatientController();
+    PatientController patientController = AppFactory.createPatientController();
     
     // --- Top bar ---
     @FXML private Button backButton;

@@ -10,7 +10,11 @@ import java.util.List;
 
 public class DoctorController {
 
-    DoctorService doctorService = new DoctorService();
+    private final DoctorService doctorService;
+
+    public DoctorController(DoctorService doctorService) {
+        this.doctorService = doctorService;
+    }
 
     public Response<Void> sendProfileUpdateRequest(Doctor updatedDoctor) {
         if (updatedDoctor.getSpecialization() == null || updatedDoctor.getSpecialization().isEmpty())

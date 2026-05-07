@@ -5,6 +5,7 @@ import com.pulsehms.shared.model.Appointment;
 import com.pulsehms.shared.model.MedicalRecord;
 import com.pulsehms.shared.model.MedicalRecordDetail;
 import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -63,7 +64,7 @@ public class DoctorPatientRecordsUI {
 
     private Patient selectedPatient;
 
-    private final DoctorController doctorController = new DoctorController();
+    private final DoctorController doctorController = AppFactory.createDoctorController();
 
     @FXML
     public void initialize() {

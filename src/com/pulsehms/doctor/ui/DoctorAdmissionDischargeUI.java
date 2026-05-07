@@ -3,6 +3,7 @@ package com.pulsehms.doctor.ui;
 import com.pulsehms.doctor.controller.DoctorController;
 import com.pulsehms.shared.model.Patient;
 import com.pulsehms.shared.model.AdmissionDischargeRequest;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -51,7 +52,7 @@ public class DoctorAdmissionDischargeUI {
     @FXML private Label statusLabel;
 
     private Patient selectedPatient;
-    private final DoctorController doctorController = new DoctorController();
+    private final DoctorController doctorController = AppFactory.createDoctorController();
 
     @FXML
     public void initialize() {

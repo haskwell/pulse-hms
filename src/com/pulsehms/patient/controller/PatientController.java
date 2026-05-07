@@ -9,7 +9,11 @@ import java.util.List;
 
 public class PatientController {
 
-    PatientService patientService = new PatientService();
+    private final PatientService patientService;
+
+    public PatientController(PatientService patientService) {
+        this.patientService = patientService;
+    }
 
     public Response<Void> registerPatient(
             String firstname, String lastname, String username, String cnic, String email, String phone,

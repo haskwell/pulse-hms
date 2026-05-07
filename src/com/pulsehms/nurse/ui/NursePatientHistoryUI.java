@@ -5,6 +5,7 @@ import com.pulsehms.shared.model.MedicalRecord;
 import com.pulsehms.shared.model.MedicalRecordDetail;
 import com.pulsehms.shared.model.PatientWithBed;
 import com.pulsehms.nurse.controller.NurseController;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -54,8 +55,8 @@ public class NursePatientHistoryUI {
 
     private PatientWithBed selectedPatient;
 
-    private final NurseController nurseController = new NurseController();
-    private final DoctorController doctorController = new DoctorController();
+    private final NurseController nurseController = AppFactory.createNurseController();
+    private final DoctorController doctorController = AppFactory.createDoctorController();
 
     @FXML
     public void initialize() {

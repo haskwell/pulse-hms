@@ -10,10 +10,17 @@ import java.util.List;
 
 public class StaffService {
 
-    IAdmissionDischargeRepository admissionDischargeRepository = new AdmissionDischargeRepository();
-    INurseRepository nurseRepository = new NurseRepository();
-    INurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
+    private final IAdmissionDischargeRepository admissionDischargeRepository;
+    private final INurseRepository nurseRepository;
+    private final INurseAssignmentRepository assignmentRepository;
 
+    public StaffService(IAdmissionDischargeRepository admissionDischargeRepository,
+                        INurseRepository nurseRepository,
+                        INurseAssignmentRepository assignmentRepository) {
+        this.admissionDischargeRepository = admissionDischargeRepository;
+        this.nurseRepository = nurseRepository;
+        this.assignmentRepository = assignmentRepository;
+    }
     public Response<List<Bed>> getAvailableBeds() {
         return admissionDischargeRepository.getAvailableBeds();
     }

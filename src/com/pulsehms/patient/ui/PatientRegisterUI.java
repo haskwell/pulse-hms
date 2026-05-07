@@ -1,6 +1,7 @@
 package com.pulsehms.patient.ui;
 
 import com.pulsehms.patient.controller.PatientController;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -15,7 +16,7 @@ import com.pulsehms.shared.util.SceneNavigator;
 
 public class PatientRegisterUI {
 
-    PatientController patientController = new PatientController();
+    PatientController patientController = AppFactory.createPatientController();
 
     @FXML private Button registerButton;
     @FXML private Button clearButton;

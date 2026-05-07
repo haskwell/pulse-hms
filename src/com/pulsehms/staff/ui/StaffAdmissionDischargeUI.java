@@ -1,5 +1,6 @@
 package com.pulsehms.staff.ui;
 
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.staff.controller.StaffController;
 import com.pulsehms.shared.model.*;
 import com.pulsehms.shared.util.Response;
@@ -44,7 +45,7 @@ public class StaffAdmissionDischargeUI {
 
     private AdmissionDischargeRequest selectedRequest;
     private Bed selectedBed;
-    private final StaffController staffController = new StaffController();
+    private final StaffController staffController = AppFactory.createStaffController();
 
     @FXML
     public void initialize() {

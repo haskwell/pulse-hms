@@ -2,6 +2,7 @@ package com.pulsehms.staff.ui;
 
 import com.pulsehms.nurse.controller.NurseController;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -45,7 +46,7 @@ public class StaffAssignNurseUI {
     @FXML private TableColumn<Nurse, String> nurseDepartmentColumn;
     @FXML private TableColumn<Nurse, String> nurseShiftColumn;
 
-    private final StaffController staffController = new StaffController();
+    private final StaffController staffController = AppFactory.createStaffController();
     private PatientWithBed selectedPatient;
     private Nurse selectedNurse;
     

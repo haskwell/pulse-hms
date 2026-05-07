@@ -1,5 +1,6 @@
 package com.pulsehms.patient.ui;
 
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
 import javafx.collections.FXCollections;
@@ -26,7 +27,7 @@ import java.util.List;
 
 public class PatientAppointmentUI {
 
-    PatientController patientController = new PatientController();
+    PatientController patientController = AppFactory.createPatientController();
     // --- Top bar ---
     @FXML private Button backButton;
     @FXML private Button logoutButton;

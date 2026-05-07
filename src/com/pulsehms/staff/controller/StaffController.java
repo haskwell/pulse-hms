@@ -8,7 +8,11 @@ import java.util.List;
 
 public class StaffController {
 
-    StaffService staffService = new StaffService();
+    private final StaffService staffService;
+
+    public StaffController(StaffService staffService) {
+        this.staffService = staffService;
+    }
 
     public Response<List<Bed>> getAvailableBeds() {
         return staffService.getAvailableBeds();

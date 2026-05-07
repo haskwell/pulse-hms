@@ -2,6 +2,7 @@ package com.pulsehms.auth.ui;
 
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.User;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import javafx.event.ActionEvent;
@@ -15,7 +16,7 @@ import com.pulsehms.auth.controller.AuthController;
 
 public class AuthUI {
 
-    AuthController authController = new AuthController();
+    AuthController authController = AppFactory.createAuthController();
 
     @FXML private TextField usernameInput;
     @FXML private TextField passwordInput;

@@ -10,12 +10,28 @@ import java.util.List;
 
 public class DoctorService {
 
-    IVerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
-    IDoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
-    IAppointmentRepository appointmentRepository = new AppointmentRepository();
-    IPatientRepository patientRepository = new PatientRepository();
-    IAdmissionDischargeRepository  admissionDischargeRepository = new AdmissionDischargeRepository();
-    IPrescriptionRepository prescriptionRepository = new PrescriptionRepository();
+    private final IVerificationRequestRepository verificationRequestRepository;
+    private final IDoctorSlotRepository doctorSlotRepository;
+    private final IAppointmentRepository appointmentRepository;
+    private final IPatientRepository patientRepository;
+    private final IAdmissionDischargeRepository  admissionDischargeRepository;
+    private final IPrescriptionRepository prescriptionRepository;
+
+    public DoctorService(
+            IVerificationRequestRepository verificationRequestRepository,
+            IDoctorSlotRepository doctorSlotRepository,
+            IAppointmentRepository appointmentRepository,
+            IPatientRepository patientRepository,
+            IAdmissionDischargeRepository admissionDischargeRepository,
+            IPrescriptionRepository prescriptionRepository
+    ) {
+        this.verificationRequestRepository = verificationRequestRepository;
+        this.doctorSlotRepository = doctorSlotRepository;
+        this.appointmentRepository = appointmentRepository;
+        this.patientRepository = patientRepository;
+        this.admissionDischargeRepository = admissionDischargeRepository;
+        this.prescriptionRepository = prescriptionRepository;
+    }
 
     public Response<Void> updateDoctorProfile(Doctor updatedDoctor) {
         Doctor currentDoctor = Session.getCurrentDoctor();

@@ -6,6 +6,7 @@ import com.pulsehms.admin.ui.addUserUI.AddNurseUI;
 import com.pulsehms.admin.ui.addUserUI.AddPatientUI;
 import com.pulsehms.admin.ui.addUserUI.AddStaffUI;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.SceneNavigator;
 import com.pulsehms.shared.util.Session;
@@ -106,7 +107,7 @@ public class AdminManageUsersUI {
     private Staff selectedStaff;
     private Patient selectedPatient;
 
-    private final AdminController adminController = new AdminController();
+    private final AdminController adminController = AppFactory.createAdminController();
 
     @FXML
     public void initialize() {

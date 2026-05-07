@@ -9,7 +9,11 @@ import java.util.List;
 
 public class AdminController {
 
-    private final AdminService adminService = new AdminService();
+    private final AdminService adminService;
+
+    public AdminController(AdminService adminService) {
+        this.adminService = adminService;
+    }
 
     public Response<Void> approveRequest(int requestID, int doctorID) {
 

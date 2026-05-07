@@ -2,6 +2,7 @@ package com.pulsehms.admin.ui.addUserUI;
 
 import com.pulsehms.admin.controller.AdminController;
 import com.pulsehms.shared.model.Patient;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.model.User;
 import javafx.event.ActionEvent;
@@ -44,7 +45,7 @@ public class AddPatientUI {
     @FXML private Button           saveButton;
     @FXML private Button           cancelButton;
 
-    private final AdminController adminController = new AdminController();
+    private final AdminController adminController = AppFactory.createAdminController();
 
     @FXML
     public void initialize() {

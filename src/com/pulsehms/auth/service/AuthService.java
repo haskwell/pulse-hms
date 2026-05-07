@@ -3,11 +3,16 @@ package com.pulsehms.auth.service;
 import com.pulsehms.shared.model.User;
 import com.pulsehms.shared.repository.interfaces.*;
 import com.pulsehms.shared.repository.repositories.*;
+import com.pulsehms.shared.util.PasswordUtils;
 import com.pulsehms.shared.util.Response;
 
 public class AuthService {
 
-    private final IAuthRepository authRepository = new AuthRepository();
+    private final IAuthRepository authRepository;
+
+    public AuthService(IAuthRepository authRepository) {
+        this.authRepository = authRepository;
+    }
 
     public Response<User> authenticate(String username, String password) {
         Response<User> res = authRepository.findByUsername(username);
@@ -22,6 +27,10 @@ public class AuthService {
         }
     }
     public boolean checkPassword(String input, String stored) {
-        return input.equals(stored);
+        try {
+            return PasswordUtils.check(input, stored);
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

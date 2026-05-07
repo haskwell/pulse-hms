@@ -10,7 +10,11 @@ import java.util.List;
 
 public class NurseService {
 
-    INurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
+    private final INurseAssignmentRepository assignmentRepository;
+
+    public NurseService(INurseAssignmentRepository assignmentRepository) {
+        this.assignmentRepository = assignmentRepository;
+    }
 
     public Response<List<NursePatientAssignment>> getMyAssignedPatients() {
         int nurseId = Session.getCurrentNurse().getNurseID();

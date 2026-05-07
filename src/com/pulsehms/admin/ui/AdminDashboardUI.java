@@ -1,6 +1,7 @@
 package com.pulsehms.admin.ui;
 
 import com.pulsehms.admin.controller.AdminController;
+import com.pulsehms.shared.util.AppFactory;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 import javafx.scene.control.Label;
@@ -14,7 +15,7 @@ import java.util.List;
 
 public class AdminDashboardUI {
 
-    AdminController adminController = new AdminController();
+    AdminController adminController = AppFactory.createAdminController();
 
     @FXML private Button backButton;
     @FXML private Button verifyRequestsButton;

@@ -8,7 +8,11 @@ import java.util.List;
 
 public class NurseController {
 
-    NurseService nurseService = new NurseService();
+    private final NurseService nurseService;
+
+    public NurseController(NurseService nurseService) {
+        this.nurseService = nurseService;
+    }
 
     public Response<List<NursePatientAssignment>> getMyAssignedPatients() {
         return nurseService.getMyAssignedPatients();
