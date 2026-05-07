@@ -1,7 +1,8 @@
 package com.pulsehms.doctor.service;
 
-import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -9,13 +10,12 @@ import java.util.List;
 
 public class DoctorService {
 
-    DoctorRepository doctorRepository = new DoctorRepository();
-    VerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
-    DoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
-    AppointmentRepository appointmentRepository = new AppointmentRepository();
-    PatientRepository patientRepository = new PatientRepository();
-    AdmissionDischargeRepository  admissionDischargeRepository = new AdmissionDischargeRepository();
-    PrescriptionRepository prescriptionRepository = new PrescriptionRepository();
+    IVerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
+    IDoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
+    IAppointmentRepository appointmentRepository = new AppointmentRepository();
+    IPatientRepository patientRepository = new PatientRepository();
+    IAdmissionDischargeRepository  admissionDischargeRepository = new AdmissionDischargeRepository();
+    IPrescriptionRepository prescriptionRepository = new PrescriptionRepository();
 
     public Response<Void> updateDoctorProfile(Doctor updatedDoctor) {
         Doctor currentDoctor = Session.getCurrentDoctor();

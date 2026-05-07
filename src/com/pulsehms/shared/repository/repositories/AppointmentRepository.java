@@ -1,14 +1,14 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.Appointment;
-import com.pulsehms.shared.model.DoctorSlot;
+import com.pulsehms.shared.repository.interfaces.IAppointmentRepository;
 import com.pulsehms.shared.util.Response;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AppointmentRepository extends BaseRepository{
+public class AppointmentRepository extends BaseRepository implements IAppointmentRepository {
 
     public AppointmentRepository() {
         super();

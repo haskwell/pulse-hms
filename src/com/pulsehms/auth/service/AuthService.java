@@ -1,12 +1,13 @@
 package com.pulsehms.auth.service;
 
 import com.pulsehms.shared.model.User;
-import com.pulsehms.shared.repository.AuthRepository;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 
 public class AuthService {
 
-    private final AuthRepository authRepository = new AuthRepository();
+    private final IAuthRepository authRepository = new AuthRepository();
 
     public Response<User> authenticate(String username, String password) {
         Response<User> res = authRepository.findByUsername(username);

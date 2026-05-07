@@ -1,12 +1,13 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.interfaces.IAuthRepository;
 import com.pulsehms.shared.util.Response;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-public class AuthRepository extends BaseRepository{
+public class AuthRepository extends BaseRepository implements IAuthRepository {
 
     public AuthRepository(){
         super();

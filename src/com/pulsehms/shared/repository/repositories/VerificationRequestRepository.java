@@ -1,7 +1,8 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.Doctor;
 import com.pulsehms.shared.model.VerificationRequest;
+import com.pulsehms.shared.repository.interfaces.IVerificationRequestRepository;
 import com.pulsehms.shared.repository.mappers.VerificationRequestMapper;
 import com.pulsehms.shared.util.Response;
 
@@ -10,7 +11,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class VerificationRequestRepository extends BaseRepository{
+public class VerificationRequestRepository extends BaseRepository implements IVerificationRequestRepository {
 
     public VerificationRequestRepository(){
         super();

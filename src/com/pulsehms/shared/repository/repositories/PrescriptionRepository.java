@@ -1,8 +1,9 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.Medicine;
 import com.pulsehms.shared.model.Prescription;
 import com.pulsehms.shared.model.PrescriptionDetail;
+import com.pulsehms.shared.repository.interfaces.IPrescriptionRepository;
 import com.pulsehms.shared.util.Response;
 
 import java.sql.Date;
@@ -11,7 +12,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PrescriptionRepository extends BaseRepository{
+public class PrescriptionRepository extends BaseRepository implements IPrescriptionRepository {
 
     public PrescriptionRepository() {
         super();

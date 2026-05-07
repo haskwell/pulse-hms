@@ -1,6 +1,7 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.Doctor;
+import com.pulsehms.shared.repository.interfaces.IDoctorRepository;
 import com.pulsehms.shared.repository.mappers.DoctorMapper;
 import com.pulsehms.shared.util.Response;
 
@@ -9,7 +10,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DoctorRepository extends BaseRepository {
+public class DoctorRepository extends BaseRepository implements IDoctorRepository {
 
     public DoctorRepository(){
         super();

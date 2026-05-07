@@ -1,7 +1,8 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.DoctorRecurringSchedule;
 import com.pulsehms.shared.model.DoctorSlot;
+import com.pulsehms.shared.repository.interfaces.IDoctorSlotRepository;
 import com.pulsehms.shared.util.Response;
 
 import java.sql.Date;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class DoctorSlotRepository extends BaseRepository{
+public class DoctorSlotRepository extends BaseRepository implements IDoctorSlotRepository {
 
     public DoctorSlotRepository() {
         super();

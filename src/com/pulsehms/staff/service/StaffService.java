@@ -1,7 +1,8 @@
 package com.pulsehms.staff.service;
 
-import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -9,9 +10,9 @@ import java.util.List;
 
 public class StaffService {
 
-    AdmissionDischargeRepository admissionDischargeRepository = new AdmissionDischargeRepository();
-    NurseRepository nurseRepository = new NurseRepository();
-    NurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
+    IAdmissionDischargeRepository admissionDischargeRepository = new AdmissionDischargeRepository();
+    INurseRepository nurseRepository = new NurseRepository();
+    INurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
 
     public Response<List<Bed>> getAvailableBeds() {
         return admissionDischargeRepository.getAvailableBeds();

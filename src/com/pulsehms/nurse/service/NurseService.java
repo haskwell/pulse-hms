@@ -1,7 +1,8 @@
 package com.pulsehms.nurse.service;
 
-import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -9,7 +10,7 @@ import java.util.List;
 
 public class NurseService {
 
-    NurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
+    INurseAssignmentRepository assignmentRepository = new NurseAssignmentRepository();
 
     public Response<List<NursePatientAssignment>> getMyAssignedPatients() {
         int nurseId = Session.getCurrentNurse().getNurseID();

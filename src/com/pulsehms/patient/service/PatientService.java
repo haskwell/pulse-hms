@@ -1,7 +1,8 @@
 package com.pulsehms.patient.service;
 
-import com.pulsehms.shared.repository.*;
 import com.pulsehms.shared.model.*;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -10,10 +11,10 @@ import java.util.List;
 
 public class PatientService {
 
-    PatientRepository patientRepository = new PatientRepository();
-    DoctorRepository doctorRepository = new DoctorRepository();
-    AppointmentRepository appointmentRepository = new AppointmentRepository();
-    DoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
+    IPatientRepository patientRepository = new PatientRepository();
+    IDoctorRepository doctorRepository = new DoctorRepository();
+    IAppointmentRepository appointmentRepository = new AppointmentRepository();
+    IDoctorSlotRepository doctorSlotRepository = new DoctorSlotRepository();
 
     public Response<Void> registerPatient(
             String firstname, String lastname, String username, String cnic, String email, String phone,

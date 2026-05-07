@@ -1,7 +1,8 @@
 package com.pulsehms.admin.service;
 
 import com.pulsehms.shared.model.*;
-import com.pulsehms.shared.repository.*;
+import com.pulsehms.shared.repository.interfaces.*;
+import com.pulsehms.shared.repository.repositories.*;
 import com.pulsehms.shared.util.Response;
 import com.pulsehms.shared.util.Session;
 
@@ -10,13 +11,12 @@ import java.util.List;
 
 public class AdminService {
 
-    private final AdminRepository adminRepository = new AdminRepository();
-    private final NurseRepository nurseRepository = new NurseRepository();
-    private final StaffRepository staffRepository = new StaffRepository();
-    private final DoctorRepository doctorRepository = new DoctorRepository();
-    private final VerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
-
-    private final PatientRepository patientRepository = new PatientRepository();
+    private final IAdminRepository adminRepository = new AdminRepository();
+    private final INurseRepository nurseRepository = new NurseRepository();
+    private final IStaffRepository staffRepository = new StaffRepository();
+    private final IDoctorRepository doctorRepository = new DoctorRepository();
+    private final IVerificationRequestRepository verificationRequestRepository = new VerificationRequestRepository();
+    private final IPatientRepository patientRepository = new PatientRepository();
 
     public Response<Void> approveRequest(int requestID, int doctorID) {
         int adminID = Session.getCurrentUser().getUserID();

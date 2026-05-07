@@ -1,5 +1,6 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
+import com.pulsehms.shared.repository.interfaces.IAdminRepository;
 import com.pulsehms.shared.util.Response;
 
 import java.sql.PreparedStatement;
@@ -7,7 +8,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AdminRepository extends BaseRepository {
+public class AdminRepository extends BaseRepository implements IAdminRepository {
 
     public AdminRepository(){
         super();

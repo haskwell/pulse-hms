@@ -1,6 +1,7 @@
-package com.pulsehms.shared.repository;
+package com.pulsehms.shared.repository.repositories;
 
 import com.pulsehms.shared.model.Staff;
+import com.pulsehms.shared.repository.interfaces.IStaffRepository;
 import com.pulsehms.shared.repository.mappers.StaffMapper;
 import com.pulsehms.shared.util.Response;
 
@@ -9,7 +10,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StaffRepository extends BaseRepository{
+public class StaffRepository extends BaseRepository implements IStaffRepository {
 
     public StaffRepository(){
         super();
