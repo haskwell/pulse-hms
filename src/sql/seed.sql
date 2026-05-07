@@ -5,41 +5,6 @@
 -- ============================================================
 -- DEPARTMENTS (5)
 -- ============================================================
--- Disable foreign key checks to allow truncation
-SET FOREIGN_KEY_CHECKS = 0;
-
--- Core User & Role Tables
-TRUNCATE TABLE USERS;
-TRUNCATE TABLE DEPARTMENT;
-TRUNCATE TABLE DOCTOR;
-TRUNCATE TABLE NURSE;
-TRUNCATE TABLE PATIENT;
-TRUNCATE TABLE STAFF;
-
--- Appointment & Scheduling Tables
-TRUNCATE TABLE DOCTOR_SLOTS;
-TRUNCATE TABLE DOCTOR_RECURRING_SCHEDULE;
-TRUNCATE TABLE APPOINTMENT;
-
--- Medical Records & Prescriptions
-TRUNCATE TABLE MEDICAL_RECORD;
-TRUNCATE TABLE MEDICAL_RECORD_DETAIL;
-TRUNCATE TABLE MEDICINE;
-TRUNCATE TABLE PRESCRIPTION;
-TRUNCATE TABLE PRESCRIPTION_DETAIL;
-
--- Requests, Payments & Workflow
-TRUNCATE TABLE VERIFICATION_REQUEST;
-TRUNCATE TABLE PAYMENT;
-TRUNCATE TABLE ADMISSION_DISCHARGE_REQUEST;
-
--- Nursing & Bed Management
-TRUNCATE TABLE BED;
-TRUNCATE TABLE NURSE_PATIENT_ASSIGNMENT;
-
--- Re-enable foreign key checks
-SET FOREIGN_KEY_CHECKS = 1;
-
 INSERT INTO DEPARTMENT (DEPARTMENT_NAME) VALUES
 ('Cardiology'),
 ('Neurology'),
@@ -152,75 +117,31 @@ INSERT INTO NURSE (USER_ID, DEPARTMENT_ID, SHIFT) VALUES
 (25, 3, 'Morning');
 
 -- ============================================================
--- PATIENT table
--- USER_IDs for patients: 26–45 (patient1=26 ... patient20=45)
+-- MEDICAL RECORD (1 per patient, 20 total)
+-- Title format: "<Patient Name>'s Medical Record"
 -- ============================================================
-INSERT INTO PATIENT (USER_ID, DOB, BLOOD_GROUP, ADDRESS, CITY, EMERGENCY_NAME, EMERGENCY_PHONE, HEIGHT_CM, WEIGHT_KG, ALLERGIES, DISEASES, MEDICATIONS) VALUES
-(26, '1990-03-15', 'A+',  'House 12 Street 4 F-8',       'Islamabad',  'Zaman Ali',      '0300-9876543', 175.00, 72.00, 'Penicillin',          'Hypertension',              'Amlodipine 5mg'),
-(27, '1995-07-22', 'B+',  'Flat 3 Block D Gulberg',      'Lahore',     'Riaz Ahmed',     '0301-8765432', 162.00, 58.00, NULL,                  'Asthma',                    'Salbutamol inhaler'),
-(28, '1988-11-01', 'O-',  'House 45 Saddar',             'Rawalpindi', 'Shafi Umar Sr.', '0302-7654321', 180.00, 85.00, 'Sulfa drugs',         'Diabetes Type 2',           'Metformin 500mg'),
-(29, '2000-01-30', 'AB+', 'Apartment 7 DHA Phase 2',     'Karachi',    'Noor Bano',      '0303-6543210', 158.00, 52.00, NULL,                  NULL,                        NULL),
-(30, '1982-05-18', 'A-',  'House 9 Johar Town',          'Lahore',     'Latif Bashir',   '0304-5432109', 172.00, 90.00, 'NSAIDs',              'Coronary Artery Disease',   'Aspirin 75mg, Atorvastatin'),
-(31, '1998-09-10', 'B-',  'House 22 Hayatabad Ph3',      'Peshawar',   'Ijaz Hussain',   '0305-4321098', 165.00, 63.00, NULL,                  'Migraine',                  'Sumatriptan'),
-(32, '1975-12-25', 'O+',  'House 55 Model Town',         'Lahore',     'Rana Tariq',     '0306-3210987', 178.00, 95.00, 'Latex',               'Hypertension, Gout',        'Losartan 50mg, Allopurinol'),
-(33, '2005-04-03', 'A+',  'Plot 8 Sector G-10',          'Islamabad',  'Shahid Ameen',   '0307-2109876', 155.00, 48.00, 'Shellfish',           NULL,                        NULL),
-(34, '1993-08-19', 'AB-', 'House 33 Clifton Block 2',    'Karachi',    'Dar Rasheed',    '0308-1098765', 182.00, 80.00, NULL,                  'Hypothyroidism',            'Levothyroxine 50mcg'),
-(35, '1987-02-14', 'B+',  'House 6 University Road',     'Peshawar',   'Waqar Zaman',    '0309-0987654', 160.00, 65.00, 'Aspirin',             'GERD',                      'Omeprazole 20mg'),
-(36, '1970-06-30', 'O+',  'House 100 Satellite Town',    'Rawalpindi', 'Ashraf Nisar',   '0310-9876540', 168.00, 88.00, NULL,                  'COPD, Hypertension',        'Tiotropium, Amlodipine'),
-(37, '2003-10-05', 'A-',  'Flat 14 Bahria Phase 4',      'Rawalpindi', 'Pervaiz Kiran',  '0311-8765431', 156.00, 50.00, 'Pollen',              'Allergic Rhinitis',         'Cetirizine'),
-(38, '1965-01-20', 'B+',  'House 77 Peoples Colony',     'Faisalabad', 'Gul Nabi',       '0312-7654320', 170.00, 78.00, NULL,                  'Diabetes Type 2, Arthritis','Metformin 1000mg, Ibuprofen'),
-(39, '1992-11-11', 'O-',  'House 18 Defence Ph 1',       'Lahore',     'Toor Rashid',    '0313-6543201', 164.00, 60.00, 'Dairy',               'Irritable Bowel Syndrome',  'Mebeverine'),
-(40, '1985-07-07', 'AB+', 'House 3 Askari 10',           'Lahore',     'Mughal Yasir',   '0314-5432100', 176.00, 82.00, 'Peanuts',             'Epilepsy',                  'Carbamazepine 200mg'),
-(41, '2001-03-28', 'A+',  'House 24 Gulshan Iqbal',      'Karachi',    'Abbasi Javed',   '0315-4321099', 159.00, 55.00, NULL,                  'Anxiety Disorder',          'Sertraline 50mg'),
-(42, '1978-09-09', 'B-',  'House 67 Iqbal Town',         'Lahore',     'Bhatti Noor',    '0316-3210988', 173.00, 92.00, 'Iodine',              'Chronic Kidney Disease',    'Erythropoietin'),
-(43, '1999-05-16', 'O+',  'Flat 9 Civic Centre',         'Islamabad',  'Fatima Bibi',    '0317-2109877', 161.00, 54.00, NULL,                  NULL,                        NULL),
-(44, '1991-12-31', 'A-',  'House 88 Cantt Area',         '  Rawalpindi','Haider Abbas',  '0318-1098766', 179.00, 77.00, 'Codeine',             'Asthma, Sinusitis',         'Budesonide inhaler'),
-(45, '1996-08-08', 'AB-', 'House 5 Defence Ph 6',        'Karachi',    'Sultan Raza',    '0319-0987655', 166.00, 69.00, NULL,                  'Polycystic Ovary Syndrome', 'Metformin 500mg, OCP');
 
--- ============================================================
--- MEDICAL RECORD (2 per patient, 40 total)
--- ============================================================
 INSERT INTO MEDICAL_RECORD (PATIENT_ID, TITLE, CREATED_AT) VALUES
-(1,  'Initial Hypertension Assessment',            '2024-03-01 09:00:00'),
-(1,  'Follow-up Blood Pressure Review',            '2024-06-15 09:30:00'),
-(2,  'Asthma Diagnosis & Spirometry',              '2024-03-05 10:00:00'),
-(2,  'Asthma Follow-up & Inhaler Technique Check', '2024-07-20 10:30:00'),
-(3,  'Diabetes Management Plan',                   '2024-03-10 11:00:00'),
-(3,  'HbA1c Review – Q2',                          '2024-06-10 11:00:00'),
-(4,  'Annual Health Checkup',                      '2024-03-12 09:00:00'),
-(4,  'Routine Blood Panel Results',                '2024-07-12 09:00:00'),
-(5,  'Cardiac Stress Test',                        '2024-03-15 08:00:00'),
-(5,  'Post-Angioplasty Follow-up',                 '2024-06-20 08:30:00'),
-(6,  'Migraine Pattern Evaluation',                '2024-03-18 14:00:00'),
-(6,  'Neurology Consultation Note',                '2024-07-18 14:00:00'),
-(7,  'Hypertension & Gout Workup',                 '2024-03-20 10:00:00'),
-(7,  'Uric Acid Level Review',                     '2024-06-25 10:00:00'),
-(8,  'General Paediatric Consultation',            '2024-03-22 09:00:00'),
-(8,  'Vaccination Schedule Update',                '2024-07-22 09:00:00'),
-(9,  'Thyroid Function Tests',                     '2024-03-25 11:00:00'),
-(9,  'Hypothyroidism Medication Adjustment',       '2024-07-25 11:30:00'),
-(10, 'GERD Diagnostic Endoscopy',                  '2024-03-28 12:00:00'),
-(10, 'Dietary Counselling Session',                '2024-07-28 12:00:00'),
-(11, 'COPD Pulmonary Function Test',               '2024-04-01 09:00:00'),
-(11, 'Oxygen Therapy Assessment',                  '2024-07-01 09:30:00'),
-(12, 'ENT Allergy Panel',                          '2024-04-03 10:00:00'),
-(12, 'Immunotherapy Plan',                         '2024-07-03 10:30:00'),
-(13, 'Diabetic Foot Examination',                  '2024-04-05 11:00:00'),
-(13, 'Arthritis Joint X-Ray Review',               '2024-07-05 11:30:00'),
-(14, 'IBS Gastroenterology Consult',               '2024-04-08 13:00:00'),
-(14, 'Dietary Fibre & Stress Management Plan',     '2024-07-08 13:30:00'),
-(15, 'EEG for Seizure Assessment',                 '2024-04-10 08:00:00'),
-(15, 'Anti-Epileptic Drug Level Review',           '2024-07-10 08:30:00'),
-(16, 'Psychiatry Initial Assessment',              '2024-04-12 15:00:00'),
-(16, 'Anxiety CBT Progress Note',                  '2024-07-12 15:30:00'),
-(17, 'Renal Function Tests',                       '2024-04-15 09:00:00'),
-(17, 'Nephrology Follow-up',                       '2024-07-15 09:30:00'),
-(18, 'Pre-Employment Health Screening',            '2024-04-18 10:00:00'),
-(18, 'Routine ECG',                                '2024-07-18 10:00:00'),
-(19, 'Respiratory Allergy Investigation',          '2024-04-20 11:00:00'),
-(19, 'Chest X-Ray & Pulmonary Consult',            '2024-07-20 11:30:00'),
-(20, 'PCOS Endocrinology Assessment',              '2024-04-22 14:00:00'),
-(20, 'PCOS Hormone Panel Review',                  '2024-07-22 14:30:00');
+(1,  'Ali Zaman''s Medical Record',        '2024-03-01 09:00:00'),
+(2,  'Ahmed Riaz''s Medical Record',       '2024-03-05 10:00:00'),
+(3,  'Shafi Umar''s Medical Record',       '2024-03-10 11:00:00'),
+(4,  'Noor Bano''s Medical Record',        '2024-03-12 09:00:00'),
+(5,  'Bashir Latif''s Medical Record',     '2024-03-15 08:00:00'),
+(6,  'Hussain Ijaz''s Medical Record',     '2024-03-18 14:00:00'),
+(7,  'Tariq Rana''s Medical Record',       '2024-03-20 10:00:00'),
+(8,  'Ameen Shahid''s Medical Record',     '2024-03-22 09:00:00'),
+(9,  'Rasheed Dar''s Medical Record',      '2024-03-25 11:00:00'),
+(10, 'Waqar Zaman''s Medical Record',      '2024-03-28 12:00:00'),
+(11, 'Ashraf Nisar''s Medical Record',     '2024-04-01 09:00:00'),
+(12, 'Kiran Pervaiz''s Medical Record',    '2024-04-03 10:00:00'),
+(13, 'Gul Nabi''s Medical Record',         '2024-04-05 11:00:00'),
+(14, 'Toor Rashid''s Medical Record',      '2024-04-08 13:00:00'),
+(15, 'Yasir Mughal''s Medical Record',     '2024-04-10 08:00:00'),
+(16, 'Javed Abbasi''s Medical Record',     '2024-04-12 15:00:00'),
+(17, 'Noor Bhatti''s Medical Record',      '2024-04-15 09:00:00'),
+(18, 'Fatima Bibi''s Medical Record',      '2024-04-18 10:00:00'),
+(19, 'Haider Abbas''s Medical Record',     '2024-04-20 11:00:00'),
+(20, 'Sultan Raza''s Medical Record',      '2024-04-22 14:00:00');
 
 -- ============================================================
 -- STAFF table
